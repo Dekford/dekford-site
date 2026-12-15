@@ -255,6 +255,16 @@ details>div{padding:0 22px 22px}
 .cinfo a:hover{border-color:var(--or)}
 .cinfo small{display:block;color:var(--mute);font-size:13px}
 .cinfo .ico{margin:0;flex:none}
+.dlist{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dlist h3{margin:0;padding:14px 20px;font-size:15px;background:var(--bg);border-bottom:1px solid var(--line)}
+.dlist ul{list-style:none;margin:0;padding:0}
+.dlist li{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+.dlist li:last-child{border-bottom:0}
+.dlist li b{display:block;font-size:15px}
+.dlist li small{display:block;color:var(--mute);font-size:13px}
+.cinfo .dlist li a{display:inline;padding:0;border:0;border-radius:0;background:none;color:var(--or2);font-weight:600;font-size:14px;text-decoration:none;overflow-wrap:anywhere}
+.cinfo .dlist li a:hover{text-decoration:underline}
+@media(max-width:600px){.dlist li{display:block}.cinfo .dlist li a{display:block;margin-top:6px}}
 form{display:grid;gap:16px;padding:clamp(22px,3vw,36px);border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px #0f141b12}
 form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink2)}
 input,select,textarea{font:16px Inter,sans-serif;padding:13px 14px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);min-height:50px;width:100%}
@@ -899,11 +909,8 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
  <section class="sec grey"><div class="in split top">
   <div class="cinfo">
    <a href="https://wa.me/923343587931"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>WhatsApp</small>Chat with us</span></a>
-   <a href="mailto:info@dekford.com.pk"><span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><small>General enquiries</small>info@dekford.com.pk</span></a>
-   <a href="mailto:sales@dekford.com.pk"><span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><small>Quotations and orders</small>sales@dekford.com.pk</span></a>
-   <a href="mailto:support@dekford.com.pk"><span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><small>Spare parts and service</small>support@dekford.com.pk</span></a>
-   <a href="mailto:engineering@dekford.com.pk"><span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><small>Engineering and consultancy</small>engineering@dekford.com.pk</span></a>
    <div><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Office</small>Gulshan-e-Iqbal, Karachi, Pakistan</span></div>
+   <section class="dlist" aria-labelledby="dl-h"><h3 id="dl-h">Email a department</h3><ul><li><span><b>Sales</b><small>Quotations and orders</small></span><a href="mailto:sales@dekford.com.pk">sales@dekford.com.pk</a></li><li><span><b>Engineering</b><small>Consultancy and technical questions</small></span><a href="mailto:engineering@dekford.com.pk">engineering@dekford.com.pk</a></li><li><span><b>Support</b><small>Spare parts and service</small></span><a href="mailto:support@dekford.com.pk">support@dekford.com.pk</a></li><li><span><b>General</b><small>All other enquiries</small></span><a href="mailto:info@dekford.com.pk">info@dekford.com.pk</a></li></ul></section>
   </div>
   <form id="enq" novalidate>
    <h3 style="margin:0">Request a quotation</h3>
