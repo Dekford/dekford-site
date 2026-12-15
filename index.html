@@ -397,6 +397,50 @@ footer{background:var(--dark);color:#9aa3b0;font-size:15px}
 .dcats button{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:#fff;font:500 14px Inter,sans-serif;color:var(--ink2);cursor:pointer}
 .dcats button span{font:600 11px Inter,sans-serif;color:var(--mute);background:#f1f5f9;border-radius:12px;padding:2px 7px}
 .dcats button.on{background:var(--ink);border-color:var(--ink);color:#fff}.dcats button.on span{background:#ffffff26;color:#fff}
+.sigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.sic{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.sic .sim{position:relative;border-bottom:1px solid var(--line);background:#eef2f6}.sic .sim img{width:100%;height:170px;object-fit:contain;display:block}
+.sic .pv{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;font:700 13px Inter,sans-serif;padding:5px 10px;border-radius:20px}
+.sic .b{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}.sic h3{margin:0;font-size:18px}.sic .code{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.03em}
+.sic .chips{display:flex;gap:6px;flex-wrap:wrap}.sic .chips span{font:600 11px Inter,sans-serif;color:#166534;background:#dcfce7;border-radius:20px;padding:3px 9px}.sic .fits{margin:0;color:var(--mute);font-size:14px}
+.kws{display:flex;gap:6px;flex-wrap:wrap}.kws button{min-height:36px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:#fff;font:600 13px Inter,sans-serif;color:var(--ink2);cursor:pointer}.kws button:hover{border-color:var(--or);color:var(--or2)}
+.sic .warn{margin-top:auto}
+.sic .tk.sm,.sis .tk.sm{margin:0;font-size:13.5px}
+.sic .btn.sm{align-self:flex-start}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fff}
+.sitbl{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+.sitbl th,.sitbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sitbl thead th{background:#f1f5f9;font:700 12.5px Inter,sans-serif;color:var(--ink2);text-transform:uppercase;letter-spacing:.03em}
+.sitbl tbody tr:last-child>*{border-bottom:0}
+.sitbl .ok{display:inline-block;font:700 11px Inter,sans-serif;color:#166534;background:#dcfce7;border-radius:20px;padding:2px 8px;margin-right:4px}
+.sitbl .rq{color:var(--mute)}.sitbl .na{color:#cbd5e1}
+.sitbl.spec{font-size:13px}.sitbl.spec td:first-child{color:var(--ink2);min-width:190px}
+.sitbl.spec tr.grp th{background:#f8fafc;color:var(--or2);font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.sitypes{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sitypes li{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;color:var(--ink2)}
+.sitypes b{display:block;color:var(--ink);margin-bottom:4px}
+.sislist{display:grid;gap:22px}
+.sis{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:300px 1fr}
+.sis .sim{position:relative;background:#eef2f6;border-right:1px solid var(--line)}
+.sis .sim img{width:100%;height:240px;object-fit:contain;position:sticky;top:110px;margin-top:40px;display:block}
+.sis .pv{position:absolute;left:14px;top:14px;background:var(--ink);color:#fff;font:700 13px Inter,sans-serif;padding:5px 10px;border-radius:20px}
+.sis .b{padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.sis h3{margin:0;font-size:21px}
+.sis .code{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.03em}
+.sis .chips{display:flex;gap:6px;flex-wrap:wrap}
+.sis .chips span{font:600 11px Inter,sans-serif;color:#166534;background:#dcfce7;border-radius:20px;padding:3px 9px}
+.kws button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi small{display:block;font-size:11.5px;color:var(--mute)}
+.kpi b{font:700 17px Inter,sans-serif;color:var(--ink)}.kpi i{font-style:normal;font-size:12px;color:var(--mute);font-weight:600}
+.sis details.full summary{cursor:pointer;font-weight:600;color:var(--or2);padding:4px 0}
+.sis details.full[open] summary{margin-bottom:10px}
+.sis .acts{display:flex;gap:10px;align-items:center;margin:0;flex-wrap:wrap}
+.sis .sq{width:74px}
+@media(max-width:760px){.sis{grid-template-columns:1fr}.sis .sim{border-right:0;border-bottom:1px solid var(--line)}.sis .sim img{height:170px;position:static;margin:0}.kpi{grid-template-columns:repeat(2,1fr)}}
+#sif{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}#sif select{width:100%}
+.sizecalc{display:grid;gap:12px}.sizeout{padding:14px;border-radius:10px;background:#f1f5f9;color:var(--ink2);line-height:1.6}
 .trust{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
 .trust li{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--or);border-radius:10px;background:#fff}.trust b{font-size:15px}.trust span{font-size:13.5px;color:var(--mute)}
 .shsp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
@@ -672,7 +716,7 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
 <!-- ============ SHOP ============ -->
 <div data-view="shop">
  <section class="ph"><div class="t"><div class="crumb"><a href="#home">Home</a> / Shop online</div><h1>DEKFORD online shop</h1><p>Engineering drawings, schematics and spare parts for induction heating and rectifier equipment, prepared and supplied by DEKFORD engineers.</p><div class="acts"><a class="btn p" href="#shop" data-go="shop-dw">Browse drawings</a><a class="btn o" href="#spare-parts">Spare parts</a></div></div><div class="im"><img src="img/dw/gd01-sch.jpg" alt="DKF-GD-01 schematic" style="object-fit:contain;background:#fff;padding:22px"></div></section>
- <nav class="sub" aria-label="Shop sections"><div class="in"><a href="#shop" data-go="shop-dw">Electrical drawings</a><a href="#shop" data-go="shop-sp">Spare parts</a><a href="#shop" data-go="shop-req">How to order</a></div></nav>
+ <nav class="sub" aria-label="Shop sections"><div class="in"><a href="#shop" data-go="shop-dw">Electrical drawings</a><a href="#shop" data-go="shop-si">Solar inverters</a><a href="#shop" data-go="shop-sp">Spare parts</a><a href="#shop" data-go="shop-req">How to order</a></div></nav>
  <section class="sec" id="shop-dw"><div class="in">
   <div class="head"><div><span class="kick">Engineering resources</span><h2>Electrical drawings and schematics</h2><p class="lede" style="margin:8px 0 0">Schematic, BOM and wiring packages for power electronics, control and induction equipment: tested designs you can build, repair and maintain.</p></div><a class="more" href="#driver-drawings">View all drawings →</a></div>
   <div class="dcats" data-dcats="shopDw" role="tablist" aria-label="Drawing categories"></div>
@@ -680,7 +724,11 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
   <p class="warn" style="margin:18px 0 0"><b>⚠ For qualified technicians only.</b> Electrical drawings and parts involve dangerous voltages and stored energy. Read our <a href="#driver-drawings" data-go="dw-safety">safety notice</a> before ordering.</p>
   <ul class="trust"><li><b>Engineered by DEKFORD</b><span>Designed and verified by our engineers</span></li><li><b>Instant delivery</b><span>Download straight away, with a copy by email</span></li><li><b>Complete package</b><span>Schematic, BOM, pinout and test procedure</span></li><li><b>Technical support</b><span>engineering@dekford.com.pk</span></li></ul>
  </div></section>
- <section class="sec grey" id="shop-sp"><div class="in">
+ <section class="sec grey" id="shop-si"><div class="in">
+  <div class="head"><div><span class="kick">Energy</span><h2>Solar inverters</h2><p class="lede" style="margin:8px 0 0">Hybrid, on-grid and off-grid inverters from 1 kW to 100 kW, for homes, businesses and industry. Full specifications; price on request.</p></div><a class="more" href="#solar-inverters">All solar inverters →</a></div>
+  <div class="sigrid" id="shopSi"></div>
+ </div></section>
+ <section class="sec" id="shop-sp"><div class="in">
   <div class="head"><div><span class="kick">Components</span><h2>Spare parts</h2><p class="lede" style="margin:8px 0 0">Power semiconductors, cards and magnetics for DEKFORD machines and other makes. Add parts to your cart and we confirm price, stock and delivery.</p></div><a class="more" href="#spare-parts">All spare parts →</a></div>
   <div class="shsp" id="shopSp"></div>
  </div></section>
@@ -692,6 +740,40 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
    <div class="card"><h4>Payment methods</h4><div class="pays" style="margin:4px 0 10px"><span>Bank transfer</span><span>JazzCash</span><span>Easypaisa</span></div><p style="margin:0;font-size:14px;color:var(--mute)">See our <a href="#terms">terms</a>, <a href="#refund-policy">refund policy</a> and <a href="#shipping">shipping</a> pages.</p></div>
   </div>
   <div class="note" style="margin-top:24px"><b>Can’t find what you need?</b> Tell us the board, drawing or part. We will prepare or source it and send you a quotation. <a href="#driver-drawings" data-go="dw-req">Request a drawing</a> · <a href="mailto:sales@dekford.com.pk">sales@dekford.com.pk</a></div>
+ </div></section>
+</div>
+
+<!-- ============ SOLAR INVERTERS ============ -->
+<div data-view="solar-inverters">
+ <section class="ph"><div class="t"><div class="crumb"><a href="#home">Home</a> / <a href="#shop">Shop online</a> / Solar inverters</div><h1>Solar inverters, 1 kW to 100 kW</h1><p>Hybrid, on-grid and off-grid inverters for homes, businesses and industry, with full technical specifications. Choose your model and we will confirm price, stock and delivery.</p><div class="acts"><a class="btn p" href="#solar-inverters" data-go="si-models">View models</a><a class="btn o" href="#solar-inverters" data-go="si-size">Which size do I need?</a></div></div><div class="im"><img src="img/si-3ph.jpg" alt="Three-phase hybrid solar inverter" style="object-fit:contain;background:#eef2f6"></div></section>
+ <section class="sec"><div class="in">
+  <div class="head"><div><span class="kick">Range</span><h2>The range at a glance</h2><p class="lede" style="margin:8px 0 0">Listed models have full specifications below. Other sizes and types are supplied on request.</p></div></div>
+  <div class="tblwrap"><table class="sitbl" id="siMatrix"></table></div>
+  <ul class="sitypes"><li><b>Hybrid</b> Grid, solar and battery together. Keeps your load running during load-shedding.</li><li><b>On-grid</b> Works with the grid and net metering. No battery; switches off when the grid fails.</li><li><b>Off-grid</b> Solar and battery only, for sites without a grid connection.</li></ul>
+ </div></section>
+ <section class="sec grey" id="si-models"><div class="in">
+  <div class="head"><div><span class="kick">Models</span><h2>Hybrid inverters with full specifications</h2><p class="lede" style="margin:8px 0 0">Select a power rating to see its figures, then add it to your cart. Prices are confirmed on enquiry.</p></div></div>
+  <div class="sislist" id="siSeries"></div>
+ </div></section>
+ <section class="sec" id="si-pick"><div class="in split top">
+  <div>
+   <span class="kick">Other sizes</span><h2 style="margin-top:6px">On-grid, off-grid or another size</h2>
+   <p style="color:var(--ink2)">Need an on-grid or off-grid inverter, or a size not listed above? Select the size, type and supply and add it to your cart. We reply with the available models, specifications, price and delivery time.</p>
+   <ul class="tk"><li><b>On-grid:</b> works with the grid and net metering; no battery, shuts down during load-shedding</li><li><b>Hybrid:</b> grid plus battery backup; keeps running during load-shedding</li><li><b>Off-grid:</b> battery only, for sites without a grid connection</li></ul>
+   <p class="warn" style="margin-top:14px"><b>⚠ For qualified installers only.</b> Solar systems carry dangerous DC and AC voltages. Installation must be carried out by a qualified electrician.</p>
+  </div>
+  <form id="sif" novalidate>
+   <h3 style="margin:0">Your inverter</h3>
+   <div class="row2"><label for="si-kw">Size *<select id="si-kw"></select></label><label for="si-type">Type *<select id="si-type"><option value="On-grid">On-grid</option><option value="Hybrid">Hybrid (with battery)</option><option value="Off-grid">Off-grid</option></select></label></div>
+   <div class="row2"><label for="si-ph">Supply *<select id="si-ph"><option value="single-phase">Single-phase</option><option value="three-phase">Three-phase</option></select></label><label for="si-q">Quantity<input id="si-q" type="number" min="1" value="1" inputmode="numeric"></label></div>
+   <label for="si-note">Notes (optional)<input id="si-note" placeholder="e.g. battery type, number of panels, site city"></label>
+   <p class="hint" id="si-hint" style="margin:0"></p>
+   <div class="acts" style="margin:0"><button class="btn p" type="submit">Add to cart</button></div>
+  </form>
+ </div></section>
+ <section class="sec grey" id="si-size"><div class="in split top">
+  <div><span class="kick">Sizing guide</span><h2 style="margin-top:6px">Which size do I need?</h2><p style="color:var(--ink2)">A quick estimate from your electricity bill. In Pakistan, each 1 kW of solar panels produces roughly 120 units (kWh) a month. The inverter is usually sized close to the panel capacity, and to your largest loads running together.</p><p class="hint">This is an approximate guide. Your installer confirms the final size after checking your load, roof and supply.</p></div>
+  <div class="card sizecalc"><label for="si-units">Your monthly units (kWh) from the bill<input id="si-units" type="number" min="0" inputmode="numeric" placeholder="e.g. 600"></label><div id="si-out" class="sizeout">Enter your monthly units to see a suggested size.</div></div>
  </div></section>
 </div>
 
@@ -1031,7 +1113,7 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
 <footer>
  <div class="in fg">
   <div><img src="img/wordmark.png" alt="DEKFORD" width="600" height="65"><p style="color:#9aa3b0">Induction heating, heat treatment furnaces, power rectifiers and industrial consultancy. Engineered in Karachi, built for industry.</p></div>
-  <div><h4>Products</h4><a href="#induction-heating">Induction heating</a><a href="#heat-treatment-furnaces">Heat treatment furnaces</a><a href="#vacuum-melting">Vacuum melting</a><a href="#rectifiers">Rectifiers</a><a href="#coils-and-parts">Coils and parts</a><a href="#shop">Shop online</a><a href="#spare-parts">Spare parts</a><a href="#driver-drawings">Electrical drawings</a></div>
+  <div><h4>Products</h4><a href="#induction-heating">Induction heating</a><a href="#heat-treatment-furnaces">Heat treatment furnaces</a><a href="#vacuum-melting">Vacuum melting</a><a href="#rectifiers">Rectifiers</a><a href="#coils-and-parts">Coils and parts</a><a href="#shop">Shop online</a><a href="#spare-parts">Spare parts</a><a href="#driver-drawings">Electrical drawings</a><a href="#solar-inverters">Solar inverters</a></div>
   <div><h4>Company</h4><a href="#industries">Industries</a><a href="#hardening-calculator">Hardening calculator</a><a href="#about">About</a><a href="#careers">Careers</a><a href="#consultancy">Consultancy</a><a href="#contact">Request a quote</a></div>
   <div><h4>Contact</h4><a href="mailto:info@dekford.com.pk">info@dekford.com.pk</a><a href="mailto:sales@dekford.com.pk">sales@dekford.com.pk</a><a href="https://wa.me/923343587931">WhatsApp</a><span style="display:block;padding:4px 0">Gulshan-e-Iqbal, Karachi</span></div>
  </div>
@@ -1050,7 +1132,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qbtn=(m,l)=>`<button class="qb" type="button" data-q="${m}" data-l="${l}">Get quote</button>`;
 
 /* ---------- pages ---------- */
-const PAGES={home:'DEKFORD',terms:'Terms and conditions | DEKFORD','refund-policy':'Refund and returns policy | DEKFORD','shipping-policy':'Shipping and delivery policy | DEKFORD','privacy-policy':'Privacy policy | DEKFORD',shop:'Shop online | DEKFORD','spare-parts':'Spare parts | DEKFORD','driver-drawings':'Electrical drawings and schematics | DEKFORD',industries:'Industries | DEKFORD',careers:'Careers | DEKFORD',
+const PAGES={home:'DEKFORD',terms:'Terms and conditions | DEKFORD','refund-policy':'Refund and returns policy | DEKFORD','shipping-policy':'Shipping and delivery policy | DEKFORD','privacy-policy':'Privacy policy | DEKFORD',shop:'Shop online | DEKFORD','spare-parts':'Spare parts | DEKFORD','solar-inverters':'Solar inverters 1–100 kW | DEKFORD','driver-drawings':'Electrical drawings and schematics | DEKFORD',industries:'Industries | DEKFORD',careers:'Careers | DEKFORD',
  'induction-heating':'Induction heating | DEKFORD','heat-treatment-furnaces':'Heat treatment furnaces | DEKFORD','vacuum-melting':'Vacuum induction melting | DEKFORD','rectifiers':'Rectifiers | DEKFORD','coils-and-parts':'Coils and parts | DEKFORD',
  consultancy:'Consultancy | DEKFORD','hardening-calculator':'Hardening calculator | DEKFORD',about:'About | DEKFORD',contact:'Contact | DEKFORD'};
 const PRODUCTS=[
@@ -1060,7 +1142,7 @@ const PRODUCTS=[
  ['rectifiers','rect-lineup','Rectifier plants','IGBT switch-mode DC for plating, anodizing and refining','100–20,000 A · 0–200 V',0],
  ['coils-and-parts','coil-set','Coils, parts and special equipment','Work coils, modules, cards, arc furnaces and reactors','Made to drawing or sample',0]
 ];
-$('mega').innerHTML=PRODUCTS.map(([h,i,t,d])=>`<a href="#${h}"><img src="img/${i}.jpg" alt=""><span><b>${t}</b><span>${d}</span></span></a>`).join('')+`<a href="#spare-parts"><img src="img/spares.svg" alt=""><span><b>Spare parts</b><span>IGBT, SCR, diodes, capacitors, cards</span></span></a><a href="#driver-drawings"><img src="img/sp/card-2.jpg" alt=""><span><b>Electrical drawings</b><span>Schematics, BOM and wiring to buy online</span></span></a>`;
+$('mega').innerHTML=PRODUCTS.map(([h,i,t,d])=>`<a href="#${h}"><img src="img/${i}.jpg" alt=""><span><b>${t}</b><span>${d}</span></span></a>`).join('')+`<a href="#spare-parts"><img src="img/spares.svg" alt=""><span><b>Spare parts</b><span>IGBT, SCR, diodes, capacitors, cards</span></span></a><a href="#driver-drawings"><img src="img/sp/card-2.jpg" alt=""><span><b>Electrical drawings</b><span>Schematics, BOM and wiring to buy online</span></span></a><a href="#solar-inverters"><img src="img/solar-inverter.svg" alt=""><span><b>Solar inverters</b><span>1–100 kW on-grid, hybrid and off-grid</span></span></a>`;
 $('homeProducts').innerHTML=PRODUCTS.map(([h,i,t,d,s,c])=>`<a class="pc" href="#${h}"><div class="pi"><img src="img/${i}.jpg" alt="${t}" loading="lazy" ${c?'class="ct"':''}></div><div class="pb"><div class="spec">${s}</div><h3>${t}</h3><p>${d}</p><span class="more arrow">View range </span></div></a>`).join('')
  +`<a class="pc" href="#consultancy"><div class="pi"><img src="img/melt-pour.jpg" alt="Industrial consultancy" loading="lazy"></div><div class="pb"><div class="spec">Process · Power · Energy · Feasibility</div><h3>Industrial consultancy</h3><p>Practical engineering advice for the whole plant</p><span class="more arrow">Learn more </span></div></a>`;
 
@@ -1070,7 +1152,7 @@ function show(){
  if(!PAGES[v])v='home';
  for(const el of document.querySelectorAll('[data-view]'))el.classList.toggle('on',el.dataset.view===v);
  document.title=PAGES[v];
- const prod=PRODUCTS.some(p=>p[0]===v),shop=v==='spare-parts'||v==='driver-drawings';
+ const prod=PRODUCTS.some(p=>p[0]===v),shop=v==='spare-parts'||v==='driver-drawings'||v==='solar-inverters';
  for(const a of document.querySelectorAll('.menu [data-n],.qbar [data-n]'))a.classList.toggle('on',a.dataset.n===v||(prod&&a.dataset.n==='products')||(shop&&a.dataset.n==='shop'));
  closeMenus();
  if(pending){const t=$(pending);pending=null;if(t){setTimeout(()=>t.scrollIntoView({behavior:RM?'auto':'smooth'}),60);return}}
@@ -1670,13 +1752,13 @@ const DKCART=(()=>{
  const save=()=>{try{localStorage.setItem('dk-sp',JSON.stringify(L))}catch{}};
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const rs=n=>'Rs '+n.toLocaleString('en-PK');
- const shopView=()=>!!document.querySelector('[data-view="spare-parts"].on,[data-view="driver-drawings"].on,[data-view="shop"].on');
+ const shopView=()=>!!document.querySelector('[data-view="spare-parts"].on,[data-view="driver-drawings"].on,[data-view="solar-inverters"].on,[data-view="shop"].on');
  function render(){const ep=$('emPdfRow'),hasF=L.some(x=>x.k==='file');if(ep)ep.hidden=!L.some(x=>x.k==='file'&&!x.price);$('emLbl').textContent=hasF?'Email address *':'Email address (optional)';
   const n=L.length;$('cartN').textContent=n;$('cartN').hidden=!n;$('cartBtn').setAttribute('aria-label',`Open cart, ${n} item${n==1?'':'s'}`);
   $('spN').textContent=n;$('spBar').hidden=!n||!shopView()||!$('spDrawer').hidden;
   $('spList').innerHTML=L.map((it,i)=>it.k==='file'
    ?`<li class="cline"><span><b>${esc(it.code)}</b> · PDF drawing<small>${esc(it.c)}</small></span><span>${it.was?`<span class="pwas">${rs(it.was)}</span>`:''}${it.price?`<b>${rs(it.price)}</b>`:'<span class="pfree">Complimentary</span>'}</span><button type="button" data-x="${i}" aria-label="Remove">✕</button></li>`
-   :`<li><span>${esc(it.c)}${it.d?`<small>${esc(it.d)}</small>`:''}<small>Price on request</small></span><input type="number" min="1" value="${it.q}" data-i="${i}" aria-label="Quantity"><button type="button" data-x="${i}" aria-label="Remove">✕</button></li>`).join('')||'<li><span>Your cart is empty.</span></li>';
+   :`<li><span>${it.d&&it.d.startsWith(it.c)?esc(it.d):esc(it.c)+(it.d?`<small>${esc(it.d)}</small>`:'')}<small>Price on request</small></span><input type="number" min="1" value="${it.q}" data-i="${i}" aria-label="Quantity"><button type="button" data-x="${i}" aria-label="Remove">✕</button></li>`).join('')||'<li><span>Your cart is empty.</span></li>';
   const F=L.filter(x=>x.k==='file'),P=L.filter(x=>x.k!=='file');
   const tot=F.reduce((a,x)=>a+(x.price||0),0),was=F.reduce((a,x)=>a+(x.was||x.price||0),0);
   $('cartTot').innerHTML=F.length?`<span>Drawings total${P.length?' <small style="color:var(--mute);font-weight:500">(parts priced on reply)</small>':''}</span><span>${rs(tot)}${was>tot?` <small>· you save ${rs(was-tot)}</small>`:''}</span>`:'';
@@ -1830,6 +1912,89 @@ const ph=c=>{const a=PH[c[0]];if(!a)return `<div class="sv"><svg viewBox="0 0 15
 $('spGrid').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;const w=b.closest('.ph2'),im=w.querySelector(':scope>img');im.src='img/sp/'+b.dataset.ph+'.jpg';im.alt=b.dataset.alt;im.classList.toggle('cv',!!b.dataset.cv);w.querySelectorAll('.th button').forEach(x=>x.classList.toggle('on',x===b))});
 $('spGrid').innerHTML=CATS.map(c=>`<article class="spc" id="sp-${c[0]}">${ph(c)}<div class="sb"><h3>${c[1]}</h3><p>${c[2]}</p><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul><p class="warn"><b>⚠ For qualified technicians only.</b> Installing these parts involves dangerous voltages and stored energy.</p><button type="button" class="btn o sm" data-sp="${c[1]}">+ Add to enquiry</button></div></article>`).join('');
 $('shopSp').innerHTML=CATS.map(c=>{const a=PH[c[0]];return `<a class="sptile" href="#spare-parts" data-go="sp-${c[0]}">${a?`<img src="img/sp/${a[0][0]}.jpg" alt="${a[0][1]}" loading="lazy">`:`<span class="sv"><svg viewBox="0 0 150 110" aria-hidden="true">${I[c[0]]}</svg></span>`}<b>${c[1]}</b><small>${c[2]}</small><small class="warn-s">⚠ For qualified technicians only</small></a>`}).join('');
+
+/* solar inverters: specifications from the manufacturer datasheets; sold without brand names */
+(()=>{const $=id=>document.getElementById(id);
+ const SIZES=[1,2,3,3.7,4.6,5,6,8,10,12,15,20,25,30,40,50,60,75,80,100];
+ const SER=[
+ {id:'s1',img:'img/si-1ph.jpg',name:'Single-phase hybrid inverter',range:'3–6 kW',use:'Homes and small offices',ph:'single-phase',
+  kw:[3,3.7,4.6,5,6],
+  key:[['Max. PV array','Wp',[6000,7400,9200,10000,12000]],['Max. AC output','VA',[3300,4048,5060,5500,6600]],['Backup (EPS) output','VA',[3000,3680,4600,5000,6000]],['Max. output current','A',[15,18.4,23,25,30]],['Max. efficiency','%',[97.01,97.08,97.04,97.08,97.08]],['European efficiency','%',[95.26,95.70,96.23,96.30,96.33]]],
+  feat:['2 MPPT inputs, PV up to 600 V','High-voltage lithium (LFP) battery, 80–480 V, 40 A','Backup switch-over in under 20 ms','Up to 10 units in parallel','IP65, natural cooling, 35 dB','Wi-Fi monitoring with app; LAN and 4G optional'],
+  spec:[['PV input'],['Max. PV array power [Wp]',[6000,7400,9200,10000,12000]],['Max. PV input power [W]',[4500,5500,6900,7500,9000]],['Max. input voltage [V]','600'],['MPPT voltage range [V]','80 – 550'],['Start-up voltage [V]','75'],['MPP trackers / strings per tracker','2 / 1'],['Max. input current per tracker [A]','16 / 16'],
+   ['Battery'],['Battery type','Lithium (LFP), high voltage'],['Battery voltage range [V]','80 – 480'],['Max. charge / discharge current [A]','40'],['Battery communication','CAN'],
+   ['AC grid'],['Rated output power [W]',[3000,3680,4600,5000,6000]],['Max. output apparent power [VA]',[3300,4048,5060,5500,6600]],['Max. output current [A]',[15,18.4,23,25,30]],['Max. AC input power [VA]',[6000,7680,9200,10000,12000]],['Grid voltage [V]','220 / 230 / 240, single-phase'],['Grid frequency [Hz]','50 / 60'],['Power factor','1 (adjustable 0.8 leading – 0.8 lagging)'],['THDi','< 3 % at rated power'],
+   ['Backup (EPS) output'],['Max. output apparent power [VA]',[3000,3680,4600,5000,6000]],['Peak output (60 s) [VA]',[3600,4400,5500,6000,7200]],['Switch-over time','< 20 ms'],['Parallel operation','Up to 10 units'],
+   ['Efficiency'],['Max. efficiency [%]',[97.01,97.08,97.04,97.08,97.08]],['European efficiency [%]',[95.26,95.70,96.23,96.30,96.33]],['Max. charge efficiency, PV to battery','98.5 %'],['Max. discharge efficiency, battery to AC','97.0 %'],
+   ['Protection'],['Insulation and residual current monitoring','Yes'],['DC reverse polarity, anti-islanding','Yes'],['AC short-circuit, overcurrent, overvoltage','Yes'],['Surge protection','DC Type II, AC Type III'],['DC switch','Yes'],['Arc-fault protection (AFCI)','Optional'],
+   ['General'],['Dimensions W × H × D [mm]','434 × 418 × 185'],['Weight [kg]','22'],['Installation','Wall-mounted'],['Topology','Transformerless'],['Cooling / noise','Natural / 35 dB'],['Operating temperature [°C]','−25 to +60'],['Max. altitude [m]','2000'],['Ingress protection','IP65'],['Standby consumption [W]','15'],['Monitoring','Wi-Fi; LAN and 4G optional'],['Communication','RS485, CAN, USB'],['Display','LCD, app and web portal']]},
+ {id:'s2',img:'img/si-3ph.jpg',name:'Three-phase hybrid inverter',range:'5–15 kW',use:'Large homes, shops and offices',ph:'three-phase',
+  kw:[5,6,8,10,12,15],
+  key:[['Max. PV array','Wp',[11000,14000,18000,20000,24000,30000]],['Max. AC output','VA',[5500,6600,8800,11000,13200,16500]],['Backup (EPS) output','VA',[5000,6000,8000,10000,12000,15000]],['Max. current per phase','A',[8.3,10,13.3,16.7,20,25]],['Max. efficiency','%',[97.3,97.7,97.7,97.9,97.9,97.9]],['MPPT efficiency','%','99.9']],
+  feat:['3 MPPT inputs, PV up to 1000 V','High-voltage lithium (LFP) battery, 100–800 V, 50 A','Backup switch-over in under 10 ms','Silent natural cooling up to 10 kW','IP65, suitable for outdoor installation','Wi-Fi, LAN and Bluetooth monitoring; 4G optional'],
+  spec:[['PV input'],['Max. PV array power [Wp]',[11000,14000,18000,20000,24000,30000]],['Max. DC input power [W]',[11000,13200,17600,18000,22500,22500]],['Max. DC voltage [V]','1000'],['MPPT voltage range [V]','120 – 950'],['Start-up voltage [V]','140'],['MPP trackers / strings per tracker','3 / 1'],['Max. input current per tracker [A]','20 / 20 / 20'],
+   ['Battery'],['Battery type','Lithium (LFP), high voltage'],['Battery voltage range [V]','100 – 800'],['Min. battery voltage at full AC load [V]',[108,125,160,210,250,310]],['Max. charge / discharge current [A]','50'],['Battery communication','CAN'],
+   ['AC grid'],['Nominal AC power [W]',[5000,6000,8000,10000,12000,15000]],['Max. apparent power [VA]',[5500,6600,8800,11000,13200,16500]],['Rated current per phase [A]',[7.6,9.1,12.1,15.2,18.2,22.7]],['Max. current per phase [A]',[8.3,10,13.3,16.7,20,25]],['Max. AC input power [VA]',[6000,7200,9600,12000,14400,16000]],['Grid voltage [V]','400/230 or 380/220, 3L / N / PE'],['Grid frequency [Hz]','50 / 60'],['Power factor','1 (adjustable 0.8 leading – 0.8 lagging)'],['THDi','< 3 % at rated power'],
+   ['Backup (EPS) output'],['Max. apparent power [VA]',[5000,6000,8000,10000,12000,15000]],['Peak apparent power (60 s) [VA]',[6000,7200,9600,12000,14400,15000]],['Max. current per phase [A]',[7.2,8.7,11.6,14.5,17.4,21.7]],['Switch-over time','< 10 ms'],['THDv','< 3 % (linear load)'],
+   ['Efficiency'],['Max. efficiency [%]',[97.3,97.7,97.7,97.9,97.9,97.9]],['European efficiency [%]','97.2'],['MPPT efficiency [%]','99.9'],
+   ['Protection'],['PV and battery reverse polarity','Yes'],['Anti-islanding, output short circuit','Yes'],['Leakage current, insulation resistance','Yes'],['Overcurrent, overtemperature','Yes'],['Surge protection','Type II (PV and AC)'],['Overvoltage category','III (AC), II (DC)'],['DC switch','Yes'],['Arc-fault protection (AFCI)','Optional'],
+   ['General'],['Dimensions W × H × D [mm]','600 × 450 × 226'],['Net weight [kg]','34'],['Installation','Wall-mounted'],['Topology','Transformerless'],['Cooling',['Natural','Natural','Natural','Natural','Fan','Fan']],['Noise [dB]',['< 40','< 40','< 40','< 40','< 55','< 55']],['Operating temperature [°C]','−25 to +60 (derating above 45)'],['Max. altitude [m]','4000 (derating above 2000)'],['Ingress protection','IP65'],['Standby consumption [W]','20 – 25'],['Communication','Ethernet, RS485, meter, Wi-Fi + LAN + Bluetooth, 4G optional, CAN, USB']]},
+ {id:'s3',img:'img/si-ci.jpg',name:'Three-phase commercial hybrid inverter',range:'50–100 kW',use:'Factories, commercial buildings and plants',ph:'three-phase',
+  kw:[50,60,75,80,100],
+  key:[['Max. PV array','kW',[100,120,150,160,200]],['Max. AC output','kVA',[55,66,82.5,88,110]],['MPP trackers','',[4,4,8,8,8]],['Max. current per phase','A',[83.6,100.3,125.4,133.7,167.2]],['Max. efficiency','%','98.5'],['Battery current','A','240']],
+  feat:['Up to 8 MPPT inputs, 2 strings each','Lithium (LFP) battery, 180–950 V, 240 A over 3 ports','Backup switch-over in under 10 ms','Supports 100 % unbalanced three-phase load','Generator input and 300 A bypass','Arc-fault protection (AFCI) and string monitoring; IP65'],
+  spec:[['PV input'],['Max. PV array / input power [kW]',[100,120,150,160,200]],['Withstand voltage [V]','1000'],['Input voltage range [V]','180 – 950'],['MPPT voltage range [V]','180 – 850'],['Start-up voltage [V]','180'],['MPP trackers',[4,4,8,8,8]],['Strings per tracker','2'],['Max. input current per tracker [A]','40'],
+   ['Battery'],['Battery type','Lithium (LFP)'],['Battery voltage range [V]','180 – 950'],['Max. charge / discharge current [A]','240 (80 + 80 + 80)'],['Battery ports','3'],['Battery communication','CAN × 3'],
+   ['AC grid'],['Nominal AC power [kW]',[50,60,75,80,100]],['Max. AC output power [kVA]',[55,66,82.5,88,110]],['Rated current per phase [A]',[76,91.2,113.9,121.6,152]],['Max. current per phase [A]',[83.6,100.3,125.4,133.7,167.2]],['Grid voltage [V]','380 / 400, 3W + N + PE or 3W + PE'],['Grid frequency [Hz]','50 / 60'],['Power factor','0.8 leading – 0.8 lagging'],['THDi','< 3 % at rated power'],
+   ['Grid / generator input'],['Max. AC input power [kVA]','207'],['Max. bypass current [A]','300'],
+   ['Backup (EPS) output'],['Max. output power [kVA]',[55,66,82.5,88,110]],['Peak output (10 s) [kVA]','155'],['Locked-rotor (LRA) current [A]','300'],['Switch-over time','< 10 ms'],['THDv','< 3 % at rated power'],
+   ['Efficiency'],['Max. efficiency [%]','98.5'],['European efficiency [%]','98.1'],
+   ['Protection'],['DC input switch','Yes'],['PV and battery reverse polarity','Yes'],['AC overcurrent, output short circuit','Yes'],['AC / DC surge protection','Class II'],['Insulation, residual current, ground fault detection','Yes'],['Arc-fault protection (AFCI)','Yes'],['Terminal overtemperature, string current detection','Yes'],
+   ['General'],['Dimensions W × H × D [mm]','730 × 1060 × 305'],['Weight [kg]',[115,115,120,120,120]],['Operating temperature [°C]','−30 to +60'],['Cooling','Smart air cooling'],['Noise [dB]','< 70'],['Max. altitude [m]','4000'],['Ingress protection','IP65'],['Standby consumption [W]','< 60'],['DC-link EV charger ready [kW]','20 – 50'],['Topology','Transformerless'],['Display','LED, colour LCD, Wi-Fi and app'],['Communication','USB, RS485, Bluetooth, Wi-Fi + LAN, CAN, 4G optional']]}];
+ const nf=v=>typeof v==='number'?v.toLocaleString('en-US'):v;
+ const val=(v,i)=>Array.isArray(v)?nf(v[i]):nf(v);
+ const fullTable=S=>`<div class="tblwrap"><table class="sitbl spec"><thead><tr><th>Model</th>${S.kw.map(k=>`<th>${k} kW</th>`).join('')}</tr></thead><tbody>${S.spec.map(x=>x.length===1?`<tr class="grp"><th colspan="${S.kw.length+1}">${x[0]}</th></tr>`:`<tr><td>${x[0]}</td>${Array.isArray(x[1])?x[1].map(v=>`<td>${nf(v)}</td>`).join(''):`<td colspan="${S.kw.length}">${x[1]}</td>`}</tr>`).join('')}</tbody></table></div>`;
+ const kpis=(S,i)=>S.key.map(k=>`<div><small>${k[0]}</small><b>${val(k[2],i)}${k[1]?' <i>'+k[1]+'</i>':''}</b></div>`).join('');
+ const series=S=>`<article class="sis" id="si-${S.id}" data-i="0">
+  <div class="sim"><img src="${S.img}" alt="${S.name}" loading="lazy"><span class="pv">${S.range}</span></div>
+  <div class="b"><span class="code">${S.use}</span><h3>${S.name}, <span style="white-space:nowrap">${S.range}</span></h3>
+   <div class="chips"><span>Hybrid</span><span>${S.ph[0].toUpperCase()+S.ph.slice(1)}</span><span>LFP battery</span><span>IP65</span></div>
+   <div class="kws" role="group" aria-label="Power rating">${S.kw.map((k,i)=>`<button type="button" data-ser="${S.id}" data-i="${i}" aria-pressed="${i?'false':'true'}">${k} kW</button>`).join('')}</div>
+   <div class="kpi">${kpis(S,0)}</div>
+   <ul class="tk sm">${S.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
+   <details class="full"><summary>Full technical specifications (all ${S.kw.length} models)</summary>${fullTable(S)}</details>
+   <div class="prow"><span class="now" style="color:var(--ink);font-size:20px">Price on request</span></div>
+   <div class="acts"><input type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity" class="sq"><button type="button" class="btn p" data-seradd="${S.id}">Add <span>${S.kw[0]} kW</span> to cart</button></div>
+   <p class="warn"><b>⚠ For qualified installers only.</b> Solar systems carry dangerous DC and AC voltages.</p></div></article>`;
+ $('siSeries').innerHTML=SER.map(series).join('');
+ const mini=S=>`<article class="sic"><div class="sim"><img src="${S.img}" alt="${S.name}" loading="lazy"><span class="pv">${S.range}</span></div><div class="b"><span class="code">${S.use}</span><h3>${S.name}, <span style="white-space:nowrap">${S.range}</span></h3><div class="chips"><span>Hybrid</span><span>${S.ph[0].toUpperCase()+S.ph.slice(1)}</span><span>LFP battery</span></div><p class="fits">${S.kw.map(k=>k+' kW').join(' · ')}</p><ul class="tk sm">${S.feat.slice(0,3).map(f=>`<li>${f}</li>`).join('')}</ul><div class="prow"><span class="now" style="color:var(--ink);font-size:20px">Price on request</span></div><a class="btn o sm" href="#solar-inverters" data-go="si-${S.id}">View specifications</a><p class="warn"><b>⚠ For qualified installers only.</b> Solar systems carry dangerous DC and AC voltages.</p></div></article>`;
+ $('shopSi').innerHTML=SER.map(mini).join('')+`<article class="sic"><div class="sim"><img src="img/solar-inverter.svg" alt="Solar inverter" loading="lazy"><span class="pv">1–100 kW</span></div><div class="b"><span class="code">All sizes</span><h3>On-grid and off-grid inverters</h3><div class="chips"><span>On-grid 1–100 kW</span><span>Off-grid 1–6 kW</span></div><p class="fits">Also hybrid sizes not listed (1–2 kW, 20–40 kW). Models and specifications on enquiry.</p><div class="prow"><span class="now" style="color:var(--ink);font-size:20px">Price on request</span></div><a class="btn o sm" href="#solar-inverters" data-go="si-pick">Request a size</a><p class="warn"><b>⚠ For qualified installers only.</b> Solar systems carry dangerous DC and AC voltages.</p></div></article>`;
+ // range matrix
+ const L='<span class="ok">Listed</span>',Q='<span class="rq">On request</span>',N='<span class="na">—</span>';
+ const M=[['1 – 2 kW','Single-phase',Q,Q,Q],['3 – 6 kW','Single-phase',Q,L+' 3, 3.7, 4.6, 5, 6 kW',Q],['5 – 15 kW','Three-phase',Q,L+' 5, 6, 8, 10, 12, 15 kW',N],['20 – 40 kW','Three-phase',Q,Q,N],['50 – 100 kW','Three-phase',Q,L+' 50, 60, 75, 80, 100 kW',N]];
+ $('siMatrix').innerHTML=`<thead><tr><th>Power</th><th>Supply</th><th>On-grid</th><th>Hybrid</th><th>Off-grid</th></tr></thead><tbody>${M.map(x=>`<tr>${x.map((c,i)=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</tbody>`;
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-ser]');if(b){const S=SER.find(x=>x.id===b.dataset.ser),i=+b.dataset.i,c=$('si-'+S.id);c.dataset.i=i;
+   c.querySelectorAll('[data-ser]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));c.querySelector('.kpi').innerHTML=kpis(S,i);c.querySelector('[data-seradd] span').textContent=S.kw[i]+' kW';return}
+  const a=e.target.closest('[data-seradd]');if(a){const S=SER.find(x=>x.id===a.dataset.seradd),c=$('si-'+S.id),i=+c.dataset.i,q=c.querySelector('.sq');
+   DKCART.add({c:'Solar inverter',d:`Solar inverter ${S.kw[i]} kW, hybrid, ${S.ph} (${S.range} series)`,q:Math.max(1,parseInt(q.value)||1)});q.value=1;DKCART.open()}});
+ // picker for other sizes
+ $('si-kw').innerHTML=SIZES.map(k=>`<option value="${k}">${k} kW</option>`).join('');$('si-kw').value='5';$('si-type').value='On-grid';
+ const hint=()=>{const k=+$('si-kw').value,t=$('si-type'),ph=$('si-ph'),m=[];
+  [...t.options].forEach(o=>{o.disabled=(o.value==='Off-grid'&&k>6)});if(t.selectedOptions[0].disabled)t.value='On-grid';
+  if(k>12&&ph.value==='single-phase')ph.value='three-phase';[...ph.options].forEach(o=>o.disabled=o.value==='single-phase'&&k>12);
+  if(k<=6)m.push('Single-phase is usual for this size.');else if(k>12)m.push('Sizes above 12 kW are three-phase.');
+  if(k>6)m.push('Off-grid is available up to 6 kW.');$('si-hint').textContent=m.join(' ')};
+ ['si-kw','si-type','si-ph'].forEach(id=>$(id).addEventListener('change',hint));hint();
+ const listed=k=>SER.find(S=>S.kw.includes(k));
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(!b)return;const k=+b.dataset.si,S=listed(k);
+  const go=id=>{if(location.hash!=='#solar-inverters')location.hash='#solar-inverters';setTimeout(()=>{const f=$(id);scrollTo({top:f.getBoundingClientRect().top+scrollY-130,behavior:'smooth'})},location.hash==='#solar-inverters'?0:350)};
+  if(S){const btn=$('si-'+S.id).querySelector(`[data-ser][data-i="${S.kw.indexOf(k)}"]`);btn.click();go('si-'+S.id)}else{$('si-kw').value=k;hint();go('si-pick')}});
+ $('sif').addEventListener('submit',e=>{e.preventDefault();const k=$('si-kw').value,t=$('si-type').value,ph=$('si-ph').value,n=$('si-note').value.trim();
+  DKCART.add({c:'Solar inverter',d:`Solar inverter ${k} kW, ${t}, ${ph}${n?' ('+n+')':''}`,q:Math.max(1,parseInt($('si-q').value)||1)});$('si-note').value='';$('si-q').value=1;DKCART.open()});
+ $('si-units').addEventListener('input',()=>{const u=+$('si-units').value;if(!u){$('si-out').textContent='Enter your monthly units to see a suggested size.';return}
+  const kw=u/120,pick=SIZES.find(x=>x>=kw*0.9)||100,S=listed(pick);
+  $('si-out').innerHTML=`About <b>${kw.toFixed(1)} kW</b> of solar panels covers ${Math.round(u)} units a month.<br>Suggested inverter: <b>${pick} kW</b>${kw>100?' or more (several inverters)':''}. <a href="#solar-inverters" data-si="${pick}">${S?'See the '+pick+' kW model →':'Request '+pick+' kW →'}</a>`});
+})();
 $('spAdd').addEventListener('submit',e=>{e.preventDefault();const t=$('sp-pn').value.trim();if(!t){$('sp-pn').focus();return}DKCART.add({c:'Part',d:t,q:Math.max(1,parseInt($('sp-q').value)||1)});$('sp-pn').value='';$('sp-q').value=1;DKCART.open()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b){DKCART.add({c:b.dataset.sp,d:'',q:1});}});
 }
