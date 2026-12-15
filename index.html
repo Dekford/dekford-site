@@ -384,8 +384,31 @@ footer{background:var(--dark);color:#9aa3b0;font-size:15px}
 .spc ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px;line-height:1.7}
 .spc .btn{margin-top:auto;align-self:flex-start}
 .dwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
-.dwc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.dwc img{width:100%;height:190px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.dwc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.dwc:hover{box-shadow:0 14px 34px #0f141b1a;transform:translateY(-2px)}
+.dwimg{position:relative;display:block;width:100%;border-bottom:1px solid var(--line);background:#fff}
+.dwimg img{width:100%;height:230px;object-fit:contain;display:block;padding:10px}
+.dwimg .pv{position:absolute;right:12px;bottom:12px;background:#0f141bd9;color:#fff;font:600 12px Inter,sans-serif;padding:6px 10px;border-radius:20px}
+.dwc .chips{display:flex;gap:6px;flex-wrap:wrap}.dwc .chips span{font:600 11px Inter,sans-serif;letter-spacing:.03em;color:var(--ink2);background:#f1f5f9;border:1px solid var(--line);border-radius:20px;padding:3px 9px}
+.dwc .fits{margin:0;color:var(--mute);font-size:15px}.dwc .incl{margin:0;font-size:14px;color:var(--ink2)}
+.dwc.soon{border-style:dashed;background:#fafbfc;align-self:start}.dwc.soon .b{justify-content:center}
+.more{font-weight:600;color:var(--or2);text-decoration:none;white-space:nowrap;align-self:flex-end}
+.dcats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;margin-bottom:6px;scrollbar-width:thin}
+.dcats button{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:#fff;font:500 14px Inter,sans-serif;color:var(--ink2);cursor:pointer}
+.dcats button span{font:600 11px Inter,sans-serif;color:var(--mute);background:#f1f5f9;border-radius:12px;padding:2px 7px}
+.dcats button.on{background:var(--ink);border-color:var(--ink);color:#fff}.dcats button.on span{background:#ffffff26;color:#fff}
+.trust{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.trust li{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--or);border-radius:10px;background:#fff}.trust b{font-size:15px}.trust span{font-size:13.5px;color:var(--mute)}
+.shsp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+.sptile{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-decoration:none;color:inherit;transition:box-shadow .2s}
+.sptile:hover{box-shadow:0 10px 26px #0f141b14}.sptile img,.sptile .sv{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:8px;margin-bottom:6px;display:block}.sptile .sv svg{width:100%;height:100%}
+.sptile b{font-size:15px}.sptile small{color:var(--mute);font-size:13px;line-height:1.45}
+ol.mini{margin:0;padding-left:20px;color:var(--ink2);font-size:15px;line-height:1.7}
+
+
+
+
+
 .dwc .b{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}.dwc h3{margin:0;font-size:18px}
 .dwc .code{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.04em}.dwc .pr{font:700 20px "Space Grotesk",sans-serif;color:var(--ink)}
 .dwc ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px;line-height:1.7}.dwc .btn{margin-top:auto;align-self:flex-start}
@@ -645,21 +668,26 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
 
 <!-- ============ SHOP ============ -->
 <div data-view="shop">
- <section class="ph"><div class="t"><div class="crumb"><a href="#home">Home</a> / Shop online</div><h1>Shop online</h1><p>Buy DEKFORD drawings and spare parts from anywhere in Pakistan. Order on the website, confirm on WhatsApp, pay by bank transfer, JazzCash or Easypaisa.</p></div><div class="im"><img src="img/sp/igbt-1.jpg" alt="IGBT modules" style="object-fit:contain;background:#fff;padding:20px"></div></section>
- <section class="sec"><div class="in">
-  <div class="head"><div><span class="kick">Categories</span><h2>What you can buy</h2></div></div>
-  <div class="shgrid">
-   <a class="shc" href="#driver-drawings"><img src="img/sp/card-2.jpg" alt="IGBT gate driver cards" loading="lazy" data-slides="card-2,card-1,pulse-1,card-3,pulse-2,card-4,pulse-4"><div class="b"><span class="tag">PDF files · DKF-GD-01 complimentary</span><h3>Gate driver drawings and BOM</h3><p>Schematic drawings and bills of materials for IGBT gate driver boards. Files delivered by email or WhatsApp.</p><span class="go">Browse drawings →</span></div></a>
-   <a class="shc" href="#spare-parts"><img src="img/sp/scr-1.jpg" alt="Press-pack thyristor" loading="lazy" style="object-fit:contain;background:#fff;padding:14px"><div class="b"><span class="tag">Parts</span><h3>Spare parts</h3><p>IGBT modules, SCRs, diodes, capacitors, driver and pulse cards, transformers, coils and crucibles. Build a list and get price and availability.</p><span class="go">Order parts →</span></div></a>
-   <a class="shc" href="#shop" data-go="shop-req"><img src="img/sp/tx-1.jpg" alt="Transformer" loading="lazy" style="object-fit:contain;background:#fff;padding:14px"><div class="b"><span class="tag">On request</span><h3>Can’t find it?</h3><p>Tell us the part, drawing or item you need. We will source it or prepare it and send you a price.</p><span class="go">Ask us →</span></div></a>
-  </div>
+ <section class="ph"><div class="t"><div class="crumb"><a href="#home">Home</a> / Shop online</div><h1>DEKFORD online shop</h1><p>Engineering drawings, schematics and spare parts for induction heating and rectifier equipment, prepared and supplied by DEKFORD engineers.</p><div class="acts"><a class="btn p" href="#shop" data-go="shop-dw">Browse drawings</a><a class="btn o" href="#spare-parts">Spare parts</a></div></div><div class="im"><img src="img/dw/gd01-preview.jpg" alt="DKF-GD-01 schematic preview" style="object-fit:contain;background:#fff;padding:22px"></div></section>
+ <nav class="sub" aria-label="Shop sections"><div class="in"><a href="#shop" data-go="shop-dw">Electrical drawings</a><a href="#shop" data-go="shop-sp">Spare parts</a><a href="#shop" data-go="shop-req">How to order</a></div></nav>
+ <section class="sec" id="shop-dw"><div class="in">
+  <div class="head"><div><span class="kick">Engineering resources</span><h2>Electrical drawings and schematics</h2><p class="lede" style="margin:8px 0 0">Schematic, BOM and wiring packages for power electronics, control and induction equipment: tested designs you can build, repair and maintain.</p></div><a class="more" href="#driver-drawings">View all drawings →</a></div>
+  <div class="dcats" data-dcats="shopDw" role="tablist" aria-label="Drawing categories"></div>
+  <div class="dwgrid" id="shopDw"></div>
+  <ul class="trust"><li><b>Engineered by DEKFORD</b><span>Designed and verified by our engineers</span></li><li><b>Instant delivery</b><span>Download straight away, with a copy by email</span></li><li><b>Complete package</b><span>Schematic, BOM, pinout and test procedure</span></li><li><b>Technical support</b><span>engineering@dekford.com.pk</span></li></ul>
  </div></section>
- <section class="sec grey" id="shop-req"><div class="in">
-  <div class="head"><div><span class="kick">Ordering</span><h2>How buying online works</h2></div></div>
-  <ol class="steps"><li>Add items to your list or request a drawing</li><li>Send the order on WhatsApp</li><li>We confirm price, stock and delivery</li><li>Pay, then receive files or parts by courier</li></ol>
-  <h3 style="margin:28px 0 4px">Payment methods</h3>
-  <div class="pays"><span>Bank transfer</span><span>JazzCash</span><span>Easypaisa</span></div>
-  <p class="note">Prices and stock are confirmed on WhatsApp before you pay. Parts are sent by courier across Pakistan; drawing files are sent by email or WhatsApp. <a href="https://wa.me/923343587931?text=Hello%20DEKFORD%2C%20I%20want%20to%20buy%3A%20" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+ <section class="sec grey" id="shop-sp"><div class="in">
+  <div class="head"><div><span class="kick">Components</span><h2>Spare parts</h2><p class="lede" style="margin:8px 0 0">Power semiconductors, cards and magnetics for DEKFORD machines and other makes. Add parts to your cart and we confirm price, stock and delivery.</p></div><a class="more" href="#spare-parts">All spare parts →</a></div>
+  <div class="shsp" id="shopSp"></div>
+ </div></section>
+ <section class="sec" id="shop-req"><div class="in">
+  <div class="head"><div><span class="kick">Ordering</span><h2>How to order</h2></div></div>
+  <div class="cgrid">
+   <div class="card"><h4>Electrical drawings</h4><ol class="mini"><li>Add the drawing to your cart</li><li>Confirm your order with your name, mobile number and email</li><li>Download at once and receive a copy by email</li></ol><p style="margin:10px 0 0;font-size:14px;color:var(--mute)">Paid drawings: payment details are sent with your order confirmation.</p></div>
+   <div class="card"><h4>Spare parts</h4><ol class="mini"><li>Add parts or part numbers to your cart</li><li>Send the enquiry; we confirm price, stock and delivery</li><li>Pay, and receive the parts by courier across Pakistan</li></ol></div>
+   <div class="card"><h4>Payment methods</h4><div class="pays" style="margin:4px 0 10px"><span>Bank transfer</span><span>JazzCash</span><span>Easypaisa</span></div><p style="margin:0;font-size:14px;color:var(--mute)">See our <a href="#terms">terms</a>, <a href="#refund-policy">refund policy</a> and <a href="#shipping">shipping</a> pages.</p></div>
+  </div>
+  <div class="note" style="margin-top:24px"><b>Can’t find what you need?</b> Tell us the board, drawing or part. We will prepare or source it and send you a quotation. <a href="#driver-drawings" data-go="dw-req">Request a drawing</a> · <a href="mailto:sales@dekford.com.pk">sales@dekford.com.pk</a></div>
  </div></section>
 </div>
 
@@ -673,7 +701,7 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
    <div><h3 style="margin:0 0 6px">Have a part number?</h3><p style="margin:0;color:var(--mute)">Type the code printed on the part, or describe it. Add as many lines as you need.</p></div>
    <form id="spAdd" novalidate><input id="sp-pn" placeholder="e.g. part code, rating, or 'capacitor 1.5 µF water-cooled'" aria-label="Part number or description"><input id="sp-q" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity"><button class="btn p" type="submit">Add</button></form>
   </div>
-  <p class="note" style="margin-top:22px"><b>Not sure what it is?</b> Send a clear photo of the part and its label on WhatsApp after your list, or email it to <a href="mailto:support@dekford.com.pk">support@dekford.com.pk</a>. We identify it, match it, and quote. Repairing boards yourself? See our <a href="#driver-drawings">gate driver drawings and BOM</a>.</p>
+  <p class="note" style="margin-top:22px"><b>Not sure what it is?</b> Send a clear photo of the part and its label on WhatsApp after your list, or email it to <a href="mailto:support@dekford.com.pk">support@dekford.com.pk</a>. We identify it, match it, and quote. Repairing boards yourself? See our <a href="#driver-drawings">electrical drawings and schematics</a>.</p>
  </div></section>
 </div>
 <div class="spbar" id="spBar" hidden>
@@ -700,13 +728,14 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
 
 <!-- ============ DRIVER DRAWINGS ============ -->
 <div data-view="driver-drawings">
- <section class="ph"><div class="t"><div class="crumb"><a href="#home">Home</a> / <a href="#shop">Shop online</a> / Gate driver drawings</div><h1>IGBT gate driver drawings and BOM</h1><p>Schematic drawings and bills of materials for IGBT gate driver boards, prepared by DEKFORD engineers. Buy online, pay locally, and receive the files by email or WhatsApp.</p><div class="acts"><a class="btn p" href="#driver-drawings" data-go="dw-req">Request a drawing</a><a class="btn o" href="#driver-drawings" data-go="dw-buy">How buying works</a></div></div><div class="im"><img src="img/sp/card-2.jpg" alt="IGBT gate driver cards" data-slides="card-2,card-1,pulse-1,card-3,pulse-2,card-4,pulse-4"></div></section>
+ <section class="ph"><div class="t"><div class="crumb"><a href="#home">Home</a> / <a href="#shop">Shop online</a> / Electrical drawings</div><h1>Electrical drawings and schematics</h1><p>Ready-to-build schematic, BOM and wiring packages for induction heating, melting and rectifier equipment, prepared by DEKFORD engineers. Download at once, with a copy by email.</p><div class="acts"><a class="btn p" href="#driver-drawings" data-go="dw-req">Request a drawing</a><a class="btn o" href="#driver-drawings" data-go="dw-buy">How buying works</a></div></div><div class="im"><img src="img/sp/card-2.jpg" alt="IGBT gate driver cards" data-slides="card-2,card-1,pulse-1,card-3,pulse-2,card-4,pulse-4"></div></section>
  <section class="sec"><div class="in">
   <div class="head"><div><span class="kick">In every package</span><h2>What you receive</h2></div></div>
   <div class="cgrid" id="dwInc"></div>
  </div></section>
  <section class="sec grey" id="dw-cat"><div class="in">
   <div class="head"><div><span class="kick">Catalogue</span><h2>Available drawings</h2></div></div>
+  <div class="dcats" data-dcats="dwList" role="tablist" aria-label="Drawing categories"></div>
   <div class="dwgrid" id="dwList"></div>
  </div></section>
  <section class="sec" id="dw-buy"><div class="in">
@@ -716,16 +745,16 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
  </div></section>
  <section class="sec grey" id="dw-req"><div class="in split top">
   <div>
-   <span class="kick">Need a specific board?</span><h2 style="margin-top:6px">Request a drawing</h2>
-   <p style="color:var(--ink2)">Tell us the driver board or machine you are working on. We will tell you when its drawing is available, or quote for preparing it.</p>
-   <ul class="tk"><li>Board name or part number printed on the PCB</li><li>IGBT module it drives, e.g. dual 300 A / 1200 V</li><li>Machine make and model</li><li>A photo of both sides of the board helps (send on WhatsApp)</li></ul>
+   <span class="kick">Need a specific drawing?</span><h2 style="margin-top:6px">Request a drawing</h2>
+   <p style="color:var(--ink2)">Tell us the board, panel, coil or machine you are working on. We will tell you when its drawing is available, or quote for preparing it.</p>
+   <ul class="tk"><li>Type of drawing: board, power stage, panel wiring, coil</li><li>Board name or part number printed on the PCB, if any</li><li>Machine make, model and rating</li><li>Photos of the board or panel help (send them to engineering@dekford.com.pk)</li></ul>
   </div>
   <form id="dwf" novalidate>
    <h3 style="margin:0">Your request</h3>
    <div class="row2"><label for="dw-name">Name *<input id="dw-name" autocomplete="name" required></label><label for="dw-ph">Phone or WhatsApp *<input id="dw-ph" type="tel" autocomplete="tel" required></label></div>
    <label for="dw-em">Email (for file delivery)<input id="dw-em" type="email" autocomplete="email"></label>
-   <label for="dw-item">Drawing or board<input id="dw-item" placeholder="e.g. board part number, or catalogue code"></label>
-   <label for="dw-msg">Details<textarea id="dw-msg" placeholder="IGBT module, machine make and model, quantity of boards you build"></textarea></label>
+   <label for="dw-item">Drawing or board<input id="dw-item" placeholder="e.g. SCR firing board, 250 kW panel wiring, catalogue code"></label>
+   <label for="dw-msg">Details<textarea id="dw-msg" placeholder="Machine make and model, rating, and what you need the drawing for"></textarea></label>
    <div class="acts" style="margin:0"><button class="btn p" type="submit">Send on WhatsApp</button></div>
    <p id="dw-out" role="status"></p>
   </form>
@@ -998,7 +1027,7 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
 <footer>
  <div class="in fg">
   <div><img src="img/wordmark.png" alt="DEKFORD" width="600" height="65"><p style="color:#9aa3b0">Induction heating, heat treatment furnaces, power rectifiers and industrial consultancy. Engineered in Karachi, built for industry.</p></div>
-  <div><h4>Products</h4><a href="#induction-heating">Induction heating</a><a href="#heat-treatment-furnaces">Heat treatment furnaces</a><a href="#vacuum-melting">Vacuum melting</a><a href="#rectifiers">Rectifiers</a><a href="#coils-and-parts">Coils and parts</a><a href="#shop">Shop online</a><a href="#spare-parts">Spare parts</a><a href="#driver-drawings">Gate driver drawings</a></div>
+  <div><h4>Products</h4><a href="#induction-heating">Induction heating</a><a href="#heat-treatment-furnaces">Heat treatment furnaces</a><a href="#vacuum-melting">Vacuum melting</a><a href="#rectifiers">Rectifiers</a><a href="#coils-and-parts">Coils and parts</a><a href="#shop">Shop online</a><a href="#spare-parts">Spare parts</a><a href="#driver-drawings">Electrical drawings</a></div>
   <div><h4>Company</h4><a href="#industries">Industries</a><a href="#hardening-calculator">Hardening calculator</a><a href="#about">About</a><a href="#careers">Careers</a><a href="#consultancy">Consultancy</a><a href="#contact">Request a quote</a></div>
   <div><h4>Contact</h4><a href="mailto:info@dekford.com.pk">info@dekford.com.pk</a><a href="mailto:sales@dekford.com.pk">sales@dekford.com.pk</a><a href="https://wa.me/923343587931">WhatsApp</a><span style="display:block;padding:4px 0">Gulshan-e-Iqbal, Karachi</span></div>
  </div>
@@ -1017,7 +1046,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qbtn=(m,l)=>`<button class="qb" type="button" data-q="${m}" data-l="${l}">Get quote</button>`;
 
 /* ---------- pages ---------- */
-const PAGES={home:'DEKFORD',terms:'Terms and conditions | DEKFORD','refund-policy':'Refund and returns policy | DEKFORD','shipping-policy':'Shipping and delivery policy | DEKFORD','privacy-policy':'Privacy policy | DEKFORD',shop:'Shop online | DEKFORD','spare-parts':'Spare parts | DEKFORD','driver-drawings':'Gate driver drawings and BOM | DEKFORD',industries:'Industries | DEKFORD',careers:'Careers | DEKFORD',
+const PAGES={home:'DEKFORD',terms:'Terms and conditions | DEKFORD','refund-policy':'Refund and returns policy | DEKFORD','shipping-policy':'Shipping and delivery policy | DEKFORD','privacy-policy':'Privacy policy | DEKFORD',shop:'Shop online | DEKFORD','spare-parts':'Spare parts | DEKFORD','driver-drawings':'Electrical drawings and schematics | DEKFORD',industries:'Industries | DEKFORD',careers:'Careers | DEKFORD',
  'induction-heating':'Induction heating | DEKFORD','heat-treatment-furnaces':'Heat treatment furnaces | DEKFORD','vacuum-melting':'Vacuum induction melting | DEKFORD','rectifiers':'Rectifiers | DEKFORD','coils-and-parts':'Coils and parts | DEKFORD',
  consultancy:'Consultancy | DEKFORD','hardening-calculator':'Hardening calculator | DEKFORD',about:'About | DEKFORD',contact:'Contact | DEKFORD'};
 const PRODUCTS=[
@@ -1027,7 +1056,7 @@ const PRODUCTS=[
  ['rectifiers','rect-lineup','Rectifier plants','IGBT switch-mode DC for plating, anodizing and refining','100–20,000 A · 0–200 V',0],
  ['coils-and-parts','coil-set','Coils, parts and special equipment','Work coils, modules, cards, arc furnaces and reactors','Made to drawing or sample',0]
 ];
-$('mega').innerHTML=PRODUCTS.map(([h,i,t,d])=>`<a href="#${h}"><img src="img/${i}.jpg" alt=""><span><b>${t}</b><span>${d}</span></span></a>`).join('')+`<a href="#spare-parts"><img src="img/spares.svg" alt=""><span><b>Spare parts</b><span>IGBT, SCR, diodes, capacitors, cards</span></span></a><a href="#driver-drawings"><img src="img/sp/card-2.jpg" alt=""><span><b>Gate driver drawings</b><span>Schematics and BOM to buy online</span></span></a>`;
+$('mega').innerHTML=PRODUCTS.map(([h,i,t,d])=>`<a href="#${h}"><img src="img/${i}.jpg" alt=""><span><b>${t}</b><span>${d}</span></span></a>`).join('')+`<a href="#spare-parts"><img src="img/spares.svg" alt=""><span><b>Spare parts</b><span>IGBT, SCR, diodes, capacitors, cards</span></span></a><a href="#driver-drawings"><img src="img/sp/card-2.jpg" alt=""><span><b>Electrical drawings</b><span>Schematics, BOM and wiring to buy online</span></span></a>`;
 $('homeProducts').innerHTML=PRODUCTS.map(([h,i,t,d,s,c])=>`<a class="pc" href="#${h}"><div class="pi"><img src="img/${i}.jpg" alt="${t}" loading="lazy" ${c?'class="ct"':''}></div><div class="pb"><div class="spec">${s}</div><h3>${t}</h3><p>${d}</p><span class="more arrow">View range </span></div></a>`).join('')
  +`<a class="pc" href="#consultancy"><div class="pi"><img src="img/melt-pour.jpg" alt="Industrial consultancy" loading="lazy"></div><div class="pb"><div class="spec">Process · Power · Energy · Feasibility</div><h3>Industrial consultancy</h3><p>Practical engineering advice for the whole plant</p><span class="more arrow">Learn more </span></div></a>`;
 
@@ -1623,11 +1652,11 @@ $('job').addEventListener('submit',e=>{e.preventDefault();
 
 /* site cart (drawings + spare parts) */
 const DRW=[
- {code:'DKF-GD-01',title:'Isolated IGBT gate driver, HCPL-3120 with ±8 A totem-pole output',img:'img/dw/gd01-sch.jpg',
+ {code:'DKF-GD-01',title:'Isolated IGBT gate driver, HCPL-3120 with ±8 A totem-pole output',img:'img/dw/gd01-preview.jpg',
   fits:'600 V and 1200 V IGBT modules, DC to 50 kHz',
   spec:['Opto-isolated single channel, 3750 V<sub>RMS</sub>','+15 V / −9 V gate drive, ±8 A peak','Isolated DC/DC supply, no bootstrap'],
   inc:['Full schematic drawing','Specifications and connector pinout','Bill of materials (20 items) with alternatives','Layout guide and commissioning test procedure'],
-  pages:8,price:0,was:6500,file:'docs/DKF-GD-01_IGBT_Gate_Driver.pdf'}
+  pages:8,price:0,was:6500,file:'docs/DKF-GD-01_IGBT_Gate_Driver.pdf',cat:'gd'}
 ];
 const DKCART=(()=>{
  const $=id=>document.getElementById(id);
@@ -1739,11 +1768,18 @@ const DKCART=(()=>{
 const $=id=>document.getElementById(id);
 /* Drawings data: see DRW in the site cart block above. */
 $('dwInc').innerHTML=[
- ['Schematic drawing (PDF)','Full circuit of the board: gate drive, isolation, power supply, protection and connectors, with component references.'],
+ ['Schematic drawing (PDF)','The complete circuit or wiring diagram, with component references, ratings and connector details.'],
  ['Bill of materials','Every part with reference, value, rating, package and alternative part numbers, so you can buy and build.'],
  ['Specifications and test guide','Ratings, connector pinout, layout rules and a step-by-step commissioning procedure.']
 ].map(([h,p])=>`<div class="card"><h4>${h}</h4><p>${p}</p></div>`).join('');
-$('dwList').innerHTML=DRW.length?DRW.map(d=>`<article class="dwc">${d.img?`<img src="${d.img}" alt="Schematic of ${d.code}" loading="lazy" style="object-fit:contain;background:#fff">`:''}<div class="b"><span class="code">${d.code} · PDF, ${d.pages} pages</span><h3>${d.title}</h3>${d.fits?`<p style="margin:0;color:var(--mute);font-size:15px">For ${d.fits}</p>`:''}<ul>${d.spec.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin:0;font-size:14px;color:var(--ink2)"><b>Includes:</b> ${d.inc.join(' · ')}</p><div class="prow">${d.was?`<span class="was">Rs ${d.was.toLocaleString('en-PK')}</span>`:''}<span class="now">${d.price?'Rs '+d.price.toLocaleString('en-PK'):'Complimentary'}</span>${!d.price?'<span class="badge-free">For a limited period</span>':''}</div><div class="acts"><button type="button" class="btn p" data-add="${d.code}">Add to cart</button></div></div></article>`).join(''):`<div class="dwempty"><h3>First drawings coming soon</h3><p>We are preparing schematic and BOM packages for common IGBT gate driver boards. Tell us which board you need and we will contact you when it is ready.</p><a class="btn p" href="#driver-drawings" data-go="dw-req">Request a drawing</a></div>`;
+const dwCard=d=>`<article class="dwc"><div class="dwimg"><img src="${d.img}" alt="Schematic preview of ${d.code}" loading="lazy"><span class="pv">Schematic preview</span></div><div class="b"><div class="chips"><span>PDF · ${d.pages} pages</span><span>Schematic + BOM</span></div><span class="code">${d.code}</span><h3>${d.title}</h3>${d.fits?`<p class="fits">For ${d.fits}</p>`:''}<ul>${d.spec.map(x=>`<li>${x}</li>`).join('')}</ul><p class="incl"><b>Includes:</b> ${d.inc.join(' · ')}</p><div class="prow">${d.was?`<span class="was">Rs ${d.was.toLocaleString('en-PK')}</span>`:''}<span class="now">${d.price?'Rs '+d.price.toLocaleString('en-PK'):'Complimentary'}</span>${!d.price?'<span class="badge-free">For a limited period</span>':''}</div><div class="acts"><button type="button" class="btn p" data-add="${d.code}">Add to cart</button></div></div></article>`;
+const DCAT=[['all','All'],['gd','Gate drivers','IGBT gate drivers and SCR firing boards'],['ps','Power stages','Inverter, rectifier and DC-link circuits'],['cc','Control cards','Control, regulation, protection and display cards'],['sm','Power supplies','Auxiliary and switch-mode power supplies'],['co','Induction coils','Coil design and fabrication drawings'],['pw','Panels and wiring','Electrical panel layouts and wiring diagrams'],['cl','Cooling systems','Water-cooling circuits, flow and temperature interlocks']];
+const dwSoon=c=>{const k=DCAT.find(x=>x[0]===c),one=k&&c!=='all';return `<article class="dwc soon"><div class="b"><span class="code">In preparation</span><h3>${one?k[1]+' drawings':'More electrical drawings'}</h3><p class="fits">${one?k[2]+'.':'Further schematic, BOM and wiring packages are being prepared across all categories.'}</p><p class="fits">Tell us what you need, and we will notify you when it is released.</p><div class="acts"><a class="btn o" href="#driver-drawings" data-go="dw-req" data-need="${one?k[1]:''}">Request a drawing</a></div></div></article>`};
+function dwShow(id,c){$(id).innerHTML=DRW.filter(d=>c==='all'||d.cat===c).map(dwCard).join('')+dwSoon(c);
+ document.querySelectorAll(`[data-dcats="${id}"] button`).forEach(b=>{const on=b.dataset.c===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});DKCART.render()}
+document.querySelectorAll('[data-dcats]').forEach(w=>{const id=w.dataset.dcats;w.innerHTML=DCAT.map(([k,n])=>{const c=k==='all'?DRW.length:DRW.filter(d=>d.cat===k).length;return `<button type="button" role="tab" data-c="${k}">${n}<span>${c||'soon'}</span></button>`}).join('');
+ w.addEventListener('click',e=>{const b=e.target.closest('button');if(b)dwShow(id,b.dataset.c)});dwShow(id,'all')});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-need]');if(a&&a.dataset.need){const f=document.getElementById('dw-item');if(f)f.value=a.dataset.need+' drawing'}});
 $('dwList').addEventListener('click',e=>{const b=e.target.closest('[data-dw]');if(b)$('dw-item').value=b.dataset.dw});
 $('dwf').addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$(id).value.trim();
@@ -1787,6 +1823,7 @@ const ph=c=>{const a=PH[c[0]];if(!a)return `<div class="sv"><svg viewBox="0 0 15
  return `<div class="ph2"><img src="img/sp/${a[0][0]}.jpg" alt="${a[0][1]}" loading="lazy"${a[0][2]?' class="cv"':''}><div class="th">${a.map((x,i)=>`<button type="button" aria-label="${x[1]}" data-ph="${x[0]}" data-cv="${x[2]?1:''}" data-alt="${x[1]}"${i?'':' class="on"'}><img src="img/sp/${x[0]}.jpg" alt="" loading="lazy"></button>`).join('')}</div></div>`};
 $('spGrid').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;const w=b.closest('.ph2'),im=w.querySelector(':scope>img');im.src='img/sp/'+b.dataset.ph+'.jpg';im.alt=b.dataset.alt;im.classList.toggle('cv',!!b.dataset.cv);w.querySelectorAll('.th button').forEach(x=>x.classList.toggle('on',x===b))});
 $('spGrid').innerHTML=CATS.map(c=>`<article class="spc" id="sp-${c[0]}">${ph(c)}<div class="sb"><h3>${c[1]}</h3><p>${c[2]}</p><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="btn o sm" data-sp="${c[1]}">+ Add to enquiry</button></div></article>`).join('');
+$('shopSp').innerHTML=CATS.map(c=>{const a=PH[c[0]];return `<a class="sptile" href="#spare-parts" data-go="sp-${c[0]}">${a?`<img src="img/sp/${a[0][0]}.jpg" alt="${a[0][1]}" loading="lazy">`:`<span class="sv"><svg viewBox="0 0 150 110" aria-hidden="true">${I[c[0]]}</svg></span>`}<b>${c[1]}</b><small>${c[2]}</small></a>`}).join('');
 $('spAdd').addEventListener('submit',e=>{e.preventDefault();const t=$('sp-pn').value.trim();if(!t){$('sp-pn').focus();return}DKCART.add({c:'Part',d:t,q:Math.max(1,parseInt($('sp-q').value)||1)});$('sp-pn').value='';$('sp-q').value=1;DKCART.open()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b){DKCART.add({c:b.dataset.sp,d:'',q:1});}});
 }
