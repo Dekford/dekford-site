@@ -339,6 +339,12 @@ footer{background:var(--dark);color:#9aa3b0;font-size:15px}
 .fh label{font-size:14px;font-weight:600;color:var(--ink2)}
 .fr{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:14px;align-items:center}
 .fr .u input{min-height:42px;padding:8px 40px 8px 12px}
+.bx{display:grid;gap:6px}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pm button{min-height:34px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font:600 18px/1 Inter,sans-serif;color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pm button:hover:not(:disabled){border-color:var(--or);color:var(--or2)}
+.pm button:disabled{cursor:not-allowed;color:#b6bcc4}
+.fr{align-items:start}.fr>input[type=range]{margin-top:7px}
 .cin input[type=range]{-webkit-appearance:none;appearance:none;padding:0;min-height:0;height:28px;border:0;background:transparent;cursor:pointer;--p:0%}
 .cin input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--or) var(--p),#e3e6ea var(--p))}
 .cin input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--or) var(--p),#e3e6ea var(--p))}
@@ -398,6 +404,8 @@ footer{background:var(--dark);color:#9aa3b0;font-size:15px}
 #cartDone{display:grid;gap:12px}.dl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border:1px solid #86efac;background:#f0fdf4;border-radius:12px}
 .badge-free{display:inline-block;background:#dcfce7;color:#166534;font:700 12px Inter,sans-serif;padding:4px 10px;border-radius:20px}
 .prow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.prow .was{color:var(--mute);text-decoration:line-through;font-size:16px}.prow .now{font:700 24px "Space Grotesk",sans-serif;color:#15803d}
+.ok-note{margin:0;padding:10px 12px;border-radius:10px;background:#ecfdf3;color:#166534;font-size:14px}
+.chk{display:flex!important;gap:10px;align-items:center;font-weight:500}.chk input{width:18px;height:18px;min-height:0;accent-color:var(--or)}
 .dwc .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 .spbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60}
 .spbar .btn{box-shadow:0 12px 30px #f26b0f55}
@@ -677,6 +685,7 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
   <div id="cartForm">
    <div class="row2"><label for="sp-name">Name *<input id="sp-name" autocomplete="name"></label><label for="sp-ph">Phone or WhatsApp *<input id="sp-ph" type="tel" autocomplete="tel"></label></div>
    <div class="row2"><label for="sp-em">Email (optional)<input id="sp-em" type="email" autocomplete="email"></label><label for="sp-co">Company and city<input id="sp-co"></label></div>
+   <label class="chk" id="emPdfRow" hidden><input type="checkbox" id="sp-empdf" checked> Email me the PDF as well</label>
    <label for="sp-mc" id="mcWrap">Machine make and model (for parts, if known)<input id="sp-mc" placeholder="e.g. DEKFORD DKF-H-60AB, or other make"></label>
    <p id="cartErr" role="alert" style="margin:0;color:#b42318;font-size:14px"></p>
    <div class="acts" style="margin:0"><button type="button" class="btn p" id="spSend">Checkout</button><button type="button" class="btn o" id="spClear">Clear cart</button></div>
@@ -770,16 +779,17 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
    <form class="cin" id="hc" novalidate onsubmit="return false">
     <h3 style="margin:0">Your part</h3>
     <label for="hc-mat">Material<select id="hc-mat"></select></label>
-    <div class="fld" id="fl-d"><div class="fh"><label for="hc-d">Diameter</label></div><div class="fr"><input type="range" id="hc-d-r" data-for="hc-d" min="5" max="200" step="1" value="40" aria-label="Diameter slider"><span class="u"><input id="hc-d" type="number" inputmode="decimal" min="5" max="200" step="1" value="40"><i>mm</i></span></div></div>
-    <div class="fld" id="fl-l"><div class="fh"><label for="hc-l">Heated length</label></div><div class="fr"><input type="range" id="hc-l-r" data-for="hc-l" min="5" max="500" step="1" value="60" aria-label="Heated length slider"><span class="u"><input id="hc-l" type="number" inputmode="decimal" min="5" max="500" step="1" value="60"><i>mm</i></span></div></div>
-    <div class="fld" id="fl-x"><div class="fh"><label for="hc-x">Case depth required</label></div><div class="fr"><input type="range" id="hc-x-r" data-for="hc-x" min="0.3" max="8" step="0.1" value="2" aria-label="Case depth required slider"><span class="u"><input id="hc-x" type="number" inputmode="decimal" min="0.3" max="8" step="0.1" value="2"><i>mm</i></span></div></div>
-    <div class="fld" id="fl-T"><div class="fh"><label for="hc-T">Temperature</label></div><div class="fr"><input type="range" id="hc-T-r" data-for="hc-T" min="750" max="1100" step="5" value="870" aria-label="Temperature slider"><span class="u"><input id="hc-T" type="number" inputmode="decimal" min="750" max="1100" step="5" value="870"><i>°C</i></span></div></div>
+    <div class="fld" id="fl-d"><div class="fh"><label for="hc-d">Diameter</label></div><div class="fr"><input type="range" id="hc-d-r" data-for="hc-d" min="5" max="200" step="1" value="40" aria-label="Diameter slider"><div class="bx"><span class="u"><input id="hc-d" type="number" inputmode="decimal" min="5" max="200" step="1" value="40"><i>mm</i></span><div class="pm"><button type="button" data-for="hc-d" data-s="-" aria-label="Decrease diameter">−</button><button type="button" data-for="hc-d" data-s="+" aria-label="Increase diameter">+</button></div></div></div></div>
+    <div class="fld" id="fl-l"><div class="fh"><label for="hc-l">Heated length</label></div><div class="fr"><input type="range" id="hc-l-r" data-for="hc-l" min="5" max="500" step="1" value="60" aria-label="Heated length slider"><div class="bx"><span class="u"><input id="hc-l" type="number" inputmode="decimal" min="5" max="500" step="1" value="60"><i>mm</i></span><div class="pm"><button type="button" data-for="hc-l" data-s="-" aria-label="Decrease heated length">−</button><button type="button" data-for="hc-l" data-s="+" aria-label="Increase heated length">+</button></div></div></div></div>
+    <div class="fld" id="fl-x"><div class="fh"><label for="hc-x">Case depth required</label></div><div class="fr"><input type="range" id="hc-x-r" data-for="hc-x" min="0.3" max="8" step="0.1" value="2" aria-label="Case depth required slider"><div class="bx"><span class="u"><input id="hc-x" type="number" inputmode="decimal" min="0.3" max="8" step="0.1" value="2"><i>mm</i></span><div class="pm"><button type="button" data-for="hc-x" data-s="-" aria-label="Decrease case depth">−</button><button type="button" data-for="hc-x" data-s="+" aria-label="Increase case depth">+</button></div></div></div></div>
+    <div class="fld" id="fl-T"><div class="fh"><label for="hc-T">Surface temperature</label></div><div class="fr"><input type="range" id="hc-T-r" data-for="hc-T" min="750" max="1100" step="5" value="915" aria-label="Temperature slider"><div class="bx"><span class="u"><input id="hc-T" type="number" inputmode="decimal" min="750" max="1100" step="5" value="915"><i>°C</i></span><div class="pm"><button type="button" data-for="hc-T" data-s="-" aria-label="Decrease temperature">−</button><button type="button" data-for="hc-T" data-s="+" aria-label="Increase temperature">+</button></div></div></div></div>
     <p class="hint" id="hc-Thint"></p>
+    <div class="fld" id="fl-g"><div class="fh"><label for="hc-g">Coil-to-part gap</label></div><div class="fr"><input type="range" id="hc-g-r" data-for="hc-g" min="1" max="15" step="0.5" value="3" aria-label="Coil gap slider"><div class="bx"><span class="u"><input id="hc-g" type="number" inputmode="decimal" min="1" max="15" step="0.5" value="3"><i>mm</i></span><div class="pm"><button type="button" data-for="hc-g" data-s="-" aria-label="Decrease gap">−</button><button type="button" data-for="hc-g" data-s="+" aria-label="Increase gap">+</button></div></div></div></div>
     <h3 style="margin:8px 0 0">Machine settings</h3>
-    <p class="hint" style="margin:0">Leave on <b>Auto</b> and the calculator chooses. Switch to <b>Manual</b> to try your own machine’s frequency or power.</p>
-    <div class="fld auto" id="fl-f"><div class="fh"><label for="hc-f">Frequency</label><div class="mode" role="group" aria-label="Frequency mode"><button type="button" data-m="f" data-v="auto" aria-pressed="true">Auto</button><button type="button" data-m="f" data-v="man" aria-pressed="false">Manual</button></div></div><div class="fr"><input type="range" id="hc-f-r" data-for="hc-f" min="0" max="1000" step="1" data-log="1" aria-label="Frequency slider" disabled><span class="u"><input id="hc-f" type="number" inputmode="decimal" min="1" max="200" step="1" value="15" disabled><i>kHz</i></span></div></div>
-    <div class="fld auto" id="fl-p"><div class="fh"><label for="hc-p">Generator power</label><div class="mode" role="group" aria-label="Generator power mode"><button type="button" data-m="p" data-v="auto" aria-pressed="true">Auto</button><button type="button" data-m="p" data-v="man" aria-pressed="false">Manual</button></div></div><div class="fr"><input type="range" id="hc-p-r" data-for="hc-p" min="15" max="250" step="1" value="56" aria-label="Generator power slider" disabled><span class="u"><input id="hc-p" type="number" inputmode="decimal" min="15" max="250" step="1" value="56" disabled><i>kW</i></span></div></div>
-    <div class="fld" id="fl-t"><div class="fh"><label for="hc-t">Heating time</label><span class="tag">Calculated from power</span></div><div class="fr"><input type="range" id="hc-t-r" data-for="hc-t" min="0.3" max="30" step="0.1" value="4" aria-label="Heating time slider"><span class="u"><input id="hc-t" type="number" inputmode="decimal" min="0.3" max="30" step="0.1" value="4"><i>s</i></span></div></div>
+    <p class="hint" style="margin:0">Leave on <b>Auto</b> and the calculator chooses. Switch any of them to <b>Manual</b> to try your own frequency, power or heating time, in any combination.</p>
+    <div class="fld auto" id="fl-f"><div class="fh"><label for="hc-f">Frequency</label><div class="mode" role="group" aria-label="Frequency mode"><button type="button" data-m="f" data-v="auto" aria-pressed="true">Auto</button><button type="button" data-m="f" data-v="man" aria-pressed="false">Manual</button></div></div><div class="fr"><input type="range" id="hc-f-r" data-for="hc-f" min="0" max="1000" step="1" data-log="1" aria-label="Frequency slider" disabled><div class="bx"><span class="u"><input id="hc-f" type="number" inputmode="decimal" min="1" max="200" step="1" value="15" disabled><i>kHz</i></span><div class="pm"><button type="button" data-for="hc-f" data-s="-" aria-label="Decrease frequency" disabled>−</button><button type="button" data-for="hc-f" data-s="+" aria-label="Increase frequency" disabled>+</button></div></div></div></div>
+    <div class="fld auto" id="fl-p"><div class="fh"><label for="hc-p">Generator power</label><div class="mode" role="group" aria-label="Generator power mode"><button type="button" data-m="p" data-v="auto" aria-pressed="true">Auto</button><button type="button" data-m="p" data-v="man" aria-pressed="false">Manual</button></div></div><div class="fr"><input type="range" id="hc-p-r" data-for="hc-p" min="15" max="250" step="1" value="56" aria-label="Generator power slider" disabled><div class="bx"><span class="u"><input id="hc-p" type="number" inputmode="decimal" min="15" max="250" step="1" value="56" disabled><i>kW</i></span><div class="pm"><button type="button" data-for="hc-p" data-s="-" aria-label="Decrease power" disabled>−</button><button type="button" data-for="hc-p" data-s="+" aria-label="Increase power" disabled>+</button></div></div></div></div>
+    <div class="fld auto" id="fl-t"><div class="fh"><label for="hc-t">Heating time</label><div class="mode" role="group" aria-label="Heating time mode"><button type="button" data-m="t" data-v="auto" aria-pressed="true">Auto</button><button type="button" data-m="t" data-v="man" aria-pressed="false">Manual</button></div></div><div class="fr"><input type="range" id="hc-t-r" data-for="hc-t" min="0.3" max="30" step="0.1" value="4" aria-label="Heating time slider" disabled><div class="bx"><span class="u"><input id="hc-t" type="number" inputmode="decimal" min="0.3" max="30" step="0.1" value="4" disabled><i>s</i></span><div class="pm"><button type="button" data-for="hc-t" data-s="-" aria-label="Decrease heating time" disabled>−</button><button type="button" data-for="hc-t" data-s="+" aria-label="Increase heating time" disabled>+</button></div></div></div></div>
     <span class="lab">Quick examples</span>
     <div class="seg" id="hc-pre" style="margin:6px 0 0"></div>
    </form>
@@ -972,6 +982,7 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
  <section class="sec" style="padding-top:0"><div class="in legal">
   <p>This policy explains what information DEKFORD collects through this website and how we use it.</p>
   <h2>What we collect</h2><ul><li><b>Details you give us:</b> your name, phone or WhatsApp number, email, company, city, shipping address, and the details of your order, enquiry or job application.</li><li><b>Calculator inputs</b> you choose to send us with a quotation request.</li><li><b>Your cart:</b> items you add to the cart are saved in your own browser (local storage) so they are still there when you come back. They are not sent to us until you check out or send an order.</li></ul>
+  <h2>Where we store it</h2><p>When you check out, your order details (order number, date and time, name, phone, email, company or city, and the items ordered) are saved in DEKFORD's secure order database on our hosting server in a password-protected system that only DEKFORD can access. If you ask for your drawing by email, we use your email address to send it to you.</p>
   <h2>How we use it</h2><ul><li>To answer enquiries, prepare quotations, process and deliver orders, and provide support.</li><li>To contact you about your order, and, if you agree, about updates to drawings and products. You can ask us to stop at any time.</li></ul>
   <h2>Who we share it with</h2><ul><li><b>Couriers:</b> your name, phone and address, to deliver your parcel.</li><li><b>Suppliers and partners</b> who pack and ship your order: only what is needed to send it.</li><li><b>Payment partners:</b> when you pay online, your payment is processed by our payment partner under their own privacy policy. DEKFORD does not receive or store your card details.</li><li><b>WhatsApp:</b> orders and enquiries sent through this website open WhatsApp, which is operated by Meta under its own privacy policy.</li></ul><p>We do not sell your personal information.</p>
   <h2>How long we keep it</h2><p>We keep order and invoice records as long as needed for accounting, tax and warranty purposes, and other enquiry details for as long as they are useful to serve you.</p>
@@ -1243,94 +1254,155 @@ show();
 /* ---------- hardening calculator ---------- */
 {
 const MAT=[
- {id:'c45',n:'C45 / AISI 1045 / EN8',T:[850,880],h:'55–58 HRC'},
- {id:'c55',n:'C55 / AISI 1055',T:[830,860],h:'57–60 HRC'},
- {id:'4140',n:'42CrMo4 / AISI 4140 / EN19',T:[840,870],h:'53–57 HRC'},
- {id:'4340',n:'34CrNiMo6 / AISI 4340 / EN24',T:[830,860],h:'52–56 HRC'},
- {id:'52100',n:'100Cr6 / AISI 52100 bearing steel',T:[840,870],h:'60–64 HRC'},
- {id:'di',n:'Ductile iron (GGG-60 / 70)',T:[870,920],h:'48–55 HRC'},
- {id:'410',n:'Stainless AISI 410 / 420',T:[980,1050],h:'45–52 HRC'},
- {id:'mild',n:'Mild steel 1018 / 1020 (low carbon)',T:[880,920],h:'not hardenable',bad:1}
+ {id:'c45',n:'C45 / AISI 1045 / EN8',T:[880,950],Th:780,h:'55–58 HRC'},
+ {id:'c55',n:'C55 / AISI 1055',T:[860,930],Th:770,h:'57–60 HRC'},
+ {id:'4140',n:'42CrMo4 / AISI 4140 / EN19',T:[870,950],Th:790,h:'53–57 HRC'},
+ {id:'4340',n:'34CrNiMo6 / AISI 4340 / EN24',T:[860,930],Th:770,h:'52–56 HRC'},
+ {id:'52100',n:'100Cr6 / AISI 52100 bearing steel',T:[870,930],Th:790,h:'60–64 HRC'},
+ {id:'di',n:'Ductile iron (GGG-60 / 70)',T:[900,960],Th:800,h:'48–55 HRC'},
+ {id:'410',n:'Stainless AISI 410 / 420',T:[1000,1060],Th:900,h:'45–52 HRC'},
+ {id:'mild',n:'Mild steel 1018 / 1020 (low carbon)',T:[900,950],Th:840,h:'not hardenable',bad:1}
 ];
-const PRE=[['Shaft Ø40, 2 mm',{mat:'c45',d:40,l:60,x:2,t:4}],['Pin Ø16, 1 mm',{mat:'c45',d:16,l:30,x:1,t:1.5}],['Gear Ø80, 1.5 mm',{mat:'4140',d:80,l:25,x:1.5,t:3}],['Roller Ø100, 4 mm',{mat:'4140',d:100,l:120,x:4,t:12}]];
+const PRE=[['Shaft Ø40, 2 mm',{mat:'c45',d:40,l:60,x:2}],['Pin Ø16, 1 mm',{mat:'c45',d:16,l:30,x:1}],['Gear Ø80, 1.5 mm',{mat:'4140',d:80,l:25,x:1.5}],['Roller Ø100, 4 mm',{mat:'4140',d:100,l:120,x:4}]];
 const PMIN=15;
 const H=[['DKF-H-15A',15,50,50],['DKF-H-15AB',15,50,50],['DKF-H-25AB',25,30,80],['DKF-H-30AB',30,30,80],['DKF-H-35AB',35,30,80],['DKF-H-40AB',40,30,80],['DKF-H-45AB',45,30,80],['DKF-H-60AB',60,30,80],['DKF-H-70AB',70,30,80],['DKF-H-80AB',80,30,80],['DKF-H-90AB',90,20,50],['DKF-H-110AB',110,20,50],['DKF-H-160AB',160,20,50]];
 const $=id=>document.getElementById(id);
 $('hc-mat').innerHTML=MAT.map(m=>`<option value="${m.id}">${m.n}</option>`).join('');
 $('hc-pre').innerHTML=PRE.map((p,i)=>`<button type="button" data-p="${i}">${p[0]}</button>`).join('');
 let R=null;
-const MODE={f:'auto',p:'auto'};
+const MODE={f:'auto',p:'auto',t:'auto'};
 const rToF=v=>Math.max(1,Math.round(Math.pow(200,v/1000))), fToR=f=>Math.round(Math.log(Math.max(1,f))/Math.log(200)*1000);
 const fill=rg=>rg.style.setProperty('--p',((rg.value-rg.min)/(rg.max-rg.min)*100)+'%');
 function setR(id){const rg=$(id+'-r'),v=parseFloat($(id).value);if(!rg||!isFinite(v))return;rg.value=rg.dataset.log?fToR(v):v;fill(rg)}
-function setMode(k,v){MODE[k]=v;const fl=$(k==='f'?'fl-f':'fl-p');fl.classList.toggle('auto',v==='auto');fl.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));fl.querySelectorAll('.fr input').forEach(i=>i.disabled=v==='auto');
- if(k==='p'){const tf=$('fl-t');tf.classList.toggle('cmp',v==='man');tf.querySelectorAll('.fr input').forEach(i=>i.disabled=v==='man')}}
+function setMode(k,v){MODE[k]=v;const fl=$('fl-'+k);fl.classList.toggle('auto',v==='auto');fl.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));fl.querySelectorAll('.fr input,.pm button').forEach(i=>i.disabled=v==='auto')}
 const num=(id,lo,hi)=>{const v=parseFloat($(id).value);return isFinite(v)?Math.min(hi,Math.max(lo,v)):NaN};
 const nice=f=>{const s=[1,2,3,4,5,6,8,10,12,15,20,25,30,35,40,50,60,70,80,100,120,150,200,250,300,400];return s.reduce((a,v)=>Math.abs(Math.log(v/f))<Math.abs(Math.log(a/f))?v:a,s[0])};
+
+/* ---- physics: 1-D radial transient induction heating of a steel bar ----
+ Joule heat ∝ e^(-2s/δ), δ = 503·√(ρ/(μ·f)) evaluated cell by cell from the local temperature
+ (magnetic below the Curie point, non-magnetic above), heat conduction solved implicitly,
+ temperature-dependent k, cp (with transformation heat) and resistivity of medium-carbon steel. */
+const PH=(()=>{
+ const sm=(a,b,v)=>{const x=Math.min(1,Math.max(0,(v-a)/(b-a)));return x*x*(3-2*x)};
+ const lp=(P,T)=>{if(T<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(T<=P[i][0]){const[a,va]=P[i-1],[b,vb]=P[i];return va+(vb-va)*(T-a)/(b-a)}return P[P.length-1][1]};
+ const KT=[[20,48],[200,46],[400,41],[600,35],[750,28],[800,26],[1200,29]],CPT=[[20,470],[200,520],[400,570],[600,640],[700,700],[800,640],[1200,680]],RT=[[20,.2e-6],[200,.32e-6],[400,.5e-6],[600,.75e-6],[750,1e-6],[900,1.15e-6],[1200,1.25e-6]];
+ const TB=fn=>{const a=new Float64Array(1301);for(let i=0;i<=1300;i++)a[i]=fn(i);return a};
+ const kA=TB(T=>lp(KT,T)),cpA=TB(T=>lp(CPT,T)+110000/(25*Math.sqrt(2*Math.PI))*Math.exp(-((T-745)**2)/1250)),rA=TB(T=>lp(RT,T)),uA=TB(T=>1+15*(1-sm(700,770,T)));
+ const ix=T=>T<=0?0:T>=1300?1300:T|0, DENS=7850, GC={};
+ function grid(d){if(GC[d])return GC[d];const r=d/2000,s=[0];let h=2e-5;while(s[s.length-1]<r){s.push(Math.min(r,s[s.length-1]+h));h=Math.min(h*1.1,r/30,2e-3)}
+  const n=s.length-1,ro=[],ri=[],V=[],rc=[];for(let i=0;i<n;i++){ro.push(r-s[i]);ri.push(r-s[i+1]);V.push(Math.PI*(ro[i]**2-ri[i]**2));rc.push((ro[i]+ri[i])/2)}
+  return GC[d]={s,n,ro,ri,V,rc,r}}
+ // f in Hz, q = absorbed W per metre of heated length. Runs to tmax, or until the surface reaches Tstop.
+ function sim(G,f,q,tmax,Tstop){const n=G.n;let T=new Float64Array(n).fill(20),t=0,dt=2e-4;const a=new Float64Array(n),b=new Float64Array(n),c=new Float64Array(n),dd=new Float64Array(n),w=new Float64Array(n);
+  for(let it=0;it<6000;it++){let tau=0,sw=0;for(let i=0;i<n;i++){const j=ix(T[i]),del=503*Math.sqrt(rA[j]/(uA[j]*f)),t1=tau+(G.s[i+1]-G.s[i])/del;w[i]=Math.exp(-2*tau)-Math.exp(-2*t1);tau=t1;sw+=w[i]}
+   const st=Math.min(dt,tmax-t);if(st<=1e-9)break;
+   for(let i=0;i<n;i++){const ki=kA[ix(T[i])],C=DENS*cpA[ix(T[i])]*G.V[i]/st;let ao=0,ai=0;
+    if(i>0)ao=2*Math.PI*G.ro[i]*(ki+kA[ix(T[i-1])])/2/(G.rc[i-1]-G.rc[i]);
+    if(i<n-1)ai=2*Math.PI*G.ri[i]*(ki+kA[ix(T[i+1])])/2/(G.rc[i]-G.rc[i+1]);
+    a[i]=-ao;c[i]=-ai;b[i]=C+ao+ai;dd[i]=C*T[i]+q*w[i]/sw}
+   for(let i=1;i<n;i++){const m=a[i]/b[i-1];b[i]-=m*c[i-1];dd[i]-=m*dd[i-1]}
+   const N=new Float64Array(n);N[n-1]=dd[n-1]/b[n-1];for(let i=n-2;i>=0;i--)N[i]=(dd[i]-c[i]*N[i+1])/b[i];
+   const dTs=N[0]-T[0];
+   if(Tstop&&N[0]>Tstop&&dTs>0){const fr=(Tstop-T[0])/dTs;if(fr<.999){dt=st*fr;continue}}
+   T=N;t+=st;if(Tstop&&T[0]>=Tstop-.5)break;if(t>=tmax-1e-9)break;
+   dt=st*Math.min(1.6,Math.max(.4,10/Math.max(.1,dTs)))}
+  return{T,t,Ts:T[0]}}
+ const depth=(G,T,Th)=>{if(T[0]<Th)return 0;for(let i=1;i<G.n;i++)if(T[i]<Th){const s0=(G.s[i-1]+G.s[i])/2,s1=(G.s[i]+G.s[i+1])/2;return(s0+(s1-s0)*(T[i-1]-Th)/(T[i-1]-T[i]))*1000}return G.r*1000};
+ // power (W/m) that brings the surface to Ts in exactly t seconds
+ function qFor(G,f,t,Ts){const Te=q=>sim(G,f,q,t,0).Ts;let q0=1e5,T0=Te(q0),q1=6e5,T1=Te(q1);
+  for(let i=0;i<14;i++){const den=Math.log(T1-20)-Math.log(T0-20);let q2=Math.exp(Math.log(q1)+(Math.log(q1)-Math.log(q0))*(Math.log(Ts-20)-Math.log(T1-20))/(Math.abs(den)<1e-9?1e-9:den));q2=Math.max(1e3,Math.min(3e8,q2));q0=q1;T0=T1;q1=q2;T1=Te(q1);if(Math.abs(T1-Ts)<1)break}return q1}
+ function pt(G,f,t,Ts,Th){const q=qFor(G,f,t,Ts),r=sim(G,f,q,t,0);return{q,t,Ts:r.Ts,x:depth(G,r.T,Th),T:r.T}}
+ // heating time and power that give case depth x with the surface at Ts
+ function forDepth(G,f,x,Ts,Th){let lo=.05,hi=90,a=pt(G,f,lo,Ts,Th);if(a.x>=x)return{...a,thin:1};let b=pt(G,f,hi,Ts,Th);if(b.x<x)return{...b,deep:1};
+  for(let i=0;i<14&&hi/lo>1.015;i++){const m=Math.sqrt(lo*hi),r=pt(G,f,m,Ts,Th);if(r.x<x){lo=m;a=r}else{hi=m;b=r}}
+  return Math.abs(a.x-x)<Math.abs(b.x-x)?a:b}
+ function atPower(G,f,q,Ts,Th,tmax){const r=sim(G,f,q,tmax,Ts);return{q,t:r.t,Ts:r.Ts,x:depth(G,r.T,Th),T:r.T,cold:r.Ts<Ts-1}}
+ function fixed(G,f,q,t,Th){const r=sim(G,f,q,t,0);return{q,t,Ts:r.Ts,x:depth(G,r.T,Th),T:r.T}}
+ return{grid,forDepth,pt,atPower,fixed,depth}
+})();
+const dHot=f=>551/Math.sqrt(f); // mm, hot (non-magnetic) steel, f in Hz
+function eff(d,gap,f){const k=d/dHot(f),F=1-Math.exp(-Math.pow(k/2.6,2.5)),ec=1/(1+((d+2*gap)/d)*0.132*1.6/Math.max(F,.05));return{coil:ec,tot:0.92*0.95*ec}}
+function heatZone(G,T,lim){return PH.depth(G,T,lim)}
+
+function solve(f,inp){ // returns result for given frequency (Hz) and the chosen modes
+ const{G,x,T,Th,L,d,gap,pu,tu}=inp,e=eff(d,gap,f),qOf=P=>P*1000*e.tot/(L/1000);
+ let r;
+ if(MODE.p==='auto'&&MODE.t==='auto')r=PH.forDepth(G,f,x,T,Th);
+ else if(MODE.p==='auto')r=PH.pt(G,f,tu,T,Th);
+ else if(MODE.t==='auto')r=PH.atPower(G,f,qOf(pu),T,Th,60);
+ else r=PH.fixed(G,f,qOf(pu),tu,Th);
+ const Pw=r.q*L/1e6,Pg=MODE.p==='man'?pu:Pw/e.tot;
+ return{...r,f,e,Pw,Pg,pd:r.q/100/(Math.PI*d/10)/1000,E:Pw*r.t,hz:heatZone(G,r.T,600)};
+}
+
+let busy=0;
 function calc(anim){
- const m=MAT.find(x=>x.id===$('hc-mat').value),d=num('hc-d',5,300),L=num('hc-l',5,1000),x=num('hc-x',.3,10),T=num('hc-T',700,1150);
- let t=num('hc-t',.3,60);
+ const m=MAT.find(v=>v.id===$('hc-mat').value),d=num('hc-d',5,200),L=num('hc-l',5,500),x=num('hc-x',.3,8),T=num('hc-T',750,1100),gap=num('hc-g',1,15);
+ const fu=num('hc-f',1,400),pu=num('hc-p',PMIN,250),tu=num('hc-t',.3,30);
  const W=[];
- $('hc-Thint').textContent=m.bad?'Low-carbon steel cannot be through-hardened by induction.':`Recommended for this material: ${m.T[0]}–${m.T[1]} °C`;
- const fu=num('hc-f',1,400), manual=MODE.f==='man'&&!isNaN(fu);
- const pu=num('hc-p',PMIN,250), pman=MODE.p==='man'&&!isNaN(pu);
- if([d,L,x,T].some(v=>isNaN(v))||(!pman&&isNaN(t))){$('hc-kpi').innerHTML='';$('hc-model').innerHTML='';$('hc-warn').innerHTML='<li class="w">Fill in all fields with numbers.</li>';R=null;return}
- const r=d/2, fDia=(1650/d)**2/1000; // kHz, diameter at least ~3 reference depths
- const core=t=>{
-  const cond=0.22*Math.sqrt(5e-6*t)*1000; // mm conducted inward during heating
-  let tooLong=false,fOpt;
-  if(x>cond*1.05){fOpt=(220/Math.sqrt(x*x-cond*cond))**2/1000}else{tooLong=true;fOpt=(220/(x*0.35))**2/1000}
-  fOpt=Math.max(fOpt,fDia);
-  const f=manual?fu:fOpt, delta=551/Math.sqrt(f*1000);
-  const xPred=tooLong&&!manual?Math.max(cond,x):Math.sqrt((0.4*delta)**2+cond*cond);
-  const hz=Math.min(1.6*Math.max(x,xPred),r);
-  const mass=7850*Math.PI*L*(r*r-(r-hz)**2)*1e-9, E=mass*650*(T-20);
-  const loss=1+Math.min(1.2,0.15*t), Pw=E/t*loss/1000, Pg=Pw/0.7;
-  return{cond,tooLong,fOpt,f,delta,xPred,hz,mass,E,loss,Pw,Pg};
- };
- if(pman){
-  let lo=.3,hi=30;
-  if(core(hi).Pg>pu){t=hi;W.push(['w',`${pu} kW is not enough for this part even with ${hi} s heating. Increase power or shorten the heated length (or use scan hardening).`])}
-  else if(core(lo).Pg<pu){t=lo;W.push(['w',`${pu} kW is more than this part needs: it would reach temperature in under ${lo} s. Use less power.`])}
-  else{for(let i=0;i<50;i++){const mid=(lo+hi)/2;core(mid).Pg>pu?lo=mid:hi=mid}t=+((lo+hi)/2).toFixed(1)}
- }
- const {cond,tooLong,fOpt,f,xPred,hz,mass,E,loss,Pw,Pg}=core(t);
- const fLo=Math.max(fDia,fOpt/2.5), fHi=fOpt*4;
- const tFor=fk=>{const e=0.4*551/Math.sqrt(fk*1000);if(e>=x)return 0;return((Math.sqrt(x*x-e*e)/0.22/1000)**2)/5e-6};
- const area=Math.PI*(d/10)*(L/10), pd=Pw/area;
- const fN=manual?Math.round(f):nice(f), rng=`${nice(fLo*0.999)}–${nice(fHi*0.999)} kHz`, Pshow=pman?Math.round(pu):Math.max(PMIN,Math.ceil(Pg));
- if(!pman&&Pg<PMIN)W.push(['ok',`This part needs only about ${Math.ceil(Pg)} kW. Our smallest machine is ${PMIN} kW at 50 kHz: it runs at reduced power, or heats faster at full power.`]);
- if(!manual){$('hc-f').value=fN;setR('hc-f')}
- if(!pman){$('hc-p').value=Pshow;setR('hc-p')}else{$('hc-t').value=t;setR('hc-t')}
+ $('hc-Thint').textContent=m.bad?'Low-carbon steel does not harden usefully by induction.':`Recommended surface temperature for induction hardening: ${m.T[0]}–${m.T[1]} °C`;
+ if([d,L,x,T,gap].some(isNaN)||(MODE.f==='man'&&isNaN(fu))||(MODE.p==='man'&&isNaN(pu))||(MODE.t==='man'&&isNaN(tu))){$('hc-kpi').innerHTML='';$('hc-model').innerHTML='';$('hc-warn').innerHTML='<li class="w">Fill in all fields with numbers.</li>';R=null;return}
+ const G=PH.grid(d),inp={G,x,T,Th:m.Th,L,d,gap,pu,tu};
+ // frequency: reference depth in hot steel about 2.5 × case depth; at least 4 reference depths across the diameter
+ const fOpt=(551/(2.5*x))**2,fDia=(551*4/d)**2,fLo=Math.max(fDia,(551/(4*x))**2),fHi=Math.max(fLo*1.5,(551/(1.2*x))**2);
+ const fBest=Math.max(fOpt,fDia),fman=MODE.f==='man',f=fman?fu*1000:nice(fBest/1000)*1000;
+ const S=solve(f,inp);
+ // reference: what a single shot needs for the target case at this frequency (for advice)
+ const ref=MODE.p==='auto'&&MODE.t==='auto'?S:(()=>{const sv={...MODE};MODE.p='auto';MODE.t='auto';const r=solve(f,inp);Object.assign(MODE,sv);return r})();
+ const fk=f/1000,fN=fman?+fk.toFixed(fk<10?1:0):fk,Pshow=MODE.p==='man'?pu:Math.max(PMIN,Math.ceil(S.Pg));
+ if(MODE.f==='auto'){$('hc-f').value=fN;setR('hc-f')}
+ if(MODE.p==='auto'){$('hc-p').value=Math.min(250,Pshow);setR('hc-p')}
+ if(MODE.t==='auto'){$('hc-t').value=Math.min(30,+S.t.toFixed(1));setR('hc-t')}
+ const xr=S.x,ts=+S.t.toFixed(S.t<10?1:0);
  // warnings
  if(m.bad)W.push(['w','Mild steel (low carbon) does not harden usefully by induction. Use C45, 42CrMo4 or similar, or carburise first.']);
- if(T<m.T[0]-10)W.push(['w',`Temperature is below the recommended ${m.T[0]}–${m.T[1]} °C for this material: the case may not fully harden.`]);
- if(T>m.T[1]+40)W.push(['w',`Temperature is well above ${m.T[1]} °C: risk of grain growth, cracking and distortion.`]);
- if(tooLong)W.push(['w',`Heating time is too long for a ${x} mm case: heat soaks in about ${cond.toFixed(1)} mm. Shorten the time to about ${Math.max(.3,((x/0.22/1000)**2/5e-6)*0.6).toFixed(1)} s or less.`]);
- if(hz>=r*0.95)W.push(['w','The heated layer reaches the centre: this is through-heating, not surface hardening. Reduce case depth or heating time.']);
- if(pd>3)W.push(['w',`Power density ${pd.toFixed(1)} kW/cm² is very high: risk of surface overheating. Increase heating time.`]);
- if(pd<0.3&&!tooLong)W.push(['w',`Power density ${pd.toFixed(2)} kW/cm² is low: heat will spread into the core. Shorten heating time.`]);
- if(!manual&&fDia>=fOpt*0.99&&fDia>5)W.push(['w',`Frequency set by the small ${d} mm diameter (lower frequencies heat thin rods poorly).`]);
- if(manual){
-  if(f<fDia)W.push(['w',`${fN} kHz is low for a ${d} mm rod: the current passes through instead of heating the surface efficiently. Use at least ${nice(fDia)} kHz.`]);
-  if(xPred>x*1.3)W.push(['w',`At ${fN} kHz the heat goes deeper than you need (about ${xPred.toFixed(1)} mm). Use a higher frequency or a shorter time.`]);
-  else if(xPred<x*0.8){const tt=tFor(f);W.push(['w',`At ${fN} kHz you get about ${xPred.toFixed(1)} mm in ${t} s. For ${x} mm, heat for about ${tt.toFixed(1)} s (lower power density).`])}
+ if(T<m.T[0]-10)W.push(['w',`Surface temperature is below the ${m.T[0]}–${m.T[1]} °C recommended for fast induction heating of this material: the case may come out soft or patchy.`]);
+ if(T>m.T[1]+30)W.push(['w',`Surface temperature is above ${m.T[1]} °C: risk of grain growth, cracking and distortion.`]);
+ if(fman&&f<fDia*0.98)W.push(['w',`${fN} kHz is low for a Ø${d} mm part: the currents from opposite sides cancel and efficiency drops (${Math.round(S.e.coil*100)}% coil efficiency). Use at least ${nice(fDia/1000)} kHz.`]);
+ else if(fman&&f<fLo*0.98)W.push(['w',`${fN} kHz heats deeper than a ${x} mm case needs: more energy and distortion. Best range for ${x} mm is ${nice(fLo/1000)}–${nice(fHi/1000)} kHz.`]);
+ if(fman&&f>fHi*1.02)W.push(['w',`${fN} kHz heats a very thin skin: the ${x} mm case must form by heat conduction, so it needs low power density and a longer time. Best range for ${x} mm is ${nice(fLo/1000)}–${nice(fHi/1000)} kHz.`]);
+ if(S.thin)W.push(['w',`Even the shortest heating gives about ${xr.toFixed(1)} mm at ${fN} kHz. For a ${x} mm case use a higher frequency (about ${nice(fBest/1000)} kHz).`]);
+ if(S.deep||(MODE.t==='auto'&&MODE.p==='man'&&S.cold))W.push(['w',MODE.p==='man'?`${pu} kW cannot bring this part to ${T} °C (reaches about ${Math.round(S.Ts)} °C in 60 s). Use more power, a shorter heated length, or scan hardening.`:`The ${x} mm case is not reached even with 90 s heating. Use a lower frequency.`]);
+ const manual2=MODE.p==='man'||MODE.t==='man';
+ if(manual2&&!S.cold){
+  if(MODE.p==='man'&&MODE.t==='man'){
+   if(S.Ts<m.Th)W.push(['w',`With ${pu} kW for ${tu} s the surface only reaches about ${Math.round(S.Ts)} °C: it will not harden. Increase power or time.`]);
+   else if(S.Ts>1300)W.push(['w',`With ${pu} kW for ${tu} s the surface would pass ${Math.round(Math.min(S.Ts,1500))} °C: the surface starts to melt and the part is scrap. Reduce power or time.`]);
+   else if(S.Ts>m.T[1]+80)W.push(['w',`With ${pu} kW for ${tu} s the surface reaches about ${Math.round(S.Ts)} °C: overheated. Expect coarse grain, brittle case, cracking during quench and more distortion. Reduce power or time.`]);
+   else if(S.Ts>T+40)W.push(['w',`With ${pu} kW for ${tu} s the surface reaches about ${Math.round(S.Ts)} °C, above your ${T} °C. The case will be deeper and distortion higher. Reduce power or time (or set heating time to Auto).`]);
+   else if(S.Ts<T-40&&S.Ts>=m.Th)W.push(['w',`With ${pu} kW for ${tu} s the surface reaches only about ${Math.round(S.Ts)} °C: the case will be shallow and hardness may be patchy. Increase power or time.`]);
+  }
+  if(S.Ts>=m.Th&&Math.abs(xr-x)>Math.max(.15,x*.15))W.push(['w',`These settings give about ${xr.toFixed(1)} mm, not ${x} mm. For ${x} mm in one shot at ${fN} kHz: about ${Math.max(PMIN,Math.ceil(ref.Pg))} kW for ${ref.t.toFixed(1)} s (set power and time to Auto).`]);
  }
+ if(S.pd>3)W.push(['w',`Power density ${S.pd.toFixed(1)} kW/cm² is very high: the surface may overheat before the case forms.`]);
+ if(S.pd<.25&&S.Ts>=m.Th)W.push(['w',`Power density ${S.pd.toFixed(2)} kW/cm² is low: heat soaks into the core, distortion rises and the transition zone is wide.`]);
+ if(xr>=d/2*0.8)W.push(['w','The heated layer reaches the centre: this is through-heating, not surface hardening.']);
+ if(S.t>20&&!S.cold)W.push(['w',`${ts} s is long for single-shot hardening. Scan hardening, or more power, gives a sharper case.`]);
+ if(gap>Math.max(4,d*.2))W.push(['w',`A ${gap} mm gap is large for a Ø${d} mm part: coupling and efficiency drop (coil efficiency ${Math.round(S.e.coil*100)}%). 2–4 mm is usual.`]);
+ if(gap<1.5)W.push(['w','A gap under 1.5 mm risks arcing or the part touching the coil.']);
+ if(MODE.p==='auto'&&S.Pg>160&&!S.cold)W.push(['w',`About ${Math.ceil(S.Pg)} kW is needed to harden the full ${L} mm in one shot, above our 160 kW standard range. See scan hardening below.`]);
+ if(MODE.p==='auto'&&S.Pg<PMIN)W.push(['ok',`This part needs only about ${Math.ceil(S.Pg)} kW. Our smallest machine is ${PMIN} kW at 50 kHz: it runs at reduced power, or heats faster at full power.`]);
+ // machine
+ const need=MODE.p==='man'?pu:S.Pg;
+ let mod=null,mnote='';
+ if(fman)mod=H.find(h=>h[1]>=need&&f/1000>=h[2]*.9&&f/1000<=h[3]*1.1);
+ else{for(const h of H){if(h[1]<need*0.85)continue;const fm=Math.min(h[3],Math.max(h[2],f/1000))*1000;if(fm<fLo*0.95||fm>fHi*1.05)continue;
+   if(Math.abs(fm-f)<1){if(h[1]>=need){mod=h;break}continue}
+   const alt=solve(fm,inp),pn=MODE.p==='man'?pu:alt.Pg;if(h[1]>=pn){mod=h;mnote=`<span>Runs at ${fm/1000} kHz: about ${Math.max(PMIN,Math.ceil(pn))} kW, ${alt.t.toFixed(1)} s heating, ${alt.x.toFixed(1)} mm case.</span>`;break}}}
+ let mtxt;
+ const scan=()=>{const w=Math.min(40,Math.max(15,Math.round(d*.5/5)*5)),Pscan=ref.q*w/1e6/ref.e.tot,v=w/ref.t;return`<div class="mrec"><div><span>Recommended approach</span><b>Scan hardening</b><span>Hardening the full ${L} mm at once needs about ${Math.ceil(ref.Pg)} kW for ${ref.t.toFixed(1)} s. A ${w} mm scanning coil with spray ring needs about ${Math.ceil(Pscan)} kW, moving ${v.toFixed(1)} mm/s (${Math.round(L/v)} s for the full length).</span></div><a class="btn p sm" href="#induction-heating">View DKF-H series</a></div>`};
+ const lowP=MODE.p==='man'&&(S.cold||S.pd<.25);
+ if(mod&&!lowP)mtxt=`<div class="mrec"><div><span>Recommended DEKFORD machine</span><b>${mod[0]}</b><span>${mod[1]} kW · ${mod[2]===mod[3]?mod[2]:mod[2]+'–'+mod[3]} kHz</span>${mnote}</div><a class="btn p sm" href="#induction-heating">View DKF-H series</a></div>`;
+ else if(ref.Pg>160||lowP)mtxt=scan();
+ else if(f/1000<20)mtxt=`<div class="mrec"><div><span>Recommended approach</span><b>Medium-frequency hardening, custom</b><span>${fN} kHz suits deep cases. Built on our 2–20 kHz power platform.</span></div></div>`;
+ else mtxt=`<div class="mrec"><div><span>Recommended approach</span><b>Custom machine</b><span>${fN} kHz at ${Math.ceil(need)} kW is outside the standard DKF-H range. We build to order.</span></div></div>`;
  if(!W.length)W.push(['ok','Your specification is within a normal range for single-shot induction hardening.']);
- // model
- let mod=H.find(h=>h[1]>=Pshow&&(manual?(f>=h[2]*0.9&&f<=h[3]*1.1):(h[2]<=fHi&&h[3]>=fLo))),mtxt,mnote='';
- if(mod&&!manual){const lw=mod[2]===mod[3]?`Runs at ${mod[2]} kHz`:`Runs at its lowest ${mod[2]} kHz`;
-  if(fOpt<mod[2]*0.9){const tt=tFor(mod[2]);mnote=`<span>${lw}: allow about ${Math.max(t,tt).toFixed(1)} s heating for the ${x} mm case.</span>`}
-  else if(fOpt>mod[3]*1.1)mnote=`<span>Runs at ${mod[3]} kHz: the case may come out slightly deeper, so keep heating time short.</span>`}
- if(mod)mtxt=`<div class="mrec"><div><span>Recommended DEKFORD machine</span><b>${mod[0]}</b><span>${mod[1]} kW · ${mod[2]===mod[3]?mod[2]:mod[2]+'–'+mod[3]} kHz</span>${mnote}</div><a class="btn p sm" href="#induction-heating">View DKF-H series</a></div>`;
- else if(Pg>160)mtxt=`<div class="mrec"><div><span>Recommended approach</span><b>Scan hardening or custom build</b><span>${Math.round(Pg)} kW is above the 160 kW standard range. Scanning hardens the length progressively with much less power.</span></div></div>`;
- else if(f<20)mtxt=`<div class="mrec"><div><span>Recommended approach</span><b>Medium-frequency hardening, custom</b><span>${fN} kHz suits deep cases. Built on our 2–20 kHz power platform.</span></div></div>`;
- else mtxt=`<div class="mrec"><div><span>Recommended approach</span><b>Custom high-frequency machine</b><span>${fN} kHz is above the standard DKF-H range. We build to order.</span></div></div>`;
  $('hc-model').innerHTML=mtxt;
  $('hc-warn').innerHTML=W.map(([c,s])=>`<li class="${c}">${s}</li>`).join('');
- $('hc-kpi').innerHTML=`<div class="k1"><b>${fN} kHz</b><span>${manual?'Your frequency':'Best frequency · range '+rng}</span></div><div class="k1"><b>${Pshow} kW</b><span>${pman?'Your generator power':Pg<PMIN?'Generator power (smallest machine)':'Generator power needed'}</span></div><div><b>${xPred.toFixed(1)} mm</b><span>Predicted case depth</span></div><div><b>${m.bad?'—':m.h}</b><span>Typical hardness</span></div><div><b>${Math.ceil(Pw)} kW</b><span>Power into the part</span></div><div><b>${pd.toFixed(2)}</b><span>kW/cm² power density</span></div><div><b>${(E*loss/1000).toFixed(0)} kJ</b><span>Energy per part</span></div><div><b>${(mass).toFixed(2)} kg</b><span>Heated mass</span></div>`;
- const coil=coilDesign(d,L,Pshow);
- R={coil,m,d,L,x,t,T,f:fN,fm:manual,pm:pman,Pg:Pshow,Pw:Math.ceil(Pw),xPred,pd,mod:mod?mod[0]:'custom',hz,r};
+ const lab=(k,a,b)=>MODE[k]==='man'?a:b;
+ $('hc-kpi').innerHTML=`<div class="k1"><b>${fN} kHz</b><span>${lab('f','Your frequency','Best frequency · good range '+nice(fLo/1000)+'–'+nice(fHi/1000)+' kHz')}</span></div><div class="k1"><b>${Math.round(Pshow)} kW</b><span>${lab('p','Your generator power',S.Pg<PMIN?'Generator power (smallest machine)':'Generator power needed')}</span></div><div class="k1"><b>${ts} s</b><span>${lab('t','Your heating time',MODE.p==='man'?'Time to reach '+T+' °C':'Heating time')}</span></div><div><b>${S.Ts<m.Th?'0':xr.toFixed(1)} mm</b><span>Predicted case depth</span></div><div><b>${Math.round(S.Ts)} °C</b><span>Surface temperature reached</span></div><div><b>${m.bad||S.Ts<m.Th?'—':m.h}</b><span>Typical hardness</span></div><div><b>${S.pd.toFixed(2)}</b><span>kW/cm² into the part</span></div><div><b>${Math.round(S.E)} kJ</b><span>Energy into the part</span></div><div><b>${Math.round(S.e.tot*100)}%</b><span>Overall efficiency (coil ${Math.round(S.e.coil*100)}%)</span></div>`;
+ const coil=coilDesign(d,L,Pshow,gap);
+ R={coil,m,d,L,x,t:+S.t.toFixed(1),T:Math.round(Math.min(S.Ts,1150)),f:fN,fm:fman,pm:MODE.p==='man',tm:MODE.t==='man',Pg:Math.round(Pshow),Pw:Math.ceil(S.Pw),xPred:S.Ts<m.Th?0.01:xr,pd:S.pd,mod:mod?mod[0]:'custom',hz:Math.min(d/2,Math.max(xr*1.3,S.hz)),r:d/2,gap};
  drawCoil();
  if(anim===false)draw(2);else play();
 }
@@ -1432,8 +1504,8 @@ function draw(p){ // 0..1 heat, 1..1.4 quench, >1.4 done
  $('hv-pbar').style.width=Math.min(100,p/1.4*100)+'%';
  $('hv-cap').textContent=heating?`${(k*R.t).toFixed(1)} s of ${R.t} s at ${R.f} kHz, ${R.Pg} kW`:qn?'Water / polymer spray turns the hot layer into hard martensite':`${R.xPred.toFixed(1)} mm hard case (${R.m.bad?'not hardenable':R.m.h}) over a tough core`;
 }
-function coilDesign(d,L,P){
- const gap=d<=20?1.5:d<=50?2:d<=100?3:4, tube=P<=25?6:P<=60?8:P<=110?10:12, sp=2;
+function coilDesign(d,L,P,gap){
+ const tube=P<=25?6:P<=60?8:P<=110?10:12, sp=2;
  let N,single=false,len;
  if(L<=tube*1.6){N=1;single=true;len=Math.round(L)}else{N=Math.max(2,Math.round((L+sp)/(tube+sp)));len=N*tube+(N-1)*sp}
  const ID=+(d+2*gap).toFixed(1),OD=+(ID+2*tube).toFixed(1);
@@ -1471,17 +1543,23 @@ function drawCoil(){
 function frame(ts){const p=Math.max(0,(ts-t0)/3000);draw(Math.min(p,2));if(p<2)raf=requestAnimationFrame(frame)}
 function play(){cancelAnimationFrame(raf);if(RM||!R){draw(2);return}t0=performance.now();raf=requestAnimationFrame(frame)}
 $('hv-play').onclick=play;
+let pend=0;const calcSoon=()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;calc(false)})};
 $('hc').addEventListener('input',e=>{const el=e.target;
  if(el.type==='range'){const n=$(el.dataset.for);n.value=el.dataset.log?rToF(+el.value):el.value;fill(el)}
  else if(el.type==='number')setR(el.id);
  if(el.id==='hc-mat'){const m=MAT.find(x=>x.id===el.value);$('hc-T').value=Math.round((m.T[0]+m.T[1])/2/5)*5;setR('hc-T')}
- calc(false)});
+ calcSoon()});
 $('hc').addEventListener('change',e=>{if(e.target.type==='number'||e.target.type==='range'||e.target.tagName==='SELECT')play()});
 $('hc').addEventListener('click',e=>{const b=e.target.closest('.mode button');if(!b)return;setMode(b.dataset.m,b.dataset.v);calc()});
-$('hc-pre').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const v=PRE[+b.dataset.p][1];$('hc-mat').value=v.mat;$('hc-d').value=v.d;$('hc-l').value=v.l;$('hc-x').value=v.x;$('hc-t').value=v.t;setMode('f','auto');setMode('p','auto');const m=MAT.find(x=>x.id===v.mat);$('hc-T').value=Math.round((m.T[0]+m.T[1])/2/5)*5;['hc-d','hc-l','hc-x','hc-t','hc-T'].forEach(setR);calc()};
+{let rep=0,tm=0;const stepIt=b=>{const inp=$(b.dataset.for);if(!inp||inp.disabled)return;const st=parseFloat(inp.step)||1,v=(parseFloat(inp.value)||0)+(b.dataset.s==='+'?st:-st),dp=(String(inp.step).split('.')[1]||'').length;inp.value=Math.min(+inp.max,Math.max(+inp.min,+v.toFixed(dp)));setR(inp.id);calc(false)};
+ const stop=()=>{if(rep){clearTimeout(tm);clearInterval(rep);rep=0;play()}};
+ $('hc').addEventListener('pointerdown',e=>{const b=e.target.closest('.pm button');if(!b||b.disabled)return;e.preventDefault();stepIt(b);rep=1;tm=setTimeout(()=>{rep=setInterval(()=>stepIt(b),90)},450)});
+ ['pointerup','pointerleave','pointercancel'].forEach(t=>$('hc').addEventListener(t,stop));
+ $('hc').addEventListener('keydown',e=>{const b=e.target.closest('.pm button');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stepIt(b);play()}});}
+$('hc-pre').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const v=PRE[+b.dataset.p][1];$('hc-mat').value=v.mat;$('hc-d').value=v.d;$('hc-l').value=v.l;$('hc-x').value=v.x;$('hc-g').value=3;setMode('f','auto');setMode('p','auto');setMode('t','auto');const m=MAT.find(x=>x.id===v.mat);$('hc-T').value=Math.round((m.T[0]+m.T[1])/2/5)*5;['hc-d','hc-l','hc-x','hc-T','hc-g'].forEach(setR);calc()};
 $('hc-q').onclick=()=>{if(!R)return;
  const sel=$('f-int');sel.value='Induction heating';
- $('f-msg').value=`Induction hardening enquiry (from website calculator):\nMaterial: ${R.m.n}\nDiameter: ${R.d} mm, heated length: ${R.L} mm\nCase depth required: ${R.x} mm, heating time: ${R.t} s, temperature: ${R.T} °C\nFrequency: ${R.f} kHz (${R.fm?'my choice':'calculator'}), power: ${R.Pg} kW (${R.pm?'my choice':'calculator'})\nSuggested machine: ${R.mod}\nCoil (preliminary): ${R.coil.single?'single-turn':R.coil.N+' turns'}, ID ${R.coil.ID} mm, gap ${R.coil.gap} mm, Cu tube ${R.coil.tube} mm`;
+ $('f-msg').value=`Induction hardening enquiry (from website calculator):\nMaterial: ${R.m.n}\nDiameter: ${R.d} mm, heated length: ${R.L} mm\nCase depth required: ${R.x} mm, surface temperature: ${R.T} °C\nFrequency: ${R.f} kHz (${R.fm?'my choice':'calculator'}), power: ${R.Pg} kW (${R.pm?'my choice':'calculator'}), heating time: ${R.t} s (${R.tm?'my choice':'calculator'})\nSuggested machine: ${R.mod}\nCoil (preliminary): ${R.coil.single?'single-turn':R.coil.N+' turns'}, ID ${R.coil.ID} mm, coil-to-part gap ${R.coil.gap} mm, Cu tube ${R.coil.tube} mm`;
  location.hash='contact';};
 addEventListener('hashchange',()=>{if(location.hash==='#hardening-calculator')play()});
 document.querySelectorAll('#hc input[type=range]').forEach(fill);
@@ -1557,7 +1635,7 @@ const DKCART=(()=>{
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const rs=n=>'Rs '+n.toLocaleString('en-PK');
  const shopView=()=>!!document.querySelector('[data-view="spare-parts"].on,[data-view="driver-drawings"].on,[data-view="shop"].on');
- function render(){
+ function render(){const ep=$('emPdfRow');if(ep)ep.hidden=!L.some(x=>x.k==='file'&&!x.price);
   const n=L.length;$('cartN').textContent=n;$('cartN').hidden=!n;$('cartBtn').setAttribute('aria-label',`Open cart, ${n} item${n==1?'':'s'}`);
   $('spN').textContent=n;$('spBar').hidden=!n||!shopView()||!$('spDrawer').hidden;
   $('spList').innerHTML=L.map((it,i)=>it.k==='file'
@@ -1595,20 +1673,27 @@ const DKCART=(()=>{
   if(!v('sp-name')||!v('sp-ph')){$('cartErr').textContent='Please add your name and phone number.';(v('sp-name')?$('sp-ph'):$('sp-name')).focus();return}
   $('cartErr').textContent='';
   const F=L.filter(x=>x.k==='file'),P=L.filter(x=>x.k!=='file'),tot=F.reduce((a,x)=>a+(x.price||0),0);
-  const lines=[];
-  F.forEach(it=>lines.push(`- Drawing ${it.code}: ${it.c} — ${it.price?rs(it.price):'Complimentary (limited period)'}`));
-  P.forEach(it=>lines.push(`- ${it.d?it.d:it.c}${it.d?'':' (type to be confirmed)'} x ${it.q}`));
-  const t=`Online order (DEKFORD website)\n${lines.join('\n')}${F.length?`\nDrawings total: ${rs(tot)}`:''}\nName: ${v('sp-name')}\nPhone: ${v('sp-ph')}\nEmail: ${v('sp-em')||'-'}\nCompany/city: ${v('sp-co')||'-'}${P.length?`\nMachine: ${v('sp-mc')||'-'}`:''}`;
+  const now=new Date(),pad=n=>String(n).padStart(2,'0'),ono=`DK-${String(now.getFullYear()).slice(2)}${pad(now.getMonth()+1)}${pad(now.getDate())}-${String(Math.floor(1000+Math.random()*9000))}`;
+  const dt=now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),SITE='https://dekford.com.pk/';
+  const lines=[];let n=0;
+  F.forEach(it=>lines.push(`${++n}. *${it.code}*: ${it.c}\n    ${it.price?rs(it.price):`Complimentary${it.was?` (~${rs(it.was)}~)`:''}`}\n    PDF: ${SITE}${it.file}`));
+  P.forEach(it=>lines.push(`${++n}. ${it.d?it.d:it.c}${it.d?'':' (type to be confirmed)'}\n    Qty: ${it.q}`));
+  const t=`*DEKFORD | Online Order*\nOrder no: ${ono}\nDate: ${dt}\n\n*Items*\n${lines.join('\n')}\n${F.length?`\n*Drawings total:* ${rs(tot)}${P.length?'\n*Spare parts:* price to be confirmed':''}\n`:P.length?'\n*Spare parts:* price to be confirmed\n':''}\n*Customer details*\nName: ${v('sp-name')}\nPhone: ${v('sp-ph')}\nEmail: ${v('sp-em')||'-'}\nCompany / city: ${v('sp-co')||'-'}${P.length?`\nMachine: ${v('sp-mc')||'-'}`:''}\n\n${P.length||tot?'Kindly confirm availability, price and delivery.':'Kindly keep me informed about revisions and new drawings.'}\nThank you.`;
   const free=F.filter(x=>!x.price);
+  /* save the order and email complimentary PDFs (order system on api.dekford.com.pk) */
+  const wantPdf=!!(free.length&&v('sp-em')&&$('sp-empdf').checked);
+  const sent=fetch('https://api.dekford.com.pk/order.php',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({order_no:ono,name:v('sp-name'),phone:v('sp-ph'),email:v('sp-em'),company:v('sp-co'),machine:P.length?v('sp-mc'):'',email_pdf:wantPdf,website:'',items:[...F.map(x=>({code:x.code,title:x.c,qty:1,price:x.price||0})),...P.map(x=>({code:'',title:(x.d||x.c)+(x.d?'':' (type to be confirmed)'),qty:x.q,price:0}))]})}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const mailNote=()=>{const el=$('mailNote');if(!el)return;sent.then(j=>{el.innerHTML=j&&j.emailed?`✓ The PDF has also been emailed to <b>${esc(v('sp-em'))}</b>. Please check your inbox (and spam folder).`:'';el.hidden=!(j&&j.emailed)})};
   if(free.length&&!P.length&&!tot){
    /* free files only: download now, notify DEKFORD on WhatsApp */
-   $('cartDone').innerHTML=`<h3 style="margin:0">Thank you, ${esc(v('sp-name'))}!</h3><p style="margin:0;color:var(--ink2)">Your complimentary drawing${free.length>1?'s are':' is'} ready to download.</p>${free.map(f=>`<div class="dl"><span><b>${esc(f.code)}</b><br><small>${esc(f.c)}</small></span><a class="btn p sm" href="${f.file}" download target="_blank" rel="noopener">Download PDF</a></div>`).join('')}<p class="hint" style="margin:0">Please also send us your order on WhatsApp, so we can tell you about updates and new drawings.</p><div class="acts" style="margin:0"><a class="btn o" id="waOrder" target="_blank" rel="noopener" href="https://wa.me/923343587931?text=${encodeURIComponent(t)}">Send order on WhatsApp</a><button type="button" class="btn o" id="doneClose">Close</button></div>`;
+   $('cartDone').innerHTML=`<h3 style="margin:0">Thank you, ${esc(v('sp-name'))}.</h3><p style="margin:0;color:var(--ink2)">We appreciate your interest in DEKFORD engineering resources. Your complimentary drawing${free.length>1?'s are':' is'} ready to download below.</p><p class="hint" style="margin:0">Order no: <b>${ono}</b></p><p class="ok-note" id="mailNote" hidden></p>${free.map(f=>`<div class="dl"><span><b>${esc(f.code)}</b><br><small>${esc(f.c)}</small></span><a class="btn p sm" href="${f.file}" download target="_blank" rel="noopener">Download PDF</a></div>`).join('')}<p class="hint" style="margin:0">Please also send your order on WhatsApp: you will receive the download link there for your records, and we will keep you informed about revisions and new drawings. For technical questions, our engineers are available at <a href="mailto:engineering@dekford.com.pk">engineering@dekford.com.pk</a>.</p><p style="margin:0;color:var(--ink2)">With best regards,<br><b>Team DEKFORD</b></p><div class="acts" style="margin:0"><a class="btn o" id="waOrder" target="_blank" rel="noopener" href="https://wa.me/923343587931?text=${encodeURIComponent(t)}">Send order on WhatsApp</a><button type="button" class="btn o" id="doneClose">Close</button></div>`;
+   mailNote();
    $('cartDone').hidden=false;$('cartForm').hidden=true;$('spList').hidden=true;$('cartTot').innerHTML='';document.querySelector('.spd').scrollTop=0;
    $('doneClose').onclick=()=>{L=L.filter(x=>!free.includes(x));close()};
    return;
   }
   const a=document.createElement('a');a.href='https://wa.me/923343587931?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-  $('cartDone').innerHTML=`<h3 style="margin:0">Order sent on WhatsApp</h3><p style="margin:0;color:var(--ink2)">We will confirm ${P.length?'prices, stock and delivery':'payment details'} on WhatsApp.</p>${free.length?free.map(f=>`<div class="dl"><span><b>${esc(f.code)}</b> · complimentary</span><a class="btn p sm" href="${f.file}" download target="_blank" rel="noopener">Download PDF</a></div>`).join(''):''}<div class="acts" style="margin:0"><button type="button" class="btn o" id="doneClose">Close</button></div>`;
+  $('cartDone').innerHTML=`<h3 style="margin:0">Thank you for your order.</h3><p style="margin:0;color:var(--ink2)">Your order <b>${ono}</b> has been prepared on WhatsApp. Our team will confirm ${P.length?'prices, stock and delivery':'payment details'} shortly. Thank you for choosing DEKFORD.</p>${free.length?free.map(f=>`<div class="dl"><span><b>${esc(f.code)}</b> · complimentary</span><a class="btn p sm" href="${f.file}" download target="_blank" rel="noopener">Download PDF</a></div>`).join(''):''}<div class="acts" style="margin:0"><button type="button" class="btn o" id="doneClose">Close</button></div>`;
   $('cartDone').hidden=false;$('cartForm').hidden=true;$('spList').hidden=true;$('cartTot').innerHTML='';document.querySelector('.spd').scrollTop=0;
   $('doneClose').onclick=()=>{L=[];close()};
  };
