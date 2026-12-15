@@ -401,11 +401,13 @@ footer{background:var(--dark);color:#9aa3b0;font-size:15px}
 #cartTot:empty{display:none}#cartTot small{color:#15803d;font-weight:600}
 [hidden]{display:none!important}
 #cartForm{display:grid;gap:12px}
-#cartDone{display:grid;gap:12px}.dl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border:1px solid #86efac;background:#f0fdf4;border-radius:12px}
+#cartDone{display:grid;gap:12px}.dl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:16px 14px;border:1px solid #86efac;background:#f0fdf4;border-radius:12px}.dl .btn{white-space:nowrap;min-width:180px;justify-content:center}
 .badge-free{display:inline-block;background:#dcfce7;color:#166534;font:700 12px Inter,sans-serif;padding:4px 10px;border-radius:20px}
 .prow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.prow .was{color:var(--mute);text-decoration:line-through;font-size:16px}.prow .now{font:700 24px "Space Grotesk",sans-serif;color:#15803d}
 .ok-note{margin:0;padding:10px 12px;border-radius:10px;background:#ecfdf3;color:#166534;font-size:14px}
-.chk{display:flex!important;gap:10px;align-items:center;font-weight:500}.chk input{width:18px;height:18px;min-height:0;accent-color:var(--or)}
+.chk{display:flex!important;gap:10px;align-items:center;font-weight:500}.chk input{width:18px;height:18px;min-height:0;accent-color:var(--or);flex:none}
+.dlopts{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.dlopts p{margin:0;font-weight:600;font-size:14px}.dlopts .upd{margin-top:4px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;align-items:flex-start}
+#cartForm input[aria-invalid="true"]{border-color:#d92d20;box-shadow:0 0 0 3px rgba(217,45,32,.12)}
 .dwc .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 .spbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60}
 .spbar .btn{box-shadow:0 12px 30px #f26b0f55}
@@ -683,9 +685,9 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
   <ul id="spList"></ul>
   <div id="cartTot"></div>
   <div id="cartForm">
-   <div class="row2"><label for="sp-name">Name *<input id="sp-name" autocomplete="name"></label><label for="sp-ph">Phone or WhatsApp *<input id="sp-ph" type="tel" autocomplete="tel"></label></div>
-   <div class="row2"><label for="sp-em">Email (optional)<input id="sp-em" type="email" autocomplete="email"></label><label for="sp-co">Company and city<input id="sp-co"></label></div>
-   <label class="chk" id="emPdfRow" hidden><input type="checkbox" id="sp-empdf" checked> Email me the PDF as well</label>
+   <div class="row2"><label for="sp-name">Full name *<input id="sp-name" autocomplete="name"></label><label for="sp-ph">Mobile number *<input id="sp-ph" type="tel" autocomplete="tel" placeholder="03XX-XXXXXXX"></label></div>
+   <div class="row2"><label for="sp-em"><span id="emLbl">Email address (optional)</span><input id="sp-em" type="email" autocomplete="email" placeholder="Enter a valid email address"></label><label for="sp-co">Company and city<input id="sp-co"></label></div>
+   <div class="dlopts" id="emPdfRow" hidden><p>How would you like to receive the drawing? *</p><label class="chk"><input type="checkbox" id="sp-dl" checked> Download now</label><label class="chk"><input type="checkbox" id="sp-empdf" checked> Send a copy to my email</label><label class="chk upd"><input type="checkbox" id="sp-upd"> Keep me informed about new drawings, revisions and DEKFORD updates</label></div>
    <label for="sp-mc" id="mcWrap">Machine make and model (for parts, if known)<input id="sp-mc" placeholder="e.g. DEKFORD DKF-H-60AB, or other make"></label>
    <p id="cartErr" role="alert" style="margin:0;color:#b42318;font-size:14px"></p>
    <div class="acts" style="margin:0"><button type="button" class="btn p" id="spSend">Checkout</button><button type="button" class="btn o" id="spClear">Clear cart</button></div>
@@ -1635,7 +1637,7 @@ const DKCART=(()=>{
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const rs=n=>'Rs '+n.toLocaleString('en-PK');
  const shopView=()=>!!document.querySelector('[data-view="spare-parts"].on,[data-view="driver-drawings"].on,[data-view="shop"].on');
- function render(){const ep=$('emPdfRow');if(ep)ep.hidden=!L.some(x=>x.k==='file'&&!x.price);
+ function render(){const ep=$('emPdfRow'),hasF=L.some(x=>x.k==='file');if(ep)ep.hidden=!L.some(x=>x.k==='file'&&!x.price);$('emLbl').textContent=hasF?'Email address *':'Email address (optional)';
   const n=L.length;$('cartN').textContent=n;$('cartN').hidden=!n;$('cartBtn').setAttribute('aria-label',`Open cart, ${n} item${n==1?'':'s'}`);
   $('spN').textContent=n;$('spBar').hidden=!n||!shopView()||!$('spDrawer').hidden;
   $('spList').innerHTML=L.map((it,i)=>it.k==='file'
@@ -1645,8 +1647,8 @@ const DKCART=(()=>{
   const tot=F.reduce((a,x)=>a+(x.price||0),0),was=F.reduce((a,x)=>a+(x.was||x.price||0),0);
   $('cartTot').innerHTML=F.length?`<span>Drawings total${P.length?' <small style="color:var(--mute);font-weight:500">(parts priced on reply)</small>':''}</span><span>${rs(tot)}${was>tot?` <small>· you save ${rs(was-tot)}</small>`:''}</span>`:'';
   $('cartForm').hidden=!n;$('mcWrap').hidden=!P.length;
-  $('spSend').textContent=!n?'Checkout':(tot===0&&!P.length?'Checkout and download':(P.length&&!F.length?'Send enquiry on WhatsApp':'Place order on WhatsApp'));
-  $('cartHint').textContent=P.length?'Parts: price and availability are confirmed by DEKFORD on WhatsApp.':(tot?'Pay by bank transfer, JazzCash or Easypaisa after we confirm. Files are sent by email or WhatsApp.':'Complimentary drawings download straight after checkout.');
+  $('spSend').textContent=!n?'Checkout':(tot===0&&!P.length?'Confirm order':(P.length&&!F.length?'Send enquiry on WhatsApp':'Place order on WhatsApp'));
+  $('cartHint').textContent=P.length?'Parts: price and availability are confirmed by DEKFORD on WhatsApp.':(tot?'Pay by bank transfer, JazzCash or Easypaisa after we confirm. Files are sent by email or WhatsApp.':'Please enter accurate details. Your drawing and any future revisions will be sent to the email address above.');
   document.querySelectorAll('[data-sp]').forEach(b=>{const on=L.some(x=>x.c===b.dataset.sp&&!x.d&&x.k!=='file');b.classList.toggle('added',on);b.textContent=on?'✓ In cart':'+ Add to cart'});
   document.querySelectorAll('[data-add]').forEach(b=>{const on=L.some(x=>x.code===b.dataset.add);b.classList.toggle('added',on);b.textContent=on?'✓ In cart — view':'Add to cart'});
   save();
@@ -1668,10 +1670,33 @@ const DKCART=(()=>{
  $('spDrawer').addEventListener('click',e=>{if(e.target.id==='spDrawer')close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('spDrawer').hidden)close()});
  $('spClear').onclick=()=>{L=[];render()};
+ const emailOk={};
+ const TYPO={'gmial.com':'gmail.com','gamil.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gnail.com':'gmail.com','hotmial.com':'hotmail.com','hotmal.com':'hotmail.com','hotmail.co':'hotmail.com','hotmai.com':'hotmail.com','yahooo.com':'yahoo.com','yaho.com':'yahoo.com','outlok.com':'outlook.com','outlook.co':'outlook.com'};
+ const TEMP=/(^|\.)(mailinator|yopmail|guerrillamail|10minutemail|tempmail|temp-mail|trashmail|sharklasers|getnada|dispostable|maildrop)\./i;
+ function chk(needEmail){const v=id=>$(id).value.trim(),e=[];
+  const nm=v('sp-name');if((nm.match(/\p{L}/gu)||[]).length<3||/\d/.test(nm))e.push(['sp-name','Please enter your full name.']);
+  const ph=v('sp-ph').replace(/[\s\-().]/g,'');
+  const pk=/^(03\d{9}|\+923\d{9}|00923\d{9}|923\d{9})$/.test(ph),intl=/^(\+|00)(?!92)\d{9,14}$/.test(ph);
+  if(!(pk||intl)||/(\d)\1{6,}/.test(ph))e.push(['sp-ph','Please enter a valid mobile number, for example 0300-1234567.']);
+  const em=v('sp-em').toLowerCase();
+  if(needEmail&&!em)e.push(['sp-em','Please enter a valid email address.']);
+  else if(em){const d=em.split('@')[1]||'';
+   if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em))e.push(['sp-em','Please enter a valid email address.']);
+   else if(TYPO[d])e.push(['sp-em',`Please enter a valid email address. Did you mean ${em.split('@')[0]}@${TYPO[d]}?`]);
+   else if(TEMP.test(d))e.push(['sp-em','Temporary email addresses cannot be used. Please enter your regular email address.'])}
+  return e}
+ function domainOk(em){const d=em.split('@')[1];const t=new AbortController();setTimeout(()=>t.abort(),5000);
+  return fetch('https://dns.google/resolve?name='+encodeURIComponent(d)+'&type=MX',{signal:t.signal}).then(r=>r.json()).then(j=>j.Status===3?false:(j.Status!==0?true:!!((j.Answer||[]).length)||fetch('https://dns.google/resolve?name='+encodeURIComponent(d)+'&type=A').then(r=>r.json()).then(k=>!!(k.Answer||[]).length))).catch(()=>true)}
+ ['sp-name','sp-ph','sp-em'].forEach(id=>$(id).addEventListener('input',()=>{$(id).setAttribute('aria-invalid','false');$('cartErr').textContent=''}));
  $('spSend').onclick=()=>{if(!L.length)return;
   const v=id=>$(id).value.trim();
-  if(!v('sp-name')||!v('sp-ph')){$('cartErr').textContent='Please add your name and phone number.';(v('sp-name')?$('sp-ph'):$('sp-name')).focus();return}
+  const hasF=L.some(x=>x.k==='file'),errs=chk(hasF);
+  ['sp-name','sp-ph','sp-em'].forEach(id=>$(id).setAttribute('aria-invalid',errs.some(e=>e[0]===id)?'true':'false'));
+  if(errs.length){$('cartErr').textContent=errs[0][1];$(errs[0][0]).focus();return}
+  if(hasF&&L.some(x=>x.k==='file'&&!x.price)&&!$('sp-dl').checked&&!$('sp-empdf').checked){$('cartErr').textContent='Please choose how you would like to receive the drawing: download, email, or both.';return}
   $('cartErr').textContent='';
+  if(hasF&&v('sp-em')&&!emailOk[v('sp-em').toLowerCase()]){const btn=$('spSend'),old=btn.textContent;btn.disabled=true;btn.textContent='Checking details…';
+   domainOk(v('sp-em')).then(ok=>{btn.disabled=false;btn.textContent=old;if(!ok){$('sp-em').setAttribute('aria-invalid','true');$('cartErr').textContent='Please enter a valid email address. This address does not appear to exist.';$('sp-em').focus();return}emailOk[v('sp-em').toLowerCase()]=1;btn.click()});return}
   const F=L.filter(x=>x.k==='file'),P=L.filter(x=>x.k!=='file'),tot=F.reduce((a,x)=>a+(x.price||0),0);
   const now=new Date(),pad=n=>String(n).padStart(2,'0'),ono=`DK-${String(now.getFullYear()).slice(2)}${pad(now.getMonth()+1)}${pad(now.getDate())}-${String(Math.floor(1000+Math.random()*9000))}`;
   const dt=now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),SITE='https://dekford.com.pk/';
@@ -1681,15 +1706,23 @@ const DKCART=(()=>{
   const t=`*DEKFORD | Online Order*\nOrder no: ${ono}\nDate: ${dt}\n\n*Items*\n${lines.join('\n')}\n${F.length?`\n*Drawings total:* ${rs(tot)}${P.length?'\n*Spare parts:* price to be confirmed':''}\n`:P.length?'\n*Spare parts:* price to be confirmed\n':''}\n*Customer details*\nName: ${v('sp-name')}\nPhone: ${v('sp-ph')}\nEmail: ${v('sp-em')||'-'}\nCompany / city: ${v('sp-co')||'-'}${P.length?`\nMachine: ${v('sp-mc')||'-'}`:''}\n\n${P.length||tot?'Kindly confirm availability, price and delivery.':'Kindly keep me informed about revisions and new drawings.'}\nThank you.`;
   const free=F.filter(x=>!x.price);
   /* save the order and email complimentary PDFs (order system on api.dekford.com.pk) */
-  const wantPdf=!!(free.length&&v('sp-em')&&$('sp-empdf').checked);
-  const sent=fetch('https://api.dekford.com.pk/order.php',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({order_no:ono,name:v('sp-name'),phone:v('sp-ph'),email:v('sp-em'),company:v('sp-co'),machine:P.length?v('sp-mc'):'',email_pdf:wantPdf,website:'',items:[...F.map(x=>({code:x.code,title:x.c,qty:1,price:x.price||0})),...P.map(x=>({code:'',title:(x.d||x.c)+(x.d?'':' (type to be confirmed)'),qty:x.q,price:0}))]})}).then(r=>r.ok?r.json():null).catch(()=>null);
-  const mailNote=()=>{const el=$('mailNote');if(!el)return;sent.then(j=>{el.innerHTML=j&&j.emailed?`✓ The PDF has also been emailed to <b>${esc(v('sp-em'))}</b>. Please check your inbox (and spam folder).`:'';el.hidden=!(j&&j.emailed)})};
+  const wantPdf=!!(free.length&&v('sp-em')&&$('sp-empdf').checked),wantDl=!free.length||$('sp-dl').checked,wantUpd=!!(free.length&&$('sp-upd').checked);
+  const sent=fetch('https://api.dekford.com.pk/order.php',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({order_no:ono,name:v('sp-name'),phone:v('sp-ph'),email:v('sp-em'),company:v('sp-co'),machine:P.length?v('sp-mc'):'',email_pdf:wantPdf,updates:wantUpd,website:'',items:[...F.map(x=>({code:x.code,title:x.c,qty:1,price:x.price||0})),...P.map(x=>({code:'',title:(x.d||x.c)+(x.d?'':' (type to be confirmed)'),qty:x.q,price:0}))]})}).then(r=>r.ok?r.json():null).catch(()=>null);
   if(free.length&&!P.length&&!tot){
-   /* free files only: download now, notify DEKFORD on WhatsApp */
-   $('cartDone').innerHTML=`<h3 style="margin:0">Thank you, ${esc(v('sp-name'))}.</h3><p style="margin:0;color:var(--ink2)">We appreciate your interest in DEKFORD engineering resources. Your complimentary drawing${free.length>1?'s are':' is'} ready to download below.</p><p class="hint" style="margin:0">Order no: <b>${ono}</b></p><p class="ok-note" id="mailNote" hidden></p>${free.map(f=>`<div class="dl"><span><b>${esc(f.code)}</b><br><small>${esc(f.c)}</small></span><a class="btn p sm" href="${f.file}" download target="_blank" rel="noopener">Download PDF</a></div>`).join('')}<p class="hint" style="margin:0">Please also send your order on WhatsApp: you will receive the download link there for your records, and we will keep you informed about revisions and new drawings. For technical questions, our engineers are available at <a href="mailto:engineering@dekford.com.pk">engineering@dekford.com.pk</a>.</p><p style="margin:0;color:var(--ink2)">With best regards,<br><b>Team DEKFORD</b></p><div class="acts" style="margin:0"><a class="btn o" id="waOrder" target="_blank" rel="noopener" href="https://wa.me/923343587931?text=${encodeURIComponent(t)}">Send order on WhatsApp</a><button type="button" class="btn o" id="doneClose">Close</button></div>`;
-   mailNote();
-   $('cartDone').hidden=false;$('cartForm').hidden=true;$('spList').hidden=true;$('cartTot').innerHTML='';document.querySelector('.spd').scrollTop=0;
-   $('doneClose').onclick=()=>{L=L.filter(x=>!free.includes(x));close()};
+   /* free drawings only: register the order first, then deliver by download and/or email */
+   const btn=$('spSend'),old=btn.textContent;btn.disabled=true;btn.textContent='Registering your order…';
+   const preview=!/(^|\.)dekford\.com\.pk$/.test(location.hostname);
+   sent.then(j=>{btn.disabled=false;btn.textContent=old;
+    if(!(j&&j.ok)&&!preview){$('cartErr').textContent='We could not register your order just now. Please check your connection and try again, or email sales@dekford.com.pk.';return}
+    const mailed=!!(j&&j.emailed),showDl=wantDl||(wantPdf&&!mailed),em=esc(v('sp-em'));
+    $('cartDone').innerHTML=`<h3 style="margin:0">Thank you, ${esc(v('sp-name'))}.</h3><p style="margin:0;color:var(--ink2)">Your order has been registered successfully. We appreciate your interest in DEKFORD engineering resources.</p><p class="hint" style="margin:0">Order no: <b>${ono}</b></p>`
+     +(wantPdf?(mailed?`<p class="ok-note">✓ A copy of your drawing${free.length>1?'s':''} has been sent to <b>${em}</b>. If it does not arrive within a few minutes, please check your spam or junk folder.</p>`:`<p class="ok-note" style="background:#fff7ed;color:#9a3412">We were unable to send the email at this moment. Please download your drawing${free.length>1?'s':''} below.</p>`):'')
+     +(showDl?free.map(f=>`<div class="dl"><span><b>${esc(f.code)}</b><br><small>${esc(f.c)}</small></span><a class="btn p sm" href="${f.file}" download target="_blank" rel="noopener">Download PDF</a></div>`).join(''):'')
+     +(wantUpd?`<p style="margin:0;color:var(--ink2)">You have subscribed to updates. We will notify you at <b>${em}</b> when new drawings or revisions are released.</p>`:'')
+     +`<p class="hint" style="margin:0">For technical assistance, our engineers are available at <a href="mailto:engineering@dekford.com.pk">engineering@dekford.com.pk</a>.</p><p style="margin:0;color:var(--ink2)">With best regards,<br><b>Team DEKFORD</b></p><div class="acts" style="margin:0"><button type="button" class="btn o" id="doneClose">Close</button></div>`;
+    $('cartDone').hidden=false;$('cartForm').hidden=true;$('spList').hidden=true;$('cartTot').innerHTML='';document.querySelector('.spd').scrollTop=0;
+    $('doneClose').onclick=()=>{L=L.filter(x=>!free.includes(x));close()};
+   });
    return;
   }
   const a=document.createElement('a');a.href='https://wa.me/923343587931?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
