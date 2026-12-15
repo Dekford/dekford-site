@@ -258,13 +258,13 @@ details>div{padding:0 22px 22px}
 .dlist{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .dlist h3{margin:0;padding:14px 20px;font-size:15px;background:var(--bg);border-bottom:1px solid var(--line)}
 .dlist ul{list-style:none;margin:0;padding:0}
-.dlist li{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+.dlist li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:14px 20px;border-bottom:1px solid var(--line)}
 .dlist li:last-child{border-bottom:0}
 .dlist li b{display:block;font-size:15px}
 .dlist li small{display:block;color:var(--mute);font-size:13px}
-.cinfo .dlist li a{display:inline;padding:0;border:0;border-radius:0;background:none;color:var(--or2);font-weight:600;font-size:14px;text-decoration:none;overflow-wrap:anywhere}
+.cinfo .dlist li a{display:block;margin-top:6px;justify-self:start;padding:0;border:0;border-radius:0;background:none;color:var(--or2);font-weight:600;font-size:14px;text-decoration:none;overflow-wrap:anywhere}
 .cinfo .dlist li a:hover{text-decoration:underline}
-@media(max-width:600px){.dlist li{display:block}.cinfo .dlist li a{display:block;margin-top:6px}}
+
 form{display:grid;gap:16px;padding:clamp(22px,3vw,36px);border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px #0f141b12}
 form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink2)}
 input,select,textarea{font:16px Inter,sans-serif;padding:13px 14px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);min-height:50px;width:100%}
