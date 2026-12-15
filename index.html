@@ -440,7 +440,51 @@ footer{background:var(--dark);color:#9aa3b0;font-size:15px}
 .sis .sq{width:74px}
 @media(max-width:760px){.sis{grid-template-columns:1fr}.sis .sim{border-right:0;border-bottom:1px solid var(--line)}.sis .sim img{height:170px;position:static;margin:0}.kpi{grid-template-columns:repeat(2,1fr)}}
 #sif{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}#sif select{width:100%}
-.sizecalc{display:grid;gap:12px}.sizeout{padding:14px;border-radius:10px;background:#f1f5f9;color:var(--ink2);line-height:1.6}
+.morel{display:flex;gap:18px;flex-wrap:wrap}
+.lc{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.lc-in{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.lc-set{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.lc-set label{font-size:13px;font-weight:600;color:var(--ink2);display:grid;gap:6px}
+.lc-rng{display:flex;align-items:center;gap:10px}.lc-rng input{flex:1;accent-color:var(--or)}.lc-rng b{min-width:34px}
+.lc-pre{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-size:13px;color:var(--mute)}
+.lc-pre button{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:20px;background:#f8fafc;font:600 13px Inter,sans-serif;color:var(--ink2);cursor:pointer}
+.lc-pre button:hover{border-color:var(--or);color:var(--or2)}
+.lc-hd,.lc-r{display:grid;grid-template-columns:minmax(0,1fr) 92px 112px 78px 96px;gap:10px;align-items:center}
+.lc-hd{font:700 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}
+.lc-g{border-bottom:1px solid var(--line)}
+.lc-g summary{cursor:pointer;padding:12px 8px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:10px}
+.lc-g summary small{font-weight:600;color:var(--or2)}
+.lc-r{padding:7px 8px;border-radius:10px}
+.lc-r.on{background:#fff7ed}
+.lc-n{font-size:14px;color:var(--ink2)}.lc-r.on .lc-n{color:var(--ink);font-weight:600}
+.lc-cn{width:100%;min-height:36px}
+.lc-w,.lc-h{display:flex;align-items:center;gap:4px}.lc-w input,.lc-h input{width:100%;min-height:36px;padding:4px 8px;text-align:right}
+.lc-w i,.lc-h i{font-style:normal;font-size:12px;color:var(--mute)}
+.lc-q{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.lc-q button{width:34px;height:34px;border:0;background:#f8fafc;font:700 17px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.lc-q button:disabled{opacity:.35;cursor:default}
+.lc-q b{min-width:32px;text-align:center;font-size:14px}
+.lc-b{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2)}.lc-b input{width:18px;height:18px;accent-color:var(--or)}
+#lc-addc{margin-top:14px}
+.lc-out{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.lc-out h3{margin:0;font-size:19px}
+.lc-empty{margin:0;color:var(--mute)}
+.lc-k{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:3px;background:#f8fafc}
+.lc-k small{font:700 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.lc-k>b,.lc-adj>b{font:700 20px Inter,sans-serif;color:var(--ink)}
+.lc-k span{font-size:13px;color:var(--ink2)}.lc-k a{font-size:13px;font-weight:600;color:var(--or2)}
+.lc-adj{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lc-bk.good{background:#f0fdf4;border-color:#bbf7d0}.lc-bk.low{background:#fff7ed;border-color:#fed7aa}
+.lc-bk>b{font-size:26px}
+.lc-bar{height:8px;border-radius:8px;background:#e2e8f0;overflow:hidden;margin-top:6px}.lc-bar i{display:block;height:100%;background:linear-gradient(90deg,#f97316,#22c55e)}
+.lc-t{width:100%;border-collapse:collapse;font-size:13.5px}.lc-t td{padding:6px 0;border-bottom:1px solid var(--line)}.lc-t td:last-child{text-align:right;font-weight:700;color:var(--ink)}
+.lc-n2{margin:0;padding:10px 12px 10px 28px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;font-size:13px;color:#92400e;display:grid;gap:6px}
+.lc-fine{margin:0;font-size:12px;color:var(--mute);line-height:1.5}
+@media(max-width:1000px){.lc{grid-template-columns:1fr}.lc-out{position:static}}
+@media(max-width:700px){.lc-set{grid-template-columns:1fr}.lc-hd{display:none}
+ .lc-r{grid-template-columns:1fr auto;grid-template-areas:"n q" "w h" "b b";row-gap:6px;padding:10px 8px;border-top:1px solid #f1f5f9}
+ .lc-n{grid-area:n}.lc-q{grid-area:q}.lc-w{grid-area:w;max-width:130px}.lc-h{grid-area:h;max-width:110px;justify-self:end}.lc-b{grid-area:b}
+ .lc-r:not(.on) .lc-w,.lc-r:not(.on) .lc-h,.lc-r:not(.on) .lc-b{display:none}}.sizeout{padding:14px;border-radius:10px;background:#f1f5f9;color:var(--ink2);line-height:1.6}
 .trust{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
 .trust li{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--or);border-radius:10px;background:#fff}.trust b{font-size:15px}.trust span{font-size:13.5px;color:var(--mute)}
 .shsp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
@@ -725,7 +769,7 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
   <ul class="trust"><li><b>Engineered by DEKFORD</b><span>Designed and verified by our engineers</span></li><li><b>Instant delivery</b><span>Download straight away, with a copy by email</span></li><li><b>Complete package</b><span>Schematic, BOM, pinout and test procedure</span></li><li><b>Technical support</b><span>engineering@dekford.com.pk</span></li></ul>
  </div></section>
  <section class="sec grey" id="shop-si"><div class="in">
-  <div class="head"><div><span class="kick">Energy</span><h2>Solar inverters</h2><p class="lede" style="margin:8px 0 0">Hybrid, on-grid and off-grid inverters from 1 kW to 100 kW, for homes, businesses and industry. Full specifications; price on request.</p></div><a class="more" href="#solar-inverters">All solar inverters →</a></div>
+  <div class="head"><div><span class="kick">Energy</span><h2>Solar inverters</h2><p class="lede" style="margin:8px 0 0">Hybrid, on-grid and off-grid inverters from 1 kW to 100 kW, for homes, businesses and industry. Full specifications; price on request.</p></div><span class="morel"><a class="more" href="#solar-inverters" data-go="si-calc">Solar load calculator →</a><a class="more" href="#solar-inverters">All solar inverters →</a></span></div>
   <div class="sigrid" id="shopSi"></div>
  </div></section>
  <section class="sec" id="shop-sp"><div class="in">
@@ -745,7 +789,7 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
 
 <!-- ============ SOLAR INVERTERS ============ -->
 <div data-view="solar-inverters">
- <section class="ph"><div class="t"><div class="crumb"><a href="#home">Home</a> / <a href="#shop">Shop online</a> / Solar inverters</div><h1>Solar inverters, 1 kW to 100 kW</h1><p>Hybrid, on-grid and off-grid inverters for homes, businesses and industry, with full technical specifications. Choose your model and we will confirm price, stock and delivery.</p><div class="acts"><a class="btn p" href="#solar-inverters" data-go="si-models">View models</a><a class="btn o" href="#solar-inverters" data-go="si-size">Which size do I need?</a></div></div><div class="im"><img src="img/si-3ph.jpg" alt="Three-phase hybrid solar inverter" style="object-fit:contain;background:#eef2f6"></div></section>
+ <section class="ph"><div class="t"><div class="crumb"><a href="#home">Home</a> / <a href="#shop">Shop online</a> / Solar inverters</div><h1>Solar inverters, 1 kW to 100 kW</h1><p>Hybrid, on-grid and off-grid inverters for homes, businesses and industry, with full technical specifications. Choose your model and we will confirm price, stock and delivery.</p><div class="acts"><a class="btn p" href="#solar-inverters" data-go="si-models">View models</a><a class="btn o" href="#solar-inverters" data-go="si-calc">Calculate my system</a></div></div><div class="im"><img src="img/si-3ph.jpg" alt="Three-phase hybrid solar inverter" style="object-fit:contain;background:#eef2f6"></div></section>
  <section class="sec"><div class="in">
   <div class="head"><div><span class="kick">Range</span><h2>The range at a glance</h2><p class="lede" style="margin:8px 0 0">Listed models have full specifications below. Other sizes and types are supplied on request.</p></div></div>
   <div class="tblwrap"><table class="sitbl" id="siMatrix"></table></div>
@@ -771,9 +815,22 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
    <div class="acts" style="margin:0"><button class="btn p" type="submit">Add to cart</button></div>
   </form>
  </div></section>
- <section class="sec grey" id="si-size"><div class="in split top">
-  <div><span class="kick">Sizing guide</span><h2 style="margin-top:6px">Which size do I need?</h2><p style="color:var(--ink2)">A quick estimate from your electricity bill. In Pakistan, each 1 kW of solar panels produces roughly 120 units (kWh) a month. The inverter is usually sized close to the panel capacity, and to your largest loads running together.</p><p class="hint">This is an approximate guide. Your installer confirms the final size after checking your load, roof and supply.</p></div>
-  <div class="card sizecalc"><label for="si-units">Your monthly units (kWh) from the bill<input id="si-units" type="number" min="0" inputmode="numeric" placeholder="e.g. 600"></label><div id="si-out" class="sizeout">Enter your monthly units to see a suggested size.</div></div>
+ <section class="sec grey" id="si-calc"><div class="in">
+  <div class="head"><div><span class="kick">Solar load calculator</span><h2>Size your solar system from your appliances</h2><p class="lede" style="margin:8px 0 0">Add the appliances in your home or office. The calculator recommends the inverter, number of solar panels, batteries and backup time. Add more batteries to see how the backup grows.</p></div></div>
+  <div class="lc">
+   <div class="lc-in">
+    <div class="lc-set">
+     <label>Your electricity connection<select id="lc-conn"><option value="auto">Not sure</option><option value="single">Single-phase</option><option value="three">Three-phase</option></select></label>
+     <label>System type<select id="lc-sys"><option value="hybrid">Hybrid, with battery backup</option><option value="ongrid">On-grid, no battery</option></select></label>
+     <label id="lc-hrsl">Backup needed during load-shedding<span class="lc-rng"><input type="range" id="lc-hrs" min="1" max="12" step="1" value="4"><b id="lc-hrsv">4 h</b></span></label>
+    </div>
+    <div class="lc-pre"><span>Quick start:</span><button type="button" data-pre="small">Small home</button><button type="button" data-pre="mid">Home with 1 AC</button><button type="button" data-pre="large">Large home, 3 ACs</button><button type="button" data-pre="clear">Clear all</button></div>
+    <div class="lc-hd" aria-hidden="true"><span>Appliance</span><span>Watts</span><span>Quantity</span><span>Hours / day</span><span>On backup</span></div>
+    <div id="lc-list"></div>
+    <button type="button" class="btn o sm" id="lc-addc">+ Add another appliance</button>
+   </div>
+   <aside class="lc-out" id="lc-out" aria-live="polite"></aside>
+  </div>
  </div></section>
 </div>
 
@@ -1991,9 +2048,113 @@ $('shopSp').innerHTML=CATS.map(c=>{const a=PH[c[0]];return `<a class="sptile" hr
   if(S){const btn=$('si-'+S.id).querySelector(`[data-ser][data-i="${S.kw.indexOf(k)}"]`);btn.click();go('si-'+S.id)}else{$('si-kw').value=k;hint();go('si-pick')}});
  $('sif').addEventListener('submit',e=>{e.preventDefault();const k=$('si-kw').value,t=$('si-type').value,ph=$('si-ph').value,n=$('si-note').value.trim();
   DKCART.add({c:'Solar inverter',d:`Solar inverter ${k} kW, ${t}, ${ph}${n?' ('+n+')':''}`,q:Math.max(1,parseInt($('si-q').value)||1)});$('si-note').value='';$('si-q').value=1;DKCART.open()});
- $('si-units').addEventListener('input',()=>{const u=+$('si-units').value;if(!u){$('si-out').textContent='Enter your monthly units to see a suggested size.';return}
-  const kw=u/120,pick=SIZES.find(x=>x>=kw*0.9)||100,S=listed(pick);
-  $('si-out').innerHTML=`About <b>${kw.toFixed(1)} kW</b> of solar panels covers ${Math.round(u)} units a month.<br>Suggested inverter: <b>${pick} kW</b>${kw>100?' or more (several inverters)':''}. <a href="#solar-inverters" data-si="${pick}">${S?'See the '+pick+' kW model →':'Request '+pick+' kW →'}</a>`});
+ /* ---- solar load calculator ---- */
+ const AP=[
+  ['Cooling and fans',[['ac1','Air conditioner 1 ton (inverter)',1000,8,1,0],['ac15','Air conditioner 1.5 ton (inverter)',1500,8,1,0],['ac2','Air conditioner 2 ton (inverter)',2000,8,1,0],['acn','Air conditioner 1.5 ton (non-inverter)',1800,8,3,0],['cool','Air cooler',200,10,1,1],['fan','Ceiling fan',80,14,1,1],['fandc','Ceiling fan, DC inverter',35,14,1,1],['pfan','Pedestal or bracket fan',60,8,1,1],['exh','Exhaust fan',40,4,1,0]]],
+  ['Lighting',[['bulb','LED bulb',12,6,1,1],['tube','LED tube light',20,6,1,1],['out','Outdoor or security light',30,10,1,1]]],
+  ['Kitchen',[['fridge','Refrigerator',150,12,3,1],['frz','Deep freezer',200,12,3,1],['micro','Microwave oven',1200,0.5,1,0],['kettle','Electric kettle',1500,0.3,1,0],['disp','Water dispenser, hot and cold',500,4,1,0],['blend','Blender or juicer',400,0.3,2,0],['toast','Toaster or sandwich maker',800,0.3,1,0],['oven','Electric oven',2000,0.5,1,0]]],
+  ['Laundry and cleaning',[['wash','Washing machine',500,1,2,0],['iron','Iron',1000,1,1,0],['vac','Vacuum cleaner',1200,0.5,2,0]]],
+  ['Water',[['pump05','Water pump 0.5 hp',375,1,3,0],['pump1','Water pump 1 hp',750,1,3,0],['heat','Electric water heater',2000,1,1,0]]],
+  ['Electronics',[['tv','LED TV',100,6,1,1],['wifi','Wi-Fi router',15,24,1,1],['lap','Laptop',65,6,1,1],['pc','Desktop computer',200,6,1,1],['chg','Phone charger',10,3,1,1],['cctv','CCTV system, 4 cameras',40,24,1,1],['dry','Hair dryer',1200,0.2,1,0]]]];
+ const LC={};AP.forEach(g=>g[1].forEach(x=>LC[x[0]]={id:x[0],n:x[1],w:x[2],h:x[3],sg:x[4],bk:!!x[5],q:0}));
+ let cust=0;
+ const PRE={small:{bulb:8,fan:4,fridge:1,tv:1,wifi:1,chg:3,iron:1,wash:1,pump05:1},
+  mid:{bulb:12,fan:6,fridge:1,tv:1,wifi:1,chg:4,lap:1,iron:1,wash:1,pump05:1,micro:1,ac15:1},
+  large:{bulb:20,tube:4,fan:8,fridge:1,frz:1,tv:2,wifi:1,chg:5,lap:2,iron:1,wash:1,pump1:1,micro:1,disp:1,ac15:3,cctv:1}};
+ const MOD={kwh:5.12,v:51.2,use:0.9,eff:0.95},PANEL=585,YIELD=4;   // kWh per kWp per day (≈120 units a month)
+ const BAT={s1:{I:40,min:()=>2,max:9},s2:{I:50,min:k=>Math.ceil(({5:108,6:125,8:160,10:210,12:250,15:310}[k]||310)/MOD.v),max:15},s3:{I:240,min:()=>4,max:18},rq:{I:50,min:()=>4,max:15}};
+ let manP=null,manB=null;
+ const row=x=>`<div class="lc-r${x.q?' on':''}" data-id="${x.id}"><span class="lc-n">${x.cu?`<input class="lc-cn" value="${esc(x.n)}" aria-label="Appliance name">`:esc(x.n)}</span>
+  <label class="lc-w"><input type="number" min="0" step="5" value="${x.w}" data-f="w" aria-label="${esc(x.n)} watts"><i>W</i></label>
+  <span class="lc-q"><button type="button" data-qd="-1" aria-label="Fewer">−</button><b>${x.q}</b><button type="button" data-qd="1" aria-label="More">+</button></span>
+  <label class="lc-h"><input type="number" min="0" max="24" step="0.5" value="${x.h}" data-f="h" aria-label="${esc(x.n)} hours a day"><i>h</i></label>
+  <label class="lc-b"><input type="checkbox" data-f="bk" ${x.bk?'checked':''}><span>On backup</span></label></div>`;
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const drawList=()=>{$('lc-list').innerHTML=AP.map(g=>`<details class="lc-g" open><summary>${g[0]}<small data-gc="${g[0]}"></small></summary>${g[1].map(x=>row(LC[x[0]])).join('')}</details>`).join('')+
+   (Object.values(LC).some(x=>x.cu)?`<details class="lc-g" open><summary>Other appliances</summary>${Object.values(LC).filter(x=>x.cu).map(row).join('')}</details>`:'')};
+ const f1=v=>v>=10?Math.round(v).toLocaleString('en-US'):(+v.toFixed(1)).toString();
+ const hm=h=>{if(!isFinite(h))return '—';const m=Math.round(h*60);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
+ function pickInv(req,pvW,conn){
+  const ok=(S,i)=>S.kw[i]>=req&&(S.key[0][2][i]*(S.id==='s3'?1000:1))>=pvW*0.98;
+  const one=S=>{for(let i=0;i<S.kw.length;i++)if(ok(S,i))return {S,kw:S.kw[i],n:1};return null};
+  const [s1,s2,s3]=SER;
+  if(conn!=='three'&&req<=6){const x=one(s1);if(x)return x}
+  if(conn==='single'){const n=Math.ceil(req/6),k=s1.kw.find(k=>k*n>=req)||6;return {S:s1,kw:k,n,par:1}}
+  if(req<=15){const x=one(s2);if(x)return x}
+  if(req<=40){const k=[20,25,30,40].find(k=>k>=req);return {S:null,kw:k,n:1,rq:1}}
+  if(req<=100){const x=one(s3);if(x)return x}
+  const n=Math.ceil(req/100);return {S:s3,kw:100,n};
+ }
+ function calc(){
+  const items=Object.values(LC).filter(x=>x.q>0&&x.w>0);
+  document.querySelectorAll('.lc-r').forEach(el=>{const x=LC[el.dataset.id];el.classList.toggle('on',x.q>0);el.querySelector('.lc-q b').textContent=x.q});
+  AP.forEach(g=>{const n=g[1].reduce((a,x)=>a+LC[x[0]].q,0),el=document.querySelector(`[data-gc="${g[0]}"]`);if(el)el.textContent=n?n+' selected':''});
+  const hyb=$('lc-sys').value==='hybrid',hrs=+$('lc-hrs').value,conn=$('lc-conn').value;$('lc-hrsv').textContent=hrs+' h';$('lc-hrsl').hidden=!hyb;
+  if(!items.length){$('lc-out').innerHTML=`<h3>Your recommended system</h3><p class="lc-empty">Add your appliances, or choose a quick-start home above, to see the recommended inverter, panels, batteries and backup time.</p>`;return}
+  const conn_=items.reduce((a,x)=>a+x.w*x.q,0), cnt=items.reduce((a,x)=>a+x.q,0);
+  const div=cnt>6?0.8:1, run=conn_*div;
+  const surge=Math.max(0,...items.map(x=>x.w*(x.sg-1)));
+  const daily=items.reduce((a,x)=>a+x.w*x.q*Math.min(24,x.h),0)/1000, monthly=daily*30;
+  const bkW=hyb?items.filter(x=>x.bk).reduce((a,x)=>a+x.w*x.q,0)*(cnt>6?0.85:1):0;
+  const req=Math.max(run*1.2,(run+surge)/1.2,1000)/1000;
+  let panels=manP??Math.max(2,Math.ceil(daily/YIELD*1000/PANEL));
+  const inv=pickInv(req,panels*PANEL,conn);
+  const kwTot=inv.kw*inv.n;
+  const maxPV=inv.S?(inv.S.key[0][2][inv.S.kw.indexOf(inv.kw)]*(inv.S.id==='s3'?1000:1))*inv.n:kwTot*2000;
+  const notes=[];
+  if(manP===null&&panels*PANEL>maxPV){panels=Math.floor(maxPV/PANEL);notes.push('Panels are limited to the most this inverter accepts. For more generation, choose a larger inverter.')}
+  if(manP!==null&&panels*PANEL>maxPV)notes.push(`${panels} panels exceed the inverter’s maximum PV input (${f1(maxPV/1000)} kWp). Reduce the panels or choose a larger inverter.`);
+  const kwp=panels*PANEL/1000, gen=kwp*YIELD*30, cover=Math.min(999,gen/monthly*100);
+  const bk=BAT[inv.S?inv.S.id:'rq'], minB=bk.min(inv.kw)*inv.n;
+  const per=MOD.kwh*MOD.use*MOD.eff;
+  const needB=hyb?Math.max(minB,Math.ceil(bkW*hrs/1000/per),Math.ceil(bkW/(bk.I*MOD.v*0.95))):0;
+  let mods=hyb?(manB??needB):0; if(hyb&&mods<minB)mods=minB;
+  const store=mods*MOD.kwh, usable=mods*per, back=bkW?usable/(bkW/1000):Infinity;
+  const dis=bk.I*mods/inv.n*MOD.v*inv.n;
+  if(hyb&&bkW>dis*0.95)notes.push(`Your backup load (${f1(bkW/1000)} kW) is more than these batteries can deliver (${f1(dis/1000)} kW). Add battery modules.`);
+  if(hyb&&mods>bk.max*inv.n)notes.push('This many modules is installed as two or more battery stacks. Your installer will confirm the arrangement.');
+  if(hyb&&bkW===0)notes.push('No appliance is marked “On backup”. Tick the appliances you need during load-shedding.');
+  if(items.some(x=>x.id==='acn'))notes.push('Non-inverter ACs draw a high starting current. Inverter ACs need a smaller, cheaper solar system.');
+  if(inv.par)notes.push(`Above 6 kW on a single-phase connection, ${inv.n} inverters work in parallel. A three-phase connection is recommended for loads this size.`);
+  if(inv.rq)notes.push('Inverters from 20 to 40 kW are supplied on request. We will confirm the model and specifications.');
+  if(hyb&&back<hrs&&bkW)notes.push(`Backup is below your ${hrs} h target. Add battery modules with the + button.`);
+  if(cover<80)notes.push('The panels cover less than 80 % of your daily use. Add panels if your roof has space.');
+  const phase=inv.S?inv.S.ph:'three-phase', invName=inv.S?inv.S.name:'Three-phase hybrid inverter';
+  const ok=hyb&&bkW&&back>=hrs;
+  $('lc-out').innerHTML=`<h3>Your recommended system</h3>
+   <div class="lc-k"><small>Inverter</small><b>${inv.n>1?inv.n+' × ':''}${inv.kw} kW</b><span>${invName}${inv.n>1?', in parallel':''}${hyb?'':' (on-grid use)'} · ${phase}</span>${inv.S?`<a href="#solar-inverters" data-si="${inv.kw}">See specifications →</a>`:''}</div>
+   <div class="lc-k"><small>Solar panels</small><div class="lc-adj"><b>${panels} × ${PANEL} W</b><span class="lc-q"><button type="button" data-pd="-1" aria-label="Fewer panels">−</button><button type="button" data-pd="1" aria-label="More panels">+</button></span></div><span>${f1(kwp)} kWp · roof area about ${Math.round(panels*2.6)} m² (${Math.round(panels*2.6*10.764)} sq ft)</span><span>Generates about <b>${f1(gen)}</b> units a month, ${Math.round(cover)} % of your use</span></div>
+   ${hyb?`<div class="lc-k"><small>Lithium (LFP) battery</small><div class="lc-adj"><b>${mods} × ${MOD.kwh} kWh</b><span class="lc-q"><button type="button" data-bd="-1" aria-label="Fewer batteries" ${mods<=minB?'disabled':''}>−</button><button type="button" data-bd="1" aria-label="More batteries">+</button></span></div><span>${+store.toFixed(2)} kWh stored · ${+usable.toFixed(1)} kWh usable · ${MOD.v} V, 100 Ah modules</span><span>Minimum for this inverter: ${minB} modules</span></div>
+   <div class="lc-k lc-bk ${ok?'good':'low'}"><small>Backup time</small><b>${bkW?hm(back):'—'}</b><span>${bkW?`Running your backup load of ${f1(bkW/1000)} kW`:'Mark appliances “On backup”'}${bkW?` · target ${hrs} h ${ok?'✓':'– add batteries'}`:''}</span><div class="lc-bar"><i style="width:${bkW?Math.min(100,back/hrs*100):0}%"></i></div></div>`:
+   `<div class="lc-k"><small>Battery</small><b>None</b><span>An on-grid system switches off during load-shedding. Choose “Hybrid” for backup.</span></div>`}
+   <table class="lc-t"><tr><td>Connected load</td><td>${f1(conn_/1000)} kW</td></tr><tr><td>Running together (estimate)</td><td>${f1(run/1000)} kW</td></tr><tr><td>Largest starting surge</td><td>${surge?'+'+f1(surge/1000)+' kW':'—'}</td></tr><tr><td>Daily use</td><td>${f1(daily)} kWh</td></tr><tr><td>Monthly use</td><td>${f1(monthly)} units</td></tr>${hyb?`<tr><td>Backup load</td><td>${f1(bkW/1000)} kW</td></tr>`:''}</table>
+   ${notes.length?`<ul class="lc-n2">${notes.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}
+   <button type="button" class="btn p" id="lc-cart" style="width:100%">Add this system to cart</button>
+   <p class="lc-fine">Estimate only, based on about ${YIELD} kWh per kWp a day (≈120 units a month) for Pakistan, ${MOD.kwh} kWh LFP modules used to ${MOD.use*100} %, and ${PANEL} W panels. A qualified installer confirms the final design after a site survey.</p>`;
+  $('lc-out')._sys={inv,panels,mods,hyb,phase};
+ }
+ drawList();calc();
+ const ch=()=>{manP=null;manB=null;calc()};
+ $('lc-list').addEventListener('click',e=>{const b=e.target.closest('[data-qd]');if(!b)return;const x=LC[b.closest('.lc-r').dataset.id];x.q=Math.max(0,Math.min(99,x.q+(+b.dataset.qd)));ch()});
+ $('lc-list').addEventListener('input',e=>{const r=e.target.closest('.lc-r');if(!r)return;const x=LC[r.dataset.id],f=e.target.dataset.f;
+  if(e.target.classList.contains('lc-cn')){x.n=e.target.value.slice(0,40);return}
+  if(f==='w')x.w=Math.max(0,+e.target.value||0);else if(f==='h')x.h=Math.max(0,Math.min(24,+e.target.value||0));else if(f==='bk')x.bk=e.target.checked;ch()});
+ $('lc-list').addEventListener('change',e=>{if(e.target.dataset.f==='bk'){LC[e.target.closest('.lc-r').dataset.id].bk=e.target.checked;ch()}});
+ ['lc-conn','lc-sys'].forEach(id=>$(id).addEventListener('change',ch));$('lc-hrs').addEventListener('input',()=>{manB=null;calc()});
+ document.querySelector('.lc-pre').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;Object.values(LC).forEach(x=>x.q=0);
+  const P=PRE[b.dataset.pre]||{};Object.entries(P).forEach(([k,v])=>LC[k].q=v);ch();
+  if(b.dataset.pre!=='clear'&&innerWidth<900)setTimeout(()=>scrollTo({top:$('lc-out').getBoundingClientRect().top+scrollY-120,behavior:'smooth'}),50)});
+ $('lc-addc').addEventListener('click',()=>{cust++;const id='c'+cust;LC[id]={id,n:'Other appliance',w:100,h:4,sg:1,bk:false,q:1,cu:1};drawList();calc();
+  const el=document.querySelector(`[data-id="${id}"] .lc-cn`);el.focus();el.select()});
+ $('lc-out').addEventListener('click',e=>{const S=$('lc-out')._sys;if(!S)return;
+  const p=e.target.closest('[data-pd]'),b=e.target.closest('[data-bd]');
+  if(p){manP=Math.max(1,S.panels+(+p.dataset.pd));calc();return}
+  if(b){manB=Math.max(0,S.mods+(+b.dataset.bd));calc();return}
+  if(e.target.closest('#lc-cart')){const I=S.inv;
+   DKCART.add({c:'Solar inverter',d:I.S?`Solar inverter ${I.kw} kW, hybrid, ${S.phase} (${I.S.range} series)${S.hyb?'':', on-grid use'}`:`Solar inverter ${I.kw} kW, ${S.hyb?'hybrid':'on-grid'}, three-phase`,q:I.n});
+   DKCART.add({c:'Solar panels',d:`Solar panels ${PANEL} W, monocrystalline`,q:S.panels});
+   if(S.hyb&&S.mods)DKCART.add({c:'LFP battery',d:`LFP battery module ${MOD.kwh} kWh (${MOD.v} V, 100 Ah)`,q:S.mods});
+   DKCART.open()}});
 })();
 $('spAdd').addEventListener('submit',e=>{e.preventDefault();const t=$('sp-pn').value.trim();if(!t){$('sp-pn').focus();return}DKCART.add({c:'Part',d:t,q:Math.max(1,parseInt($('sp-q').value)||1)});$('sp-pn').value='';$('sp-q').value=1;DKCART.open()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b){DKCART.add({c:b.dataset.sp,d:'',q:1});}});
