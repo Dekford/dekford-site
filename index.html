@@ -215,7 +215,8 @@ td:first-child{color:var(--ink);font-weight:600}
 tr:hover td{background:#fafbfc}
 .tw{border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .tw.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.split.tables{grid-template-columns:minmax(0,1fr);gap:36px}
+.split.tables{grid-template-columns:repeat(auto-fit,minmax(min(100%,425px),1fr))}
+@media(min-width:701px){.split.tables .tw th{padding:12px 10px;font-size:13px}.split.tables .tw td{padding:11px 10px;font-size:13.5px}.split.tables .qb{padding:5px 10px;font-size:13px;min-height:32px}#vimT td:nth-child(-n+3){white-space:nowrap}}
 .tw td .btn,.tw td a.btn{white-space:nowrap}
 .qb{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 12px;font:600 14px Inter;color:var(--or2);cursor:pointer;white-space:nowrap;min-height:38px}
 .qb:hover{border-color:var(--or);background:var(--orl)}
