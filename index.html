@@ -214,6 +214,8 @@ td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink2);verti
 td:first-child{color:var(--ink);font-weight:600}
 tr:hover td{background:#fafbfc}
 .tw{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tw.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.split.tables{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
 .qb{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 12px;font:600 14px Inter;color:var(--or2);cursor:pointer;white-space:nowrap;min-height:38px}
 .qb:hover{border-color:var(--or);background:var(--orl)}
 .note{padding:16px 20px;border-radius:12px;background:var(--orl);border:1px solid #f9cfae;color:#6b3410;font-size:15px;max-width:none;margin-top:18px}
@@ -607,7 +609,7 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
  <section class="sec grey"><div class="in">
   <span class="kick">How a heat runs</span><h2>Six controlled steps</h2>
   <ol class="steps"><li>Load charge and mould</li><li>Pump down</li><li>Melt and degas</li><li>Alloy and sample</li><li>Pour under vacuum or argon</li><li>Cool and unload</li></ol>
-  <div class="split top" style="margin-top:44px;align-items:start">
+  <div class="split top tables" style="margin-top:44px;align-items:start">
    <div><h3>Power and capacity</h3><div class="tw scroll"><table class="stack"><thead><tr><th>Model</th><th>Power</th><th>Capacity</th><th>Typical use</th><th></th></tr></thead><tbody id="vimT"></tbody></table></div><p style="color:var(--mute);font-size:14px;margin-top:10px">Capacity is indicative for steel and nickel-base alloys; lighter metals give a smaller mass per heat.</p></div>
    <div><h3>Typical specification</h3><div class="tw scroll"><table class="stack"><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody id="vimS"></tbody></table></div></div>
   </div>
