@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DEKFORD</title>
+<script>
+/* Google Analytics: runs only on the live site, page views sent per page */
+(function(){if(!/(^|\.)dekford\.com\.pk$/.test(location.hostname))return;
+var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-PDCVSV8DQD';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-PDCVSV8DQD',{send_page_view:false});})();
+function gaView(v){if(window.gtag&&gaView.last!==v){gaView.last=v;gtag('event','page_view',{page_location:location.origin+'/'+(v==='home'?'':v),page_title:document.title})}}
+</script>
 <meta name="claude:search" content="Includes an induction hardening calculator, industries, careers and a spare parts enquiry page. Multi-page company website for DEKFORD, an industrial engineering firm making induction heating machines, heat treatment and vacuum melting furnaces, IGBT rectifier plants, induction coils and spare parts, with industrial consultancy. Visitors move between separate pages from a menu with a products dropdown, use a machine finder, a rectifier finder and an induction hardening calculator that estimates frequency and power with an animated case-depth view, and send a quotation request. Clean light steel-grey and white design with orange accents and a glowing induction coil photo.">
 <meta name="description" content="DEKFORD, Karachi: induction heating equipment, heat treatment and vacuum induction furnaces, IGBT rectifier plants, induction coils, spare parts and industrial consultancy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1017,13 +1025,14 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
  </div></section>
 </div>
 <div data-view="privacy-policy">
- <section class="sec lg-hd"><div class="in"><div class="crumb"><a href="#home">Home</a> / Privacy policy</div><h1>Privacy policy</h1><p class="eff">Effective date: 15 December 2026</p></div></section>
+ <section class="sec lg-hd"><div class="in"><div class="crumb"><a href="#home">Home</a> / Privacy policy</div><h1>Privacy policy</h1><p class="eff">Effective date: 16 December 2026</p></div></section>
  <section class="sec" style="padding-top:0"><div class="in legal">
   <p>This policy explains what information DEKFORD collects through this website and how we use it.</p>
   <h2>What we collect</h2><ul><li><b>Details you give us:</b> your name, phone or WhatsApp number, email, company, city, shipping address, and the details of your order, enquiry or job application.</li><li><b>Calculator inputs</b> you choose to send us with a quotation request.</li><li><b>Your cart:</b> items you add to the cart are saved in your own browser (local storage) so they are still there when you come back. They are not sent to us until you check out or send an order.</li></ul>
   <h2>Where we store it</h2><p>When you check out, your order details (order number, date and time, name, phone, email, company or city, and the items ordered) are saved in DEKFORD's secure order database on our hosting server in a password-protected system that only DEKFORD can access. If you ask for your drawing by email, we use your email address to send it to you.</p>
   <h2>How we use it</h2><ul><li>To answer enquiries, prepare quotations, process and deliver orders, and provide support.</li><li>To contact you about your order, and, if you agree, about updates to drawings and products. You can ask us to stop at any time.</li></ul>
   <h2>Who we share it with</h2><ul><li><b>Couriers:</b> your name, phone and address, to deliver your parcel.</li><li><b>Suppliers and partners</b> who pack and ship your order: only what is needed to send it.</li><li><b>Payment partners:</b> when you pay online, your payment is processed by our payment partner under their own privacy policy. DEKFORD does not receive or store your card details.</li><li><b>WhatsApp:</b> orders and enquiries sent through this website open WhatsApp, which is operated by Meta under its own privacy policy.</li></ul><p>We do not sell your personal information.</p>
+  <h2>Website analytics</h2><p>We use Google Analytics to understand how visitors use this website, for example which pages are viewed, roughly which city or country visits come from, and the type of device. This uses cookies and does not tell us who you are. Google processes this data under its own privacy policy. You can block it with your browser&#39;s cookie or tracking settings, or with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>.</p>
   <h2>How long we keep it</h2><p>We keep order and invoice records as long as needed for accounting, tax and warranty purposes, and other enquiry details for as long as they are useful to serve you.</p>
   <h2>Your choices</h2><p>You can ask us to see, correct or delete the personal information we hold about you by contacting us below. You can clear your cart at any time with the "Clear cart" button or by clearing your browser data.</p>
   <h2>Contact us</h2><p><b>DEKFORD</b>, Gulshan-e-Iqbal, Karachi, Pakistan<br>WhatsApp: <a href="https://wa.me/923343587931">chat with us</a> · Email: <a href="mailto:info@dekford.com.pk">info@dekford.com.pk</a> · <a href="mailto:sales@dekford.com.pk">sales@dekford.com.pk</a></p>
@@ -1073,7 +1082,7 @@ function show(){
  let v=location.hash.slice(1)||'home';
  if(!PAGES[v])v='home';
  for(const el of document.querySelectorAll('[data-view]'))el.classList.toggle('on',el.dataset.view===v);
- document.title=PAGES[v];
+ document.title=PAGES[v];gaView(v);
  const prod=PRODUCTS.some(p=>p[0]===v),shop=v==='spare-parts'||v==='driver-drawings';
  for(const a of document.querySelectorAll('.menu [data-n],.qbar [data-n]'))a.classList.toggle('on',a.dataset.n===v||(prod&&a.dataset.n==='products')||(shop&&a.dataset.n==='shop'));
  closeMenus();
