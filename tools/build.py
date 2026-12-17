@@ -12,10 +12,20 @@ _i=s.find('const PAGES=');_j=s.find('\n',s.find('const PDESC=',_i));assert _i>0 
 s=s[:_i]+'const PAGES='+json.dumps({k:v[0] for k,v in META.items()},ensure_ascii=False)+';\nconst PDESC='+json.dumps({k:v[1] for k,v in META.items()},ensure_ascii=False)+';'+s[_j:]
 today=datetime.date.today().isoformat()
 url=lambda v:SITE+('/' if v=='home' else f'/{v}/')
-org={"@context":"https://schema.org","@type":"Organization","name":"DEKFORD","url":SITE+'/',
- "logo":SITE+'/img/logo.jpg',"email":"info@dekford.com.pk",
- "address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},
+_cp=lambda t,e:{"@type":"ContactPoint","contactType":t,"email":e,"areaServed":"PK","availableLanguage":["English","Urdu"]}
+org={"@context":"https://schema.org","@type":"Organization","@id":SITE+'/#org',"name":"DEKFORD","url":SITE+'/',
+ "logo":SITE+'/img/logo.jpg',"image":SITE+'/img/hero.jpg',"email":"info@dekford.com.pk",
+ "address":{"@type":"PostalAddress","streetAddress":"Gulshan-e-Iqbal","addressLocality":"Karachi","addressRegion":"Sindh","addressCountry":"PK"},
+ "areaServed":"Worldwide",
+ "contactPoint":[_cp("sales","sales@dekford.com.pk"),_cp("technical support","engineering@dekford.com.pk"),_cp("customer support","support@dekford.com.pk")],
+ "knowsAbout":["Induction heating","Induction hardening","Induction melting furnaces","Induction forging","Vacuum induction melting","Heat treatment furnaces","IGBT rectifiers","Electroplating and anodizing power supplies","Industrial consultancy"],
  "description":META['home'][1]}
+website={"@context":"https://schema.org","@type":"WebSite","name":"DEKFORD","url":SITE+'/',"publisher":{"@id":SITE+'/#org'}}
+# breadcrumb trail for every page except home: Home > section > page
+_short=lambda v:'Home' if v=='home' else META[v][0].split(' | ')[0].split(': ')[0].strip()
+def crumbs(v):
+    p=v.split('/');trail=['home']+['/'.join(p[:i]) for i in range(1,len(p)+1) if '/'.join(p[:i]) in META]
+    return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":_short(k),"item":url(k)} for i,k in enumerate(trail)]}
 # structured data for the FAQ and guide pages
 from guides import FAQ,ARTICLES
 _tx=lambda t:re.sub(r'<[^>]+>','',t)
@@ -33,7 +43,9 @@ def page(v,notfound=False):
         f'<meta property="og:title" content="{e(t)}">',f'<meta property="og:description" content="{e(d)}">',
         f'<meta property="og:url" content="{url(v)}">',f'<meta property="og:image" content="{SITE}/img/{img}">',
         '<meta name="twitter:card" content="summary_large_image">']
-    if v=='home' and not notfound: m.append('<script type="application/ld+json">'+json.dumps(org,ensure_ascii=False)+'</script>')
+    J=lambda d:'<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script>'
+    if v=='home' and not notfound: m+=[J(org),J(website)]
+    if v!='home' and not notfound: m.append(J(crumbs(v)))
     ld=LD.get(v)
     if ld and not notfound: m.append('<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>')
     o=re.sub(r'<!--meta-->.*?<!--/meta-->','<!--meta-->'+''.join(m)+'<!--/meta-->',s,count=1,flags=re.S)

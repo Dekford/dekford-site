@@ -12,10 +12,12 @@
 var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-PDCVSV8DQD';document.head.appendChild(s);
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
 gtag('js',new Date());gtag('config','G-PDCVSV8DQD',{send_page_view:false});})();
+function gaEv(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
+document.addEventListener('click',function(e){if(!e.isTrusted)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^https:\/\/wa\.me\//.test(h))gaEv('whatsapp_click',{link_text:(a.textContent||'').trim().slice(0,60)});else if(/^mailto:/.test(h))gaEv('email_click',{email_address:h.slice(7).split('?')[0]})},true);
 function gaView(v){if(window.gtag&&gaView.last!==v){gaView.last=v;gtag('event','page_view',{page_location:location.origin+(v==='home'?'/':'/'+v+'/'),page_title:document.title})}}
 </script>
 <meta name="claude:search" content="Includes an induction hardening calculator, industries, careers and a spare parts enquiry page. Multi-page company website for DEKFORD, an industrial engineering firm making induction heating machines, heat treatment and vacuum melting furnaces, IGBT rectifier plants, induction coils and spare parts, with industrial consultancy. Visitors move between separate pages from a menu with a products dropdown, use a machine finder, a rectifier finder and an induction hardening calculator that estimates frequency and power with an animated case-depth view, and send a quotation request. Clean light steel-grey and white design with orange accents and a glowing induction coil photo.">
-<!--meta--><meta name="description" content="DKF-H-45AB: 45 kW, 30–80 kHz IGBT induction hardening machine with separate heat station, 380 V three-phase, 80 A max. Built by DEKFORD in Karachi."><link rel="canonical" href="https://dekford.com.pk/induction-heating/dkf-h-45ab/"><meta property="og:type" content="website"><meta property="og:site_name" content="DEKFORD"><meta property="og:title" content="DKF-H-45AB 45 kW Induction Hardening Machine | DEKFORD"><meta property="og:description" content="DKF-H-45AB: 45 kW, 30–80 kHz IGBT induction hardening machine with separate heat station, 380 V three-phase, 80 A max. Built by DEKFORD in Karachi."><meta property="og:url" content="https://dekford.com.pk/induction-heating/dkf-h-45ab/"><meta property="og:image" content="https://dekford.com.pk/img/hard-hf.jpg"><meta name="twitter:card" content="summary_large_image"><!--/meta-->
+<!--meta--><meta name="description" content="DKF-H-45AB: 45 kW, 30–80 kHz IGBT induction hardening machine with separate heat station, 380 V three-phase, 80 A max. Built by DEKFORD in Karachi."><link rel="canonical" href="https://dekford.com.pk/induction-heating/dkf-h-45ab/"><meta property="og:type" content="website"><meta property="og:site_name" content="DEKFORD"><meta property="og:title" content="DKF-H-45AB 45 kW Induction Hardening Machine | DEKFORD"><meta property="og:description" content="DKF-H-45AB: 45 kW, 30–80 kHz IGBT induction hardening machine with separate heat station, 380 V three-phase, 80 A max. Built by DEKFORD in Karachi."><meta property="og:url" content="https://dekford.com.pk/induction-heating/dkf-h-45ab/"><meta property="og:image" content="https://dekford.com.pk/img/hard-hf.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dekford.com.pk/"}, {"@type": "ListItem", "position": 2, "name": "Induction Heating Machines in Pakistan", "item": "https://dekford.com.pk/induction-heating/"}, {"@type": "ListItem", "position": 3, "name": "DKF-H-45AB 45 kW Induction Hardening Machine", "item": "https://dekford.com.pk/induction-heating/dkf-h-45ab/"}]}</script><!--/meta-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1923,6 +1925,7 @@ const build=()=>{const v=n=>f.elements[n].value.trim();return['Enquiry for DEKFO
 const out=t=>{$('out').textContent=t;$('out').style.display='block'};
 f.addEventListener('submit',e=>{e.preventDefault();
  if(!f.elements.name.value.trim()){$('msg').textContent='Please enter your name.';f.elements.name.focus();return}
+ gaEv('generate_lead',{lead_source:'quote_form',item:sel.value});
  const t=build();out(t);const a=document.createElement('a');a.href='https://wa.me/923343587931?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
  $('msg').textContent='Opening WhatsApp with your message. If it does not open, copy the message below and email it to sales@dekford.com.pk.'});
 $('f-copy').onclick=async()=>{const t=build();out(t);try{await navigator.clipboard.writeText(t);$('msg').textContent='Message copied. Paste it into WhatsApp or email.'}catch{$('msg').textContent='Copy was blocked here. Select the message below and copy it by hand.'}};
@@ -2253,7 +2256,8 @@ const placeCalc=()=>{const v=curView();
   if(![3,0,2,1].some(i=>tryPart(PRE[i][1])))tryPart(PRE[1][1]);
   calc();play()}
  else if(v==='hardening-calculator'){PIN=null;if(CALC.parentNode!==CALCHOME[0]){CALCHOME[0].insertBefore(CALC,CALCHOME[1]);setMode('p','auto');setMode('f','auto');calc()}play()}};
-addEventListener('route',placeCalc);if(MDKW[curView()])placeCalc();
+addEventListener('route',placeCalc);
+{let used='';const u=e=>{if(!e.isTrusted||!e.target.closest('input,select,button'))return;if(used===location.pathname+location.hash)return;used=location.pathname+location.hash;gaEv('calculator_use',{machine:(document.title.match(/DKF-H-\w+/)||['auto'])[0]})};$('hc').addEventListener('input',u);$('hc').addEventListener('click',u)}if(MDKW[curView()])placeCalc();
 document.querySelectorAll('#hc input[type=range]').forEach(fill);
 calc();
 }
@@ -2289,6 +2293,7 @@ $('j-field').innerHTML=FIELDS.concat('Other').map(f=>`<option>${f}</option>`).jo
 $('job').addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$(id).value.trim();
  if(!v('j-name')||!v('j-ph')){$('j-out').textContent='Please add your name and phone number.';(v('j-name')?$('j-ph'):$('j-name')).focus();return}
+ gaEv('job_application',{field:v('j-field')});
  const t=`Job application (DEKFORD website)\nName: ${v('j-name')}\nPhone: ${v('j-ph')}\nCity: ${v('j-city')||'-'}\nField: ${v('j-field')}\nExperience: ${v('j-exp')||'-'} years\nQualification: ${v('j-qual')||'-'}\nAbout me: ${v('j-msg')||'-'}`;
  const a=document.createElement('a');a.href='https://wa.me/923343587931?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
  $('j-out').textContent='WhatsApp opened with your details. Please also email your CV.'});
@@ -2392,6 +2397,7 @@ const DKCART=(()=>{
    domainOk(v('sp-em')).then(ok=>{btn.disabled=false;btn.textContent=old;if(!ok){$('sp-em').setAttribute('aria-invalid','true');$('cartErr').textContent='Please enter a valid email address. This address does not appear to exist.';$('sp-em').focus();return}emailOk[v('sp-em').toLowerCase()]=1;btn.click()});return}
   const F=L.filter(x=>x.k==='file'),P=L.filter(x=>x.k!=='file'),tot=F.reduce((a,x)=>a+(x.price||0),0);
   const now=new Date(),pad=n=>String(n).padStart(2,'0'),ono=`DK-${String(now.getFullYear()).slice(2)}${pad(now.getMonth()+1)}${pad(now.getDate())}-${String(Math.floor(1000+Math.random()*9000))}`;
+  gaEv('generate_lead',{lead_source:P.length?(F.length?'drawings_and_parts_order':'parts_enquiry'):'drawing_order',value:tot,currency:'PKR',items_count:L.length});
   const dt=now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),SITE='https://dekford.com.pk/';
   const lines=[];let n=0;
   F.forEach(it=>lines.push(`${++n}. *${it.code}*: ${it.c}\n    ${it.price?rs(it.price):`Complimentary${it.was?` (~${rs(it.was)}~)`:''}`}\n    PDF: ${SITE}${it.file}`));
@@ -2448,6 +2454,7 @@ $('dwList').addEventListener('click',e=>{const b=e.target.closest('[data-dw]');i
 $('dwf').addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$(id).value.trim();
  if(!v('dw-name')||!v('dw-ph')){$('dw-out').textContent='Please add your name and phone number.';(v('dw-name')?$('dw-ph'):$('dw-name')).focus();return}
+ gaEv('generate_lead',{lead_source:'drawing_request'});
  const t=`Gate driver drawing request (DEKFORD website)\nName: ${v('dw-name')}\nPhone: ${v('dw-ph')}\nEmail: ${v('dw-em')||'-'}\nDrawing or board: ${v('dw-item')||'-'}\nDetails: ${v('dw-msg')||'-'}`;
  const a=document.createElement('a');a.href='https://wa.me/923343587931?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
  $('dw-out').textContent='WhatsApp opened with your request.'});
