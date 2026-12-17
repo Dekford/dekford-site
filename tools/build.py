@@ -16,6 +16,14 @@ org={"@context":"https://schema.org","@type":"Organization","name":"DEKFORD","ur
  "logo":SITE+'/img/logo.jpg',"email":"info@dekford.com.pk",
  "address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},
  "description":META['home'][1]}
+# structured data for the FAQ and guide pages
+from guides import FAQ,ARTICLES
+_tx=lambda t:re.sub(r'<[^>]+>','',t)
+LD={'faq':{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":_tx(x)}} for _g,its in FAQ for q,x in its]}}
+for _a in ARTICLES:
+    LD['guides/'+_a['slug']]={"@context":"https://schema.org","@type":"Article","headline":_a['h1'],"description":_a['desc'],"image":SITE+'/img/'+_a['img']+'.jpg',
+      "author":{"@type":"Organization","name":"DEKFORD"},"publisher":{"@type":"Organization","name":"DEKFORD","logo":{"@type":"ImageObject","url":SITE+'/img/logo.jpg'}},
+      "mainEntityOfPage":url('guides/'+_a['slug'])}
 def page(v,notfound=False):
     t,d,img=META[v];e=html.escape
     m=[f'<meta name="description" content="{e(d)}">']
@@ -26,6 +34,8 @@ def page(v,notfound=False):
         f'<meta property="og:url" content="{url(v)}">',f'<meta property="og:image" content="{SITE}/img/{img}">',
         '<meta name="twitter:card" content="summary_large_image">']
     if v=='home' and not notfound: m.append('<script type="application/ld+json">'+json.dumps(org,ensure_ascii=False)+'</script>')
+    ld=LD.get(v)
+    if ld and not notfound: m.append('<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>')
     o=re.sub(r'<!--meta-->.*?<!--/meta-->','<!--meta-->'+''.join(m)+'<!--/meta-->',s,count=1,flags=re.S)
     o=re.sub(r'<title>.*?</title>',f'<title>{e(t)}</title>',o,count=1,flags=re.S)
     tag=f'<div data-view="{v}">';assert o.count(tag)==1,v

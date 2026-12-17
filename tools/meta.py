@@ -41,3 +41,10 @@ META={
 from spare_pages import SP as _SP
 for _x in _SP:
     META['spare-parts/'+_x['slug']]=(_x['title'],_x['desc'],('sp/'+_x['img']+'.jpg') if _x['img'] else 'coil-set.jpg')
+
+# FAQ and technical guides
+from guides import ARTICLES as _GA
+META['faq']=('FAQ: Quotations, Payment, Delivery and Installation | DEKFORD','Answers to common questions about DEKFORD machines, payment terms, warranty, delivery, installation, cooling water, spare parts and drawings.','coil-set.jpg')
+META['guides']=('Technical Guides: Induction Heating, Furnaces and Rectifiers | DEKFORD','Practical engineering guides on choosing an induction melting furnace, IGBT vs SCR power supplies, and induction vs gas furnace running cost.','forge-billets.jpg')
+for _a in _GA:
+    META['guides/'+_a['slug']]=(_a['title'],_a['desc'],_a['img']+'.jpg')
