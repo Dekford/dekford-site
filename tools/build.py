@@ -7,6 +7,9 @@ from meta import META,SITE
 src,out=sys.argv[1],sys.argv[2]
 s=open(src,encoding='utf-8').read()
 assert '<!--meta-->' in s and s.count('<title>')==1
+# page titles and descriptions used while browsing come from META too
+_i=s.find('const PAGES=');_j=s.find('\n',s.find('const PDESC=',_i));assert _i>0 and _j>_i
+s=s[:_i]+'const PAGES='+json.dumps({k:v[0] for k,v in META.items()},ensure_ascii=False)+';\nconst PDESC='+json.dumps({k:v[1] for k,v in META.items()},ensure_ascii=False)+';'+s[_j:]
 today=datetime.date.today().isoformat()
 url=lambda v:SITE+('/' if v=='home' else f'/{v}/')
 org={"@context":"https://schema.org","@type":"Organization","name":"DEKFORD","url":SITE+'/',
@@ -28,12 +31,19 @@ def page(v,notfound=False):
     tag=f'<div data-view="{v}">';assert o.count(tag)==1,v
     o=o.replace(tag,f'<div data-view="{v}" class="on">')
     if v!='home' or notfound: o=o.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="/">',1)
+    # speed: the page's first picture loads first; home video only downloads on the home page
+    i=o.find(f'<div data-view="{v}" class="on">');j=o.find('<img',i);k=o.find('>',j)
+    if j>0 and o.find('<div data-view="',i+10)>j: o=o[:j]+o[j:k].replace(' loading="lazy" decoding="async"',' fetchpriority="high"')+o[k:]
+    if v!='home':
+        vid=' autoplay muted loop playsinline preload="auto"';assert o.count(vid)==1
+        o=o.replace(vid,' muted loop playsinline preload="none"')
+    else: o=o.replace('<!--meta-->','<!--meta--><link rel="preload" as="image" href="img/hero-loop-poster.webp">',1)
     return o
 def write(rel,txt):
     f=os.path.join(out,rel);os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(txt)
 for v in META: write('index.html' if v=='home' else f'{v}/index.html',page(v))
 write('404.html',page('home',notfound=True))
-pri=lambda v:'1.0' if v=='home' else ('0.3' if v in('terms','refund-policy','shipping-policy','privacy-policy') else '0.8')
+pri=lambda v:'1.0' if v=='home' else ('0.7' if v.startswith('spare-parts/') else ('0.3' if v in('terms','refund-policy','shipping-policy','privacy-policy') else '0.8'))
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   ''.join(f'<url><loc>{url(v)}</loc><lastmod>{today}</lastmod><priority>{pri(v)}</priority></url>\n' for v in META)+'</urlset>\n')
 write('robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')

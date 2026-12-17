@@ -36,3 +36,8 @@ META={
  'shipping-policy':('Shipping and Delivery Policy | DEKFORD','Delivery times, courier charges and shipping areas for DEKFORD orders across Pakistan.','hero.jpg'),
  'privacy-policy':('Privacy Policy | DEKFORD','How DEKFORD collects, uses and protects your information when you use this website or place an order.','hero.jpg'),
 }
+
+# Spare-part category pages
+from spare_pages import SP as _SP
+for _x in _SP:
+    META['spare-parts/'+_x['slug']]=(_x['title'],_x['desc'],('sp/'+_x['img']+'.jpg') if _x['img'] else 'coil-set.jpg')
