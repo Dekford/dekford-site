@@ -381,6 +381,7 @@ footer{background:var(--dark);color:#9aa3b0;font-size:15px}
 .indb h2{margin:6px 0 10px}.indb h4{margin:18px 0 8px;font-size:15px}
 .eqs{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:800px){.indb{grid-template-columns:1fr}.indb.rev .ii{order:0}}
+.absteps{margin:28px 0 0}.absteps li{display:flex;flex-direction:column;gap:6px}.absteps li span{font-weight:400;font-size:14px;color:var(--mute);line-height:1.5}.abcols{columns:2;column-gap:32px;margin:0}.abcols li{break-inside:avoid}@media(max-width:560px){.abcols{columns:1}}.abfounder{padding:clamp(26px,4vw,48px);max-width:1000px;margin:0 auto;display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(24px,4vw,44px);align-items:center}.abph{margin:0;width:170px;height:170px;border-radius:50%;overflow:hidden;background:#eef0f3;border:4px solid #fff;box-shadow:0 0 0 2px var(--or),0 10px 24px rgba(15,23,42,.12)}.abph img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:720px){.abfounder{grid-template-columns:minmax(0,1fr);gap:18px}.abph{width:120px;height:120px}}.abfounder blockquote{margin:6px 0 22px;font-size:clamp(18px,1.8vw,22px);line-height:1.6;color:var(--ink)}.abname{margin:0;display:flex;flex-direction:column}.abname span{color:var(--mute)}
 .spone{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}@media(min-width:900px){.spone{grid-template-columns:minmax(0,420px) minmax(0,1fr)}}.spfaq h2:first-child{margin-top:0}.spfaq h3{font-size:17px;margin:18px 0 4px;color:var(--ink)}.spfaq p{margin:0 0 8px}
 .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
 .spc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:150px}
@@ -857,16 +858,25 @@ ul.warn li.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
 
 <!-- ============ ABOUT ============ -->
 <div data-view="about">
- <section class="ph"><div class="t"><div class="crumb"><a href="/">Home</a> / About</div><h1>Engineered in Karachi. Built for industry.</h1><p>An engineering and manufacturing company specialising in induction heating, heat treatment, vacuum melting and DC rectifier systems.</p></div><div class="im"><img src="img/hero-coil.webp" alt="Glowing induction coil" style="object-position:45% 50%" loading="lazy" decoding="async"></div></section>
+ <section class="ph"><div class="t"><div class="crumb"><a href="/">Home</a> / About</div><h1>Engineered in Karachi. Built for industry.</h1><p>DEKFORD is an engineering, manufacturing and industrial advisory company headquartered in Karachi, Pakistan. We design and manufacture induction heating systems, vacuum and controlled-atmosphere furnaces, and high-current DC rectifier plants, and partner with industry to strengthen operational efficiency, productivity and technological capability.</p></div><div class="im"><img src="img/hero-coil.webp" alt="Induction coil heating a steel part" style="object-position:45% 50%"></div></section>
  <section class="sec"><div class="in split top">
-  <div><span class="kick">Our story</span><h2>15 years of induction, metallurgy and power electronics</h2></div>
-  <div><p class="lede">DEKFORD is based in Gulshan-e-Iqbal, Karachi. We design our power electronics, work coils, furnace chambers and control systems in-house, so every machine can be tailored to the metal, the process and the production rate of the customer.</p><p style="color:var(--mute)">Our work is rooted in practical engineering: IGBT-based resonant inverters for efficient induction heating, precisely controlled heating zones for heat treatment, and regulated high-current DC supplies for surface finishing and electrochemical processes.</p></div>
+  <div><span class="kick">Who we are</span><h2>15 years of specialised engineering expertise</h2></div>
+  <div><p class="lede">Backed by 15 years of specialised expertise in induction heating, metallurgy, power electronics and mechanical engineering, we combine scientific rigour with practical industrial experience.</p><p style="color:var(--ink2)">Our work spans the full value chain: the electromagnetic and thermodynamic principles behind heating, melting and phase transformation, the power conversion and control systems that govern them, and the techno-economic factors that determine a project’s commercial viability.</p></div>
  </div></section>
- <section class="sec grey"><div class="in"><span class="kick">Our approach</span><h2>How we work</h2><div class="cgrid" id="approach" style="margin-top:30px"></div></div></section>
- <section class="sec"><div class="in split">
-  <div class="card" style="padding:clamp(26px,4vw,44px)"><span class="kick">Founder</span><h3 style="font-size:28px;margin-bottom:4px">Syed Hasan Farooq</h3><p style="margin-bottom:18px">Founder, DEKFORD</p><p style="color:var(--ink2)">“Let’s engineer your process.” Send us the requirement and we will propose the machine, the coil or the consultancy scope.</p><a class="btn p" href="/contact/">Contact us</a></div>
-  <div class="stats" style="border-radius:16px"><div class="in" style="padding:10px 28px"><div><b>15 yrs</b><span>Experience</span></div><div><b>8</b><span>Divisions</span></div><div><b>160 kW</b><span>Largest induction</span></div><div><b>20 kA</b><span>Largest rectifier</span></div></div></div>
+ <section class="stats"><div class="in"><div><b>15–160 kW</b><span>Induction power range</span></div><div><b>2–100 kHz</b><span>Frequency range</span></div><div><b>1200 °C</b><span>Furnace temperature</span></div><div><b>20,000 A</b><span>Rectifier current</span></div><div><b>15 years</b><span>Specialised expertise</span></div></div></section>
+ <section class="sec grey"><div class="in"><span class="kick">Our capabilities</span><div class="split top">
+  <div><h2>Engineering and manufacturing</h2><p class="lede">Every system is engineered in-house. The inverter, resonant circuit, work coil, chamber and control architecture are developed as one integrated design.</p><p style="color:var(--ink2)">Each system is configured to the client’s material characteristics, process windows and production throughput.</p></div>
+  <div class="card" style="padding:clamp(22px,3vw,34px)"><ul class="tk" style="margin:0"><li><a href="/induction-heating/"><b>Induction heating systems</b></a> for melting, hardening, forging and brazing applications, 15–160 kW</li><li><a href="/vacuum-melting/"><b>Vacuum induction melting furnaces</b></a> for superalloys and specialty metals</li><li><a href="/heat-treatment-furnaces/"><b>Heat treatment furnaces</b></a> open-atmosphere, inert-atmosphere and vacuum-purge configurations, up to 1200 °C</li><li><a href="/rectifiers/"><b>IGBT-based rectifier plants</b></a> 100–20,000 A, for electroplating, anodizing and electrorefining</li><li><a href="/coils-and-parts/"><b>Induction coils, power modules, control electronics and critical spares</b></a></li></ul></div>
+ </div></div></section>
+ <section class="sec"><div class="in"><span class="kick">Industrial advisory and consultancy</span><h2>Advisory services for modern industry</h2><p class="lede" style="max-width:860px">We support organisations that melt, heat-treat, refine or finish metals, and any manufacturing operation seeking higher performance, consistent quality and a well-founded investment strategy.</p><div class="cgrid" id="advisory" style="margin-top:30px"></div><p style="margin-top:24px"><a class="btn o" href="/consultancy/">Explore our consultancy services →</a></p></div></section>
+ <section class="sec grey"><div class="in"><span class="kick">Our principles</span><h2>How we work</h2><div class="cgrid" id="approach" style="margin-top:30px"></div></div></section>
+ <section class="sec"><div class="in"><span class="kick">Project methodology</span><h2>From assessment to continued support</h2><ol class="steps absteps"><li><b>Assessment</b><span>Requirements, materials, process parameters and production targets</span></li><li><b>Engineering</b><span>Process design, technical calculations and system specification</span></li><li><b>Manufacturing</b><span>In-house fabrication of power electronics, coils and mechanical assemblies</span></li><li><b>Validation</b><span>Functional, load and safety testing before dispatch</span></li><li><b>Commissioning</b><span>Installation, performance trials and operator training</span></li><li><b>Continued support</b><span>Spare parts, preventive maintenance and continuous improvement</span></li></ol></div></section>
+ <section class="sec grey"><div class="in split top">
+  <div><span class="kick">Sectors we serve</span><h2>Trusted across metal and manufacturing industries</h2><p><a class="btn o" href="/industries/">View industries →</a></p></div>
+  <ul class="tk abcols"><li>Foundries and metal casting</li><li>Copper, brass and aluminium processing</li><li>Steel and rebar</li><li>Forging and heat treatment</li><li>Automotive components</li><li>Surface finishing and electrorefining</li><li>Alloy production and metal recycling</li><li>Oil and gas components</li><li>HVAC and refrigeration</li><li>General and precision engineering</li></ul>
  </div></section>
+ <section class="sec"><div class="in"><div class="card abfounder"><figure class="abph"><img src="img/founder.webp" alt="Syed Hasan Farooq, Founder of DEKFORD" width="400" height="400" loading="lazy" decoding="async"></figure><div class="abtx"><span class="kick">Message from the Founder</span><blockquote>“Every industrial operation holds untapped potential: to produce more, consume less and perform with greater precision. At DEKFORD, we bring together engineering, metallurgy and practical industry experience to deliver solutions that create measurable and lasting value. We invite you to share your process or your vision, and let us engineer it together.”</blockquote><p class="abname"><b>Syed Hasan Farooq</b><span>Founder, DEKFORD</span></p></div></div></div></section>
+ <section class="sec" style="padding-top:0"><div class="in"><div class="cta"><div><h2>Let’s engineer your process.</h2><p>Share your requirements, and our team will propose the optimal system, process solution or advisory scope.</p></div><div class="acts" style="margin:0"><a class="btn p" href="/contact/">Request a quote</a><a class="btn o" href="/contact/" style="background:transparent;color:#fff;border-color:#ffffff55">Contact us</a></div></div></div></section>
 </div>
 
 <!-- ============ HARDENING CALCULATOR ============ -->
@@ -1206,10 +1216,23 @@ $('industries').innerHTML=[
  card('lab','Universities and research','Vacuum melting, arc furnaces and laboratory heat treatment.')
 ].join('');
 $('approach').innerHTML=[
- card('chip','In-house design','Inverter, resonant tank, coil, chamber and control logic are engineered together as one system.'),
- card('flask','Metallurgy-led','Equipment is specified from the process requirement (alloy, temperature, cycle time), not picked from a catalogue.'),
- card('sliders','Customisable equipment','Power ratings, dimensions, controls and protections are adapted to your plant.'),
- card('wrench','Support and spares','Spare parts, modules and technical support for the equipment we deliver.')
+ card('lab','Science-led engineering','Every solution starts from first principles: electromagnetic coupling, heat transfer and metallurgical behaviour, defined by alloy, thermal profile and cycle time. The equipment is then engineered around them.'),
+ card('chip','Integrated system design','Power electronics, mechanical, thermal and control engineering are developed together, for reliable and predictable performance.'),
+ card('sliders','Client-specific configuration','Power ratings, dimensions, control systems and protection schemes are tailored to each site, power supply and production requirement.'),
+ card('target','Evidence-based results','Our advisory work follows a disciplined method: measure, analyse, implement and verify, with quantified outcomes.'),
+ card('wrench','Lifecycle partnership','Spare parts, maintenance, retrofits, training and technical support for DEKFORD systems and third-party equipment.')
+].join('');
+$('advisory').innerHTML=[
+ card('layers','Infrastructure planning','Power distribution, utilities, plant layout and capacity planning.'),
+ card('repeat','Process optimisation','Workflow analysis, bottleneck elimination, waste reduction and cycle-time improvement.'),
+ card('speed','Operational efficiency and productivity','Benchmarking of output, energy intensity and yield, with targeted improvement programmes.'),
+ card('chip','Technology implementation','Assessment, selection and integration of advanced equipment and automation.'),
+ card('target','Equipment selection','Application-specific specification of machinery, based on process requirements rather than catalogue availability.'),
+ card('bolt','Greenfield and expansion projects','Process route definition, equipment scheduling, project execution and commissioning.'),
+ card('chart','Feasibility studies','Comprehensive technical and financial assessments for stakeholders, financial institutions and investors.'),
+ card('leaf','Energy and sustainability','Energy audits, electrification of thermal processes, power quality improvement and integration of clean energy solutions.'),
+ card('flask','Metallurgical engineering','Alloy selection, melt practice, heat treatment cycle design, microstructural control and failure analysis.'),
+ card('tool','Mechanical and precision engineering','Design review, tolerance and dimensional control, fixture design, and quality assurance and distortion control.')
 ].join('');
 $('whyInd').innerHTML=[
  card('speed','Fast','Heat is generated inside the part, so cycle times are measured in seconds, not minutes.'),
