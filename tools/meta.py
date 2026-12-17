@@ -48,3 +48,5 @@ META['faq']=('FAQ: Quotations, Payment, Delivery and Installation | DEKFORD','An
 META['guides']=('Technical Guides: Induction Heating, Furnaces and Rectifiers | DEKFORD','Practical engineering guides on choosing an induction melting furnace, IGBT vs SCR power supplies, and induction vs gas furnace running cost.','forge-billets.jpg')
 for _a in _GA:
     META['guides/'+_a['slug']]=(_a['title'],_a['desc'],_a['img']+'.jpg')
+
+META['induction-heating/dkf-h-30ab']=('DKF-H-30AB 30 kW Induction Hardening Machine | DEKFORD','DKF-H-30AB: 30 kW, 30–80 kHz IGBT induction hardening machine with separate heat station, 380 V three-phase. Built by DEKFORD in Karachi.','hard-hf.jpg')
