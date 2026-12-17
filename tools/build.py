@@ -1,0 +1,40 @@
+"""Build the live site: one file per page, sitemap and robots.txt.
+Usage: python3 tools/build.py SOURCE.html OUTPUT_DIR
+SOURCE is the single-page site (links like /about/). Edit SOURCE, then rebuild."""
+import sys,os,re,html,json,datetime
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from meta import META,SITE
+src,out=sys.argv[1],sys.argv[2]
+s=open(src,encoding='utf-8').read()
+assert '<!--meta-->' in s and s.count('<title>')==1
+today=datetime.date.today().isoformat()
+url=lambda v:SITE+('/' if v=='home' else f'/{v}/')
+org={"@context":"https://schema.org","@type":"Organization","name":"DEKFORD","url":SITE+'/',
+ "logo":SITE+'/img/logo.jpg',"email":"info@dekford.com.pk",
+ "address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},
+ "description":META['home'][1]}
+def page(v,notfound=False):
+    t,d,img=META[v];e=html.escape
+    m=[f'<meta name="description" content="{e(d)}">']
+    if notfound: m.append('<meta name="robots" content="noindex">')
+    else: m.append(f'<link rel="canonical" href="{url(v)}">')
+    m+=[f'<meta property="og:type" content="website">',f'<meta property="og:site_name" content="DEKFORD">',
+        f'<meta property="og:title" content="{e(t)}">',f'<meta property="og:description" content="{e(d)}">',
+        f'<meta property="og:url" content="{url(v)}">',f'<meta property="og:image" content="{SITE}/img/{img}">',
+        '<meta name="twitter:card" content="summary_large_image">']
+    if v=='home' and not notfound: m.append('<script type="application/ld+json">'+json.dumps(org,ensure_ascii=False)+'</script>')
+    o=re.sub(r'<!--meta-->.*?<!--/meta-->','<!--meta-->'+''.join(m)+'<!--/meta-->',s,count=1,flags=re.S)
+    o=re.sub(r'<title>.*?</title>',f'<title>{e(t)}</title>',o,count=1,flags=re.S)
+    tag=f'<div data-view="{v}">';assert o.count(tag)==1,v
+    o=o.replace(tag,f'<div data-view="{v}" class="on">')
+    if v!='home' or notfound: o=o.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="/">',1)
+    return o
+def write(rel,txt):
+    f=os.path.join(out,rel);os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(txt)
+for v in META: write('index.html' if v=='home' else f'{v}/index.html',page(v))
+write('404.html',page('home',notfound=True))
+pri=lambda v:'1.0' if v=='home' else ('0.3' if v in('terms','refund-policy','shipping-policy','privacy-policy') else '0.8')
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+  ''.join(f'<url><loc>{url(v)}</loc><lastmod>{today}</lastmod><priority>{pri(v)}</priority></url>\n' for v in META)+'</urlset>\n')
+write('robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+print('built',len(META),'pages')
